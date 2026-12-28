@@ -20,6 +20,7 @@ func _ready() -> void:
 	light.omni_range = RANGE
 	light.omni_attenuation = 1.2
 	light.shadow_enabled = true
+	light.light_cull_mask = 0xFFFFF & ~PlayerModel.LAYER  # Too close: it would burn his shirt white.
 	add_child(light)
 
 

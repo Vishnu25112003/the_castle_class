@@ -31,6 +31,10 @@ var _tick := 0.0
 var _day := true  ## The light outside and inside follows where he walks.
 
 
+func _init() -> void:
+	mood = false
+
+
 func _start_place() -> Vector3:
 	return Vector3(5.0, LOW + 0.05, 0.4)
 
@@ -765,7 +769,7 @@ func _not_again() -> void:
 
 func _room_dark(seconds: float) -> void:
 	var tween := create_tween().set_parallel()
-	tween.tween_property(player.model.glow, "light_energy", 0.3, seconds)
+	tween.tween_property(player.model.glow, "light_energy", 0.9, seconds)
 	for lamp in _home_lamps:
 		tween.tween_property(lamp, "light_energy", 0.0, seconds)
 	tween.tween_property(environment, "ambient_light_energy", 0.03, seconds)

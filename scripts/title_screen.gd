@@ -12,6 +12,9 @@ var _message := Label.new()
 
 func _ready() -> void:
 	theme = Style.theme()
+	var picture := CastlePicture.new()
+	add_child(picture)
+	move_child(picture, _logo.get_index())
 	_logo.anchor_bottom = 0.62
 	_logo.offset_bottom = 0.0
 	for list: VBoxContainer in [_buttons, _question]:

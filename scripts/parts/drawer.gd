@@ -15,6 +15,9 @@ func _ready() -> void:
 	collision_mask = 0
 	weight = 0.8
 	GreyBox.fill(self, size - Vector3(0.0, 0.01, 0.0), Color(0.4, 0.33, 0.27))
+	GreyBox.mesh(self, Vector3(0.05, size.y - 0.16, size.z - 0.2), Vector3(-size.x * 0.5 - 0.015, 0, 0), SchoolThings.OLD_WOOD)
+	for side: float in [-0.5, 0.5]:
+		GreyBox.mesh(self, Vector3(size.x, 0.05, 0.05), Vector3(0, size.y * 0.5 - 0.05, side * size.z), SchoolThings.DARK_WOOD)
 	GreyBox.mesh(self, Vector3(0.08, 0.14, 0.7), Vector3(-size.x * 0.5 - 0.04, 0.0, 0.0), Color(0.75, 0.6, 0.3), 0.15)
 
 

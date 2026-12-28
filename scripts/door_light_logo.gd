@@ -1,7 +1,7 @@
 class_name DoorLightLogo
 extends Control
-## Temporary logo: the game's name above a thin line of warm light, like the
-## light under the far door in Scene 1. Final art comes in Phase 16.
+## The logo: the game's name above a thin line of warm light, like the
+## light under the far door in Scene 1.
 
 const NAME_COLOR := Color(0.78, 0.82, 0.88)
 const LIGHT_COLOR := Color(1.0, 0.76, 0.36)

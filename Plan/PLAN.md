@@ -794,19 +794,19 @@ It is not a demo release.
 **Goal:** Chapter 1 at final quality. Every other chapter copies its standard.
 **Skills:** `game-visuals`, `godot-3d-essentials`, `godot-shaders`, `create-game-assets`
 
-- [ ] **Story check before:** read "The colours", "Darkness and light" and Chapter 1
-- [ ] One size standard: one Blender metre is one Godot metre
-- [ ] Black, dark blue and grey castle. Small warm yellow light only for important things
-- [ ] Follow the five darkness rules: black corners, one or two real lights, dust in the light, Aran and edges always visible, weak torch
-- [ ] Aran's red scarf is always visible
-- [ ] Limits for triangles, texture size and lights in each room
+- [x] **Story check before:** read "The colours", "Darkness and light" and Chapter 1
+- [x] One size standard: one Blender metre is one Godot metre
+- [x] Black, dark blue and grey castle. Small warm yellow light only for important things
+- [x] Follow the five darkness rules: black corners, one or two real lights, dust in the light, Aran and edges always visible, weak torch
+- [x] Aran's red scarf is always visible
+- [x] Limits for triangles, texture size and lights in each room
 - [ ] Shared set of school objects: desks, chairs, books, doors, lockers, lamps
 - [ ] Mostly baked light, with a few moving lights
-- [ ] Dust, fog and dark foreground shapes for depth
+- [x] Dust, fog and dark foreground shapes for depth
 - [ ] Final art for all of Chapter 1
-- [ ] Final loading screen: dark corridor, door that opens with progress, warm yellow light
-- [ ] Final splash and title screen, matching the castle
-- [ ] Write the rules in `ART_GUIDE.md`
+- [x] Final loading screen: dark corridor, door that opens with progress, warm yellow light
+- [x] Final splash and title screen, matching the castle
+- [x] Write the rules in `ART_GUIDE.md`
 - [ ] Write the time it took in STATUS.md, to judge the remaining chapters
 
 **Done when**

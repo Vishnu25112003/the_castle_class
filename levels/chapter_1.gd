@@ -22,6 +22,7 @@ func _build() -> void:
 	for x: float in [-4.5, 90.5]:
 		GreyBox.solid(self, Vector3(1, 15, DEPTH), Vector3(x, 15, 0), GreyBox.WALL)
 	Sounds.start_wind()
+	SchoolThings.near_shapes(self, -2.0, 70.0)
 	_first_corner()
 	_window_puzzle()
 	_moon_puzzle()
@@ -35,9 +36,7 @@ func _build() -> void:
 
 ## A desk as tall as a house. Aran walks under it.
 func _desk(from: float, to: float, top: float, z := -0.7, depth := 3.0) -> void:
-	GreyBox.solid(self, Vector3(to - from, 0.3, depth), Vector3((from + to) * 0.5, top, z), GreyBox.FURNITURE)
-	for x: float in [from + 0.3, to - 0.3]:
-		GreyBox.solid(self, Vector3(0.3, top - 0.3, 0.3), Vector3(x, top - 0.3, z - depth * 0.5 + 0.3), GreyBox.FURNITURE)
+	SchoolThings.desk(self, from, to, top, z, depth)
 
 
 # --- Scene 1 -----------------------------------------------------------------------
@@ -53,6 +52,7 @@ func _first_corner() -> void:
 	GreyBox.solid(self, Vector3(0.15, 1.7, 1.3), Vector3(3.95, 1.7, -1.7), bag)
 	GreyBox.solid(self, Vector3(0.15, 1.5, 1.3), Vector3(5.65, 1.5, -1.7), bag)
 	GreyBox.solid(self, Vector3(1.8, 0.15, 1.0), Vector3(4.8, 1.85, -1.8), bag)
+	SchoolThings.bag(self, Vector3(4.8, 0, -1.8), bag)
 	add_light("c1_bag", Vector3(4.8, 0.9, -1.7))
 
 	_found_torch = GreyBox.mesh(self, Vector3(0.34, 0.1, 0.1), Vector3(9.6, 0.06, 0.5), Color(0.7, 0.62, 0.4), 0.15)
@@ -135,9 +135,12 @@ func _window_puzzle() -> void:
 	var book := PushBlock.new()
 	book.name = "Book"
 	GreyBox.fill(book, Vector3(1.6, 1.0, 1.8), Color(0.42, 0.2, 0.18))
+	SchoolThings.hide_look(book)
+	SchoolThings.book(book, Vector3(1.6, 1.0, 1.8), Color(0.45, 0.14, 0.13))
 	book.position = Vector3(12.4, 0.52, -0.5)
 	add_child(book)
 	GreyBox.solid(self, Vector3(2.6, 0.3, 2.4), Vector3(17.0, 3.3, -0.6), GreyBox.FURNITURE)
+	SchoolThings.chair_back(self, 18.1, 3.3, -0.6, 2.4, 3.6)
 	_desk(18.5, 25.0, 5.6)
 	# Solid sides at the back lead him up. The way past is nearer to us.
 	GreyBox.solid(self, Vector3(0.2, 3.0, 2.4), Vector3(15.8, 3.0, -0.6), GreyBox.FURNITURE)
@@ -145,6 +148,7 @@ func _window_puzzle() -> void:
 	add_zone(11.0, 28.5, 13.0, 3.8)
 
 	GreyBox.mesh(self, Vector3(4.4, 5.0, 0.05), Vector3(WINDOW_X + 0.6, 7.5, -DEPTH * 0.5 + 0.03), Color(0.35, 0.45, 0.65), 0.55)
+	SchoolThings.window(self, Vector3(WINDOW_X + 0.6, 7.5, -DEPTH * 0.5 + 0.1), Vector2(4.4, 5.0))
 	# A thin line of moonlight comes through the closed blind.
 	GreyBox.mesh(self, Vector3(0.06, 4.6, 0.02), Vector3(WINDOW_X - 0.6, 7.5, -DEPTH * 0.5 + 0.2), Color(0.7, 0.8, 1.0), 1.2)
 	add_lamp(Vector3(WINDOW_X - 0.6, 7.0, -1.4), 0.9, 6.0, Color(0.55, 0.68, 1.0))
@@ -264,11 +268,18 @@ func _moon_puzzle() -> void:
 	lid.name = "Lid"
 	lid.position = Vector3(35.0, 1.6, 0.0)
 	add_child(lid)
-	GreyBox.mesh(self, Vector3(9.4, 4.6, 0.08), Vector3(37.5, 4.6, -DEPTH * 0.5 + 0.05), Color(0.035, 0.05, 0.045))
+	SchoolThings.blackboard(self, Vector3(37.5, 4.6, -DEPTH * 0.5 + 0.05), Vector2(9.4, 4.6))
 
 	# Two piles of giant books lead up to the teacher's desk.
-	GreyBox.solid(self, Vector3(1.6, 1.7, 2.2), Vector3(43.0, 1.7, -1.3), Color(0.3, 0.2, 0.2))
-	GreyBox.solid(self, Vector3(1.4, 3.3, 2.2), Vector3(44.5, 3.3, -1.3), Color(0.2, 0.25, 0.3))
+	for pile: Array in [[43.0, 1.6, 1.7, 2], [44.5, 1.4, 3.3, 4]]:
+		SchoolThings.hide_look(GreyBox.solid(self, Vector3(pile[1], pile[2], 2.2), Vector3(pile[0], pile[2], -1.3)))
+		for i in int(pile[3]):
+			var one := Node3D.new()
+			var high: float = pile[2] / pile[3]
+			one.position = Vector3(pile[0], (i + 0.5) * high, -1.3)
+			one.rotation.y = 0.05 * sin(i * 2.7 + pile[0]) if i < pile[3] - 1 else 0.0
+			SchoolThings.book(one, Vector3(pile[1], high, 2.2), [Color(0.33, 0.13, 0.15), Color(0.13, 0.22, 0.33), Color(0.15, 0.27, 0.2), Color(0.36, 0.25, 0.12)][(i + int(pile[3])) % 4])
+			add_child(one)
 	_desk(45.2, 51.0, 4.7, -1.2, 2.6)
 	add_lamp(Vector3(49.6, 6.6, -1.6), 1.5, 5.0)
 	add_zone(28.5, 52.0, 12.5, 3.4)
@@ -443,6 +454,7 @@ class DoorPuzzle:
 func _door_puzzle() -> void:
 	# The cupboard of Attack 1. Its door is a little open.
 	GreyBox.solid(self, Vector3(2.6, 5.0, 1.4), Vector3(60.6, 5.0, -1.9), Color(0.27, 0.2, 0.17))
+	SchoolThings.cupboard(self, Vector3(2.6, 5.0, 1.4), Vector3(60.6, 0, -1.9))
 	var leaf := Node3D.new()
 	leaf.position = Vector3(59.4, 2.4, -1.18)
 	leaf.rotation.y = -0.25
@@ -473,6 +485,7 @@ func _door_puzzle() -> void:
 
 	var wood := Color(0.32, 0.26, 0.21)
 	puzzle.cupboard = GreyBox.solid(self, Vector3(3.5, 3.4, 2.4), Vector3(70.25, 3.4, -1.0), wood)
+	SchoolThings.cupboard(puzzle.cupboard, Vector3(3.5, 3.4, 2.4), Vector3(0, -1.7, 0))
 	for i in 4:
 		var drawer := Drawer.new()
 		drawer.name = "Drawer%d" % (i + 1)
@@ -491,7 +504,8 @@ func _door_puzzle() -> void:
 
 	var dark := Color(0.16, 0.15, 0.17)
 	puzzle.door = GreyBox.solid(self, Vector3(0.5, 15, DEPTH), Vector3(DOOR_X, 15, 0), dark)
-	GreyBox.mesh(puzzle.door, Vector3(0.05, 0.6, 0.4), Vector3(-0.28, 6.4 - 7.5, -1.0), Color(0.7, 0.58, 0.3), 0.3)
+	SchoolThings.door(puzzle.door, 15.0, DEPTH, 0.5)
+	GreyBox.mesh(puzzle.door, Vector3(0.12, 0.6, 0.4), Vector3(-0.28, 6.4 - 7.5, -1.0), Color(0.7, 0.58, 0.3), 0.3)
 	puzzle.open_door = GreyBox.mesh(self, Vector3(3.0, 9.0, 0.3), Vector3(DOOR_X + 1.4, 4.5, -2.3), dark)
 	puzzle.open_door.visible = false
 	add_child(puzzle)

@@ -62,13 +62,38 @@ func _exit_tree() -> void:
 		Game.chapter = null
 
 
+## Real life in the last part of the story is bright and clean.
+var mood := true
+var air := RoomAir.new()
+
+
+## Far things sink into dark blue. Small lights shine softly. Dust floats in the light.
+func _make_mood() -> void:
+	if not mood:
+		return
+	environment.fog_enabled = true
+	environment.fog_mode = Environment.FOG_MODE_DEPTH
+	environment.fog_light_color = Color(0.03, 0.05, 0.1)
+	environment.fog_light_energy = 1.0
+	environment.fog_depth_begin = 13.0
+	environment.fog_depth_end = 46.0
+	environment.fog_density = 0.85
+	environment.fog_sky_affect = 0.0
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.4
+	environment.glow_bloom = 0.0
+	environment.glow_hdr_threshold = 1.25
+	add_child(air)
+
+
 func _make_dark() -> void:
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color(0.004, 0.006, 0.012)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.3, 0.42, 0.75)
-	environment.ambient_light_energy = 0.05
+	environment.ambient_light_energy = 0.13
 	environment.adjustment_enabled = true
+	_make_mood()
 	var world := WorldEnvironment.new()
 	world.environment = environment
 	add_child(world)

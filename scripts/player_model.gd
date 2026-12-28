@@ -2,7 +2,9 @@ class_name PlayerModel
 extends Node3D
 ## A plain block figure of Aran with simple movement. The real model comes in Phase 17.
 
-const SHIRT := Color(0.86, 0.87, 0.9)
+## Aran is on his own picture layer.
+const LAYER := 2
+const SHIRT := Color(0.8, 0.81, 0.84)
 const TROUSERS := Color(0.13, 0.14, 0.2)
 const SKIN := Color(0.66, 0.48, 0.36)
 const HAIR := Color(0.07, 0.06, 0.06)
@@ -30,7 +32,7 @@ func _ready() -> void:
 	# A weak cool light that never goes out, so Aran and the floor in front of
 	# him are visible in full darkness, even with the torch off.
 	glow.light_color = Color(0.55, 0.68, 1.0)
-	glow.light_energy = 0.3
+	glow.light_energy = 0.9
 	glow.omni_range = 3.0
 	glow.position = Vector3(0.0, 1.5, 0.9)
 	add_child(glow)
@@ -45,6 +47,8 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		_legs.append(_limb(self, Vector3(0.0, 0.75, side * 0.07), Vector3(0.12, 0.75, 0.11), TROUSERS, 0.12))
 		_arms.append(_limb(_upper, Vector3(0.0, 0.46, side * 0.15), Vector3(0.09, 0.48, 0.09), SHIRT, 0.03))
+	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		part.layers = LAYER
 
 
 func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color, glow: float) -> Node3D:

@@ -1,7 +1,7 @@
 class_name LoadingPicture
 extends Control
 ## A dark corridor. The door at the end opens as loading moves forward, and
-## warm light grows. Plain shapes until the final art in Phase 16.
+## warm light grows.
 
 var progress := 0.0:
 	set(value):
