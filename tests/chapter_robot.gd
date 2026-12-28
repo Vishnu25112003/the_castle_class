@@ -19,7 +19,7 @@ func _run() -> void:
 	settings.load_file()
 	var chosen := OS.get_cmdline_user_args()
 	for number: int in game.CHAPTERS:
-		if chosen.is_empty() or str(number) in chosen:
+		if chosen.is_empty() or str(number) == chosen[0] or part() == "whole":
 			await call("_chapter_%d" % number)
 	SaveStore.erase(game.path)
 	DirAccess.remove_absolute(settings.path)
@@ -48,7 +48,24 @@ func part() -> String:
 	return chosen[1] if chosen.size() > 1 else "a"
 
 
+func _lights(count: int) -> int:
+	return count * _opened if part() == "whole" else count
+
+
+var _opened := 0
+
+
+## "-- 1 whole" plays every chapter in one saved run, like a player.
+func chapter_part() -> String:
+	return "a" if part() == "whole" else part()
+
+
 func open(number: int, changes := {}) -> void:
+	_opened += 1
+	if part() == "whole" and number > 1:  # The game itself opened it.
+		await until(func(): return not loader.busy and game.chapter != null, 900)
+		check(game.chapter != null and game.chapter.number == number, "chapter %d follows by itself" % number)
+		return
 	await until(func(): return not loader.busy and not game.busy)
 	var data: Dictionary = game.EMPTY.duplicate(true)
 	data["chapter"] = number
@@ -323,7 +340,7 @@ func _chapter_1() -> void:
 	check(await until(func(): return loader.busy, 1500), "the chapter ends")
 	await until(func(): return not loader.busy, 900)
 	check(1 in SaveStore.read(game.path)["data"]["finished"] or 1.0 in SaveStore.read(game.path)["data"]["finished"], "Chapter 1 is finished")
-	check(SaveStore.read(game.path)["data"]["lights"].size() == 2, "both lights are kept")
+	check(SaveStore.read(game.path)["data"]["lights"].size() == _lights(2), "both lights are kept")
 
 
 # --- Chapter 2 ------------------------------------------------------------------------------
@@ -497,7 +514,7 @@ func _chapter_2() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(2 in data["finished"] or 2.0 in data["finished"], "Chapter 2 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 ## Puts one mat in front, steps on it, takes the other from behind, and again.
@@ -569,7 +586,7 @@ const F := 7.6
 const U := 14.6
 
 func _chapter_3() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(3)
 			await free_to_move()
@@ -780,7 +797,7 @@ func _library_3() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(3 in data["finished"] or 3.0 in data["finished"], "Chapter 3 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 # --- Chapter 4 ------------------------------------------------------------------------------
@@ -789,7 +806,7 @@ func _chapter_4() -> void:
 	var before_exam := {"place": [46.4, 0.05, 1.4], "solved": ["c4_p13"]}
 	var room := {"place": [123.4, 0.05, 1.2], "solved": ["c4_p13", "c4_p14"], "attacks": ["c4_a8", "c4_a9"], "seen": ["c4_down"], "lights": ["c4_stage"]}
 	var flood := {"place": [148.0, 0.05, 1.2], "solved": ["c4_p13", "c4_p14", "c4_p15"], "attacks": ["c4_a8", "c4_a9"], "lights": ["c4_stage"]}
-	match part():
+	match chapter_part():
 		"a":
 			await open(4)
 			await free_to_move()
@@ -1015,13 +1032,13 @@ func _hall_4() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(4 in data["finished"] or 4.0 in data["finished"], "Chapter 4 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 # --- Chapter 5 ------------------------------------------------------------------------------
 
 func _chapter_5() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(5)
 			await free_to_move()
@@ -1239,7 +1256,7 @@ func _yard_4() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(5 in data["finished"] or 5.0 in data["finished"], "Chapter 5 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 func _hang_lantern(swing: GiantSwing) -> void:
@@ -1254,7 +1271,7 @@ func _hang_lantern(swing: GiantSwing) -> void:
 # --- Chapter 6 ------------------------------------------------------------------------------
 
 func _chapter_6() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(6)
 			await free_to_move()
@@ -1475,7 +1492,7 @@ func _lab_5() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(6 in data["finished"] or 6.0 in data["finished"], "Chapter 6 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 ## Nothing a puzzle needs can be lost, and Aran cannot lock himself in.
@@ -1522,7 +1539,7 @@ const A7 := ["c7_a17", "c7_a18", "c7_a19", "c7_a20"]
 
 
 func _chapter_7() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(7)
 			await free_to_move()
@@ -1762,7 +1779,7 @@ func _bed_5() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(7 in data["finished"] or 7.0 in data["finished"], "Chapter 7 is finished")
-	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+	check(data["lights"].size() == _lights(2), "both lights are kept", data["lights"])
 
 
 # --- Chapter 8 ------------------------------------------------------------------------------
@@ -1774,7 +1791,7 @@ const TOP := 42.0
 
 
 func _chapter_8() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(8)
 			await free_to_move()
@@ -2204,7 +2221,7 @@ const A9 := ["c9_a25", "c9_a26", "c9_a27", "c9_a28"]
 
 
 func _chapter_9() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(9, {"known": ["aran", "kael", "tara"]})
 			await free_to_move()
@@ -2548,7 +2565,7 @@ const FEARS := ["c10_fear_1", "c10_fear_2", "c10_fear_3"]
 
 
 func _chapter_10() -> void:
-	match part():
+	match chapter_part():
 		"a":
 			await open(10, {"known": KNOWN, "memory": 100.0})
 			await free_to_move()
@@ -2566,7 +2583,7 @@ func _chapter_10() -> void:
 			await _control_3()
 		"d", "d9", "d18":
 			var lights := []
-			for i in int(part().substr(1)):
+			for i in int(chapter_part().substr(1)):
 				lights.append("test_light_%d" % i)
 			await open(10, {"place": [167.5, 0.05, 0.6], "attacks": ["c10_a29", "c10_a30"], "solved": ["c10_p41", "c10_p42"], "seen": S16 + FEARS, "known": KNOWN, "memory": 100.0, "lights": lights})
 			await free_to_move()
@@ -2878,3 +2895,110 @@ func _control_mistakes() -> void:
 	await walk(185.4)
 	await tap(&"grab")
 	check(end.heat == -1, "and it can be sent again", p.global_position)
+
+
+# --- After Chapter 10 -----------------------------------------------------------------------
+
+func _go_far(x: float) -> void:
+	for i in 60:
+		if p == null or game.chapter.story.playing and not p.control or absf(p.global_position.x - x) < 0.3:
+			return
+		press(&"move_right", true)
+		await physics_frame
+		await until(func(): return p == null or p.global_position.x > x or not p.control, 300)
+	release()
+
+
+func _chapter_11() -> void:
+	match chapter_part():
+		"a":
+			await _ending_1()
+			await _ending_2()
+		"skip":
+			await _ending_skip()
+
+
+func _hears(line: String, limit := 2400) -> void:
+	check(await until(func(): return line in hud.words(), limit), line, hud.words())
+
+
+func _ending_1() -> void:
+	await open(11, {"known": KNOWN, "memory": 100.0, "lights": ["c1_bag"]})
+	check(loader._picture._title == "" and loader._picture._help == "", "the loading screen has no name and no tip")
+	check(hud.is_dark(), "begins in the dark")
+	await _hears("Tara: Aran! Say something")
+	await _hears("Nila: My name is Nila!")
+	await free_to_move(4000)
+	var c: Chapter = game.chapter
+	check(c.find_children("*", "HorrorAttack", true, false).is_empty() and c.find_children("*", "Puzzle", true, false).is_empty(), "no attack and no puzzle")
+	check(c.find_children("*", "LittleLight", true, false).is_empty() and not p.abilities[&"torch"], "no Little Lights and no torch in real life")
+	check(SaveStore.read(game.path)["data"]["seen"].has("end_scene_18"), "saved after the first scene")
+	var start := Engine.get_physics_frames()
+	var talked := [false]
+	for i in 400:
+		if game.busy:
+			break
+		if "What do you want" in hud.words():
+			talked[0] = true
+		press(&"move_right", p.control)
+		await wait(30)
+	release()
+	var seconds := (Engine.get_physics_frames() - start) / 60.0
+	print("  the walk home took %.0f seconds" % seconds)
+	check(game.busy and p.global_position.x > 390.0, "he walks home", p.global_position)
+	check(talked[0], "Tara talks on the way")
+	check(seconds > 140.0 and seconds < 210.0, "the walk takes about three minutes", seconds)
+	for id in ["end_lockers_scene", "end_handle_scene", "end_sun_scene", "end_talk_scene"]:
+		check(game.is_marked("seen", id), id)
+
+
+func _ending_2() -> void:
+	var c: Chapter = game.chapter
+	check(await until(func(): return c.story.playing and not game.busy, 900), "he sits at home")
+	check(await until(func(): return root.get_node("Sounds").music_is_playing(), 900), "soft music starts")
+	check(c.find_children("*", "CreditsPage", true, false).is_empty(), "no credits yet")
+	await _hears("not again!")
+	check(not root.get_node("Sounds").music_is_playing(), "the music has stopped")
+	await _hears("This is my real life!")
+	await _hears("Woman: Aran...")
+	await _hears("Woman: ARAN!")
+	await _hears("Mother: How many times")
+	await _hears("Aran: It was...")
+	await _hears("Tara: Aran, hurry up!")
+	await _end_page()
+
+
+func _end_page() -> void:
+	var c: Chapter = game.chapter
+	var pages := func(): return c.find_children("*", "CreditsPage", true, false)
+	check(await until(func(): return not pages.call().is_empty(), 3000), "the credits come after the last scene")
+	var page: CreditsPage = pages.call()[0]
+	check(page.page == 0, "The end.", page.page)
+	check(await until(func(): return loader.busy, 3000), "then the title")
+	await until(func(): return not loader.busy, 900)
+	var data: Dictionary = SaveStore.read(game.path)["data"]
+	check(11 in data["finished"] or 11.0 in data["finished"], "the story is finished")
+	check(data["lights"].size() >= 1 and int(data["chapter"]) == 11, "the save is whole", data["chapter"])
+
+
+## Skips every scene, and still arrives at the end.
+func _ending_skip() -> void:
+	await open(11, {"known": KNOWN, "memory": 100.0})
+	hud.skip_pressed.emit()
+	await free_to_move(600)
+	check(p.control and not hud.is_dark(), "he can walk after a skipped scene", p.global_position)
+	await open(11, {"known": KNOWN, "memory": 100.0, "lights": ["c1_bag"], "place": [396.0, 0.05, 0.4], "seen": ["end_scene_18"]})
+	await free_to_move()
+	press(&"move_right", true)
+	await until(func(): return game.busy, 600)
+	release()
+	var c: Chapter = game.chapter
+	for i in 3:
+		check(await until(func(): return c.story.playing and not game.busy, 900), "scene %d begins" % (20 + i))
+		await wait(20)
+		hud.skip_pressed.emit()
+		await until(func(): return not c.story.playing, 300)
+	await _end_page()
+	# A story that is finished can be opened again.
+	check(game.continue_story(), "Continue Story works after the end")
+	check(await until(func(): return game.chapter != null and game.chapter.story.playing, 900), "he sits at home again")

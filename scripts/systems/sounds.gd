@@ -49,6 +49,7 @@ func _ready() -> void:
 		&"glass": _make(0.6, func(t): return 0.5 * exp(-8.0 * t) * (sin(TAU * 2700.0 * t) + sin(TAU * 3910.0 * t) + randf_range(-0.8, 0.8))),
 		&"thump": _make(0.6, func(t): return _thump(t)),
 		&"wind": _make(3.0, _blow, true),
+		&"bird": _make(0.45, func(t): return 0.16 * maxf(0.0, sin(TAU * 7.0 * t)) * sin(TAU * (2900.0 + 700.0 * sin(TAU * 7.0 * t)) * t) * (1.0 - t / 0.45)),
 		&"solved": _make(0.7, func(t): return 0.3 * exp(-5.0 * t) * sin(TAU * 523.0 * t)),
 	}
 
@@ -71,6 +72,18 @@ func _make(seconds: float, wave: Callable, looping := false) -> AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_end = count
 	return stream
+
+
+## A soft, slow tune. Made only when it is needed.
+func soft_music() -> AudioStream:
+	if not _made.has(&"soft"):
+		var notes := [262.0, 330.0, 392.0, 330.0, 220.0, 262.0, 330.0, 262.0]
+		_made[&"soft"] = _make(8.0, func(t):
+			var note: float = notes[int(t) % 8]
+			var part := fmod(t, 1.0)
+			return 0.2 * minf(part * 12.0, 1.0) * exp(-1.6 * part) * (sin(TAU * note * t) + 0.35 * sin(TAU * note * 2.0 * t)) \
+					+ 0.06 * sin(TAU * notes[int(t / 4.0) * 4] * 0.5 * t) * sin(PI * fmod(t, 4.0) / 4.0), true)
+	return _made[&"soft"]
 
 
 func stream(sound: StringName) -> AudioStream:

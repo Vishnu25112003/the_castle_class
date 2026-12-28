@@ -11,6 +11,8 @@ var story := StoryPlayer.new()
 var environment := Environment.new()
 ## The first scene opens its own eyes, so loading must not fade in.
 var starts_dark := false
+## The Little Lights that he found fly around him.
+var lights_follow := true
 
 
 ## Each chapter builds its rooms here.
@@ -46,7 +48,7 @@ func _ready() -> void:
 	var fresh: bool = Game.now["place"].is_empty()
 	if not fresh:
 		_read_state(Game.now)
-	for i in Game.now["lights"].size():
+	for i in Game.now["lights"].size() if lights_follow else 0:
 		LittleLight.follow(self, player, i)
 	camera.jump_to_target()
 	if fresh:

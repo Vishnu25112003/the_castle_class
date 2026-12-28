@@ -763,28 +763,28 @@ It is not a demo release.
 **Goal:** the whole story can be played from start to end.
 **Skills:** `dialogue-systems`, `playtesting:playtest`
 
-- [ ] **Story check before:** read "The ending", then the rule about the secret
-- [ ] Scene 18, Free: normal-size secret room, two chairs, Tara with the radio, four students, Mr. Kael and the police
-- [ ] Scene 19, The walk home: 3 minutes of walking in a normal, small school at sunrise
-- [ ] Scene 20, Home: the player believes the game is over
-- [ ] Scene 21, Not again: the TV noise returns
-- [ ] Scene 22, Good morning: the truth, Tara's voice, the clear school photo, Mr. Kael's kind note, and the picture closes like an old TV
-- [ ] Credits only after Scene 22, never before
-- [ ] Add the ending to story mode and the loading screen, with no chapter name or tip that spoils it
-- [ ] The ending is bright with normal colours, so the dark in Scene 21 is a shock
-- [ ] No horror attack in the ending
-- [ ] Play the whole game in one saved run
+- [x] **Story check before:** read "The ending", then the rule about the secret
+- [x] Scene 18, Free: normal-size secret room, two chairs, Tara with the radio, four students, Mr. Kael and the police
+- [x] Scene 19, The walk home: 3 minutes of walking in a normal, small school at sunrise
+- [x] Scene 20, Home: the player believes the game is over
+- [x] Scene 21, Not again: the TV noise returns
+- [x] Scene 22, Good morning: the truth, Tara's voice, the clear school photo, Mr. Kael's kind note, and the picture closes like an old TV
+- [x] Credits only after Scene 22, never before
+- [x] Add the ending to story mode and the loading screen, with no chapter name or tip that spoils it
+- [x] The ending is bright with normal colours, so the dark in Scene 21 is a shock
+- [x] No horror attack in the ending
+- [x] Play the whole game in one saved run (robot player, `-- 1 whole`)
 - [ ] Ask at least three new people to play it all, and watch without helping
 - [ ] Fix rooms that are boring, confusing or too long
 
 **Done when**
 
 - [ ] **Horror check:** a calm, safe ending, broken when the TV noise returns
-- [ ] The full game can be finished
+- [x] The full game can be finished
 - [ ] No tester guessed the dream because of something the game showed
 - [ ] Testers can explain the story in their own words
 - [ ] Layouts are approved and will not change during art work
-- [ ] **Story check after:** compared with the story document, with no difference left unexplained
+- [x] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md
 
 ---

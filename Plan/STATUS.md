@@ -4,8 +4,8 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 
 | | |
 |---|---|
-| Last updated | 2026-12-26 |
-| Current phase | Phase 15: The ending. Phases 1 to 14 are not closed yet: they wait for people and a phone |
+| Last updated | 2026-12-28 |
+| Current phase | Phase 16: Look. Phases 1 to 15 are not closed yet: they wait for people and a phone |
 | Next task | Play the test room and the test chapter on PC and phone, then close Phases 1 to 4 |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
 | Test phone | Team member chooses it at the start of Phase 2 |
@@ -31,7 +31,7 @@ Use only: not started, in progress, blocked, review, done.
 | 12 | Chapter 8 in grey, principal's tower | | review | yes | yes, by Claude | |
 | 13 | Chapter 9 in grey, hidden castle | | review | yes | yes, by Claude | |
 | 14 | Chapter 10 in grey, control room | | review | yes | yes, by Claude | |
-| 15 | Ending in grey | | not started | no | no | |
+| 15 | Ending in grey | | review | yes | yes, by Claude | |
 | 16 | Look | | not started | no | no | |
 | 17 | Characters | | not started | no | no | |
 | 18 | Final art | | not started | no | no | |
@@ -74,6 +74,7 @@ A suggested answer is not a decision. Write the real answer in the last column.
 | Puzzle 7: the torch dies, but the story also says it never runs out. When does it work again? | It comes back on at the end of Scene 4, in the library | Phase 6 | Not answered. The suggestion is built for now, and is easy to change |
 | Puzzle 28: Aran climbs down out of the sleeping room, but Puzzles 30 and 31 need beds again. Where are they? | A second, smaller sleeping room downstairs, with the four students' beds and lockers | Phase 11 | The owner was asked and wrote "next". Built as suggested |
 | Some Little Lights can be missed, such as under the stage before the ink flood. Can players go back? | Yes, by replaying a chapter from the menu | Phase 5 | Yes, by replaying a chapter from the menu |
+| Whose names go into the credits? The game shows only its title, the engine and "Thank you for playing" now | The names or studio name that the owner writes here | Phase 20 | |
 
 ## Phase test record
 
@@ -101,6 +102,7 @@ One row each time a phase is closed.
 | 2.5D story game in Godot | 2026-12-26 |
 | Android and PC. iOS skipped because it needs a Mac and a paid Apple account | 2026-12-26 |
 | The owner makes the plan. One team member builds the game | 2026-12-26 |
+| Go through all the phases without asking between them. Public release, money and accounts still need the owner | 2026-12-28 |
 | Build the next phases one after another without waiting. Tests that need people or a phone are done later, and stay open here | 2026-12-26 |
 | Puzzles 6, 8, 25 and 36: gaps filled, see "Owner's additions" in STORY_MAP.md | 2026-12-26 |
 | Build the complete game, not a demo | 2026-12-26 |
@@ -130,6 +132,7 @@ Newest first.
 
 | Date | What was done | Tested on | Next |
 |---|---|---|---|
+| 2026-12-28 | Phase 15 built: the ending in grey, Scenes 18 to 22, the walk home, the picture that closes like an old TV, "The end." and the credits. The ending is a chapter with no name and no tip. Building choices to check: Aran has no torch and no Little Lights in real life; small stops at the lockers, the door and the sun happen by themselves; the sun rises while he walks; Nila says her name three times, as the acting part asks; after the end, Continue Story opens Scene 20 again. Left for the art phases: Tara's bag, the student looking at her hands, sweat, and Aran touching the bed, the wall and his face. OpenGame GUI has no credits screens, so title and message screens were looked at: Dread Vessel, Boxspan Finale, Signal Ruins and Forest Crate Crossing | A robot player walks home in 167 seconds and reaches the title, also when every scene is skipped. He also played all 10 chapters and the ending in one saved run (650 checks). Pictures checked on PC. Not played by a person or on a phone: the horror check, and whether testers guess the secret, are open | Phase 16 |
 | 2026-12-28 | The project is on GitHub (github.com/Vishnu25112003/the_castle_class), the first backup outside this computer. The Git history was started again that day, so commits before it are gone. No files are missing. The repository is public, and holds the whole story | All 33 test groups passed on the pushed code | Make the repository private |
 | 2026-12-28 | Phase 14 built: Chapter 10 in grey, with Puzzles 41 to 43, Attacks 29 and 30, Scenes 16 and 17 and the small scare. 1300 jars are drawn in two calls. Building choices to check: the chalk cloud moves slowly and Aran walks inside it; the Warden runs exactly where Aran ran; while Aran forgets, a searching light crosses the room and he hides at the jar racks; the noise waves from the first fight are Mr. Kael's attack in Puzzle 43; Sam's wire joins by itself at the top of the lift; Mr. Kael is held for 10 seconds, and 0.6 more for each Little Light. The game goes to the title after Scene 17 until the ending is built | A robot player finishes the chapter with button presses three times in a row, and the last part with 0, 9 and 18 Little Lights. Tested mistakes: waiting until the Librarian has finished, walking without the cloud, and letting the heat come back. All older chapters pass again. Pictures checked on PC. Speed on a phone was not measured. Not played by a person | Phase 15 |
 | 2026-12-28 | Phase 13 built: Chapter 9 in grey, with Puzzles 37 to 40, Attacks 25 to 28, Scenes 14 and 15, the turning classroom, the false home, the road of three voices and both lights. Changed for the whole game: an empty place no longer stops Aran from taking a thing beside it. Building choices to check: without the curtain Aran only falls and wakes up beside it; a key that falls on the wide cracks goes back to the ceiling; False Tara's first two answers repeat her words from Scene 15; a falling stone catches Aran, and a light ring shows the place 1.35 seconds before; after the first foot he has 7.5 seconds to reach the door. With "less motion" the room turns in the dark | A robot player finishes the chapter with button presses, three times in a row, and won the road 24 of 24 times. A turn without the curtain, a lost key and eating too long were tested too. All older chapters pass again. Pictures checked on PC. The "less motion" turn was not tested on its own. Not played by a person or on a phone | Phase 14 |

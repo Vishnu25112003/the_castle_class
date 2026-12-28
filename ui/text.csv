@@ -209,3 +209,25 @@ TEST_CHAPTER,Test chapter
 TEST_CLUE,This is a test clue: pull the block onto the light square.
 TEST_LINE_1,This is a test line. I can walk while I speak.
 TEST_LINE_2,"Now I stand still, and the camera comes near."
+END_S18_KNOW,Aran! Say something. Do you know me?
+END_S18_TARA,You are Tara. You never stopped.
+END_S18_RADIO,"You repaired it, and it brought me to you."
+END_S18_NILA_1,My name is Nila.
+END_S18_NILA_2,My name is Nila!
+END_S19_FIRST,What do you want to do first?
+END_S19_NOTHING,Nothing. I want to sit at home and do nothing.
+END_S21_NO,"No. No, no... not again!"
+END_S21_REAL,I beat you! I came home! This is my real life!
+END_S21_CALL_1,Aran...
+END_S21_CALL_2,Aran!
+END_S21_CALL_3,ARAN!
+END_S22_UP,How many times must I call you? Get up! You will be late for school!
+END_S22_WAS,It was... a dream?
+END_S22_WHAT,What dream? Go and brush your teeth!
+END_S22_HURRY,"Aran, hurry up! I am not waiting for you!"
+END_NOTE,"Good work, Aran."
+END_THE_END,The end.
+CREDITS_TITLE,The Castle School
+CREDITS_ENGINE,Made with Godot Engine
+CREDITS_ENGINE_BY,"Godot Engine contributors, MIT licence"
+CREDITS_THANKS,Thank you for playing.

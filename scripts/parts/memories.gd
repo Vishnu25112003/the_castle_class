@@ -266,3 +266,45 @@ static func empty_bed() -> Texture2D:
 	image.fill_rect(Rect2i(22, 38, 5, 42), Color(0.35, 0.25, 0.18))
 	image.fill_rect(Rect2i(109, 50, 5, 30), Color(0.35, 0.25, 0.18))
 	return ImageTexture.create_from_image(image)
+
+
+## The funny show: a round man chases his hat.
+static func funny_show(second: bool) -> Texture2D:
+	var image := _paper(Color(0.98, 0.85, 0.35))
+	image.fill_rect(Rect2i(0, 66, 160, 24), Color(0.35, 0.7, 0.4))
+	_disc(image, Vector2i(26, 18), 9, Color(1.0, 0.98, 0.85))
+	var x := 58 if second else 50
+	var y := 50 if second else 56
+	_disc(image, Vector2i(x, y), 15, Color(0.85, 0.25, 0.25))
+	_disc(image, Vector2i(x + 3, y - 20), 10, Color(0.95, 0.75, 0.6))
+	_disc(image, Vector2i(x + 7, y - 22), 2, Color.BLACK)
+	_disc(image, Vector2i(x + 13, y - 18), 3, Color(0.9, 0.3, 0.3))
+	image.fill_rect(Rect2i(x + 10, y - 4, 20, 4), Color(0.95, 0.75, 0.6))
+	for i in 2:
+		image.fill_rect(Rect2i(x - 9 + i * 12 + (3 if second else 0), y + 13, 5, 11), Color(0.2, 0.25, 0.6))
+	var hat := Vector2i(118, 22 if second else 34)
+	image.fill_rect(Rect2i(hat.x - 15, hat.y + 11, 30, 4), Color(0.15, 0.15, 0.4))
+	image.fill_rect(Rect2i(hat.x - 9, hat.y - 4, 18, 15), Color(0.15, 0.15, 0.4))
+	return ImageTexture.create_from_image(image)
+
+
+## The school photo: Nila, Ravi, Leela and Sam. Every face is clear.
+static func school_photo() -> Texture2D:
+	var image := _paper(Color(0.72, 0.86, 0.95))
+	image.fill_rect(Rect2i(0, 62, 160, 28), Color(0.55, 0.7, 0.4))
+	for i in 4:
+		var x := 25 + i * 37
+		var girl := i % 2 == 0
+		var hair: Color = [Color(0.07, 0.06, 0.06), Color(0.07, 0.06, 0.06), Color(0.24, 0.13, 0.07), Color(0.14, 0.09, 0.06)][i]
+		if girl:
+			image.fill_rect(Rect2i(x - 14, 34, 28, 28), hair)
+		image.fill_rect(Rect2i(x - 14, 56, 28, 34), Color(0.95, 0.95, 0.97))
+		_disc(image, Vector2i(x, 34), 14, hair)
+		_disc(image, Vector2i(x, 38), 12, Color(0.7, 0.51, 0.39))
+		for side: int in [-1, 1]:
+			_disc(image, Vector2i(x + side * 5, 36), 2, Color.WHITE)
+			_disc(image, Vector2i(x + side * 5, 36), 1, Color(0.1, 0.06, 0.05))
+		for k in range(-5, 6):  # A wide smile.
+			image.fill_rect(Rect2i(x + k, 45 - absi(k * k) / 9, 1, 2), Color(0.98, 0.98, 0.95))
+			image.set_pixel(x + k, 47 - absi(k * k) / 9, Color(0.6, 0.2, 0.2))
+	return ImageTexture.create_from_image(image)
