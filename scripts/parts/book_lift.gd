@@ -10,6 +10,8 @@ const ARAN := 2
 
 @export var rise := 7.0
 @export var other_x := -3.0
+## The white face on the rope. It is gone after Attack 30.
+@export var climber := true
 
 var weight := 0
 var moving := false
@@ -114,7 +116,7 @@ func _ride(player: Player, delta: float) -> void:
 	player.global_position = _a.global_position + Vector3(0, 0.08, 0)
 	var slow := speed < 2.0
 	# Halfway, a white face is climbing the rope under him.
-	_beast.visible = slow and _a.position.y > rise * 0.4
+	_beast.visible = climber and slow and _a.position.y > rise * 0.4
 	_beast.position = Vector3(0, _a.position.y - lerpf(6.0, 3.4, _a.position.y / rise), -0.3)
 	if _a.position.y >= rise:
 		moving = false

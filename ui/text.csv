@@ -191,6 +191,20 @@ C9_VOICE_GO,Brother! Keep going.
 C9_VOICE_RADIO,(radio noise) Brother! Keep going.
 C9_END_TARA,"Aran! I followed the signal of your radio, and I found the room! The police are coming! I am outside the machine! Switch it off from inside!"
 C9_END_ARAN,I am coming!
+CHAPTER_10,Chapter 10: The control room
+HELP_JARS,Every light in a jar belongs to somebody.
+C10_P41_CLUE,I know all of them. They cannot scare me again.
+C10_P42_CLUE,I forgot. But my watch did not.
+C10_P43_CLUE,He is alone. We are not.
+C10_S16_DIES,"If you switch this off, my son dies again."
+C10_S16_ALIVE,"He is already gone, sir. These students are still alive."
+C10_S16_SON,You were like a son to me.
+C10_S16_DELETE,Then why did you try to delete me?
+C10_EXAM,What is your name?
+C10_EVERY_TIME,"You can take my memory. But I will find it again, every time."
+C10_A30_ARAN,I am not afraid of you now.
+C10_S17_ARJUN,Arjun... I only wanted to hear your voice again.
+C10_S17_REST,"Let him rest, sir."
 TEST_CHAPTER,Test chapter
 TEST_CLUE,This is a test clue: pull the block onto the light square.
 TEST_LINE_1,This is a test line. I can walk while I speak.

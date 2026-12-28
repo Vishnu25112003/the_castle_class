@@ -708,50 +708,50 @@ It is not a demo release.
 **Goal:** the final fight in three parts, about 35 minutes.
 **Skills:** `level-design`, `puzzle`, `game-feel`, `godot-gdscript-headless-testing`, `game-ai`, `godot-animation`, `performance-optimization`
 
-- [ ] **Story check before:** read Chapter 10 completely
-- [ ] Build the rooms with plain blocks at giant size
-- [ ] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
-- [ ] Light test: 75% dark, one or two real lights in each room, as written in the chapter's "Light" part
-- [ ] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
-- [ ] No Little Lights are placed here. Use the ones already found, and test with 0, 9 and 18
-- [ ] Add temporary sounds where a puzzle depends on hearing
+- [x] **Story check before:** read Chapter 10 completely
+- [x] Build the rooms with plain blocks at giant size
+- [x] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
+- [x] Light test: 75% dark, one or two real lights in each room, as written in the chapter's "Light" part
+- [x] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
+- [x] No Little Lights are placed here. Use the ones already found, and test with 0, 9 and 18
+- [x] Add temporary sounds where a puzzle depends on hearing
 
 **New parts to build**
 
-- [ ] Faster versions of all four monsters
-- [ ] Abilities taken away one by one, then returned
-- [ ] Hundreds of jars, drawn cheaply
-- [ ] Wall of TV noise and four wires
-- [ ] Little Lights that hold Mr. Kael
+- [x] Faster versions of all four monsters
+- [x] Abilities taken away one by one, then returned
+- [x] Hundreds of jars, drawn cheaply
+- [x] Wall of TV noise and four wires
+- [x] Little Lights that hold Mr. Kael
 
 **Puzzles**
 
-- [ ] Puzzle 41, Fear: Librarian, Watcher, Warden, Shadows
-- [ ] Puzzle 42, Forgetting: radio, paper bird, exam paper, write ARAN. Jump back still works, or no attack comes
-- [ ] Puzzle 43, Remembering: four jars, last mirror, main switch
+- [x] Puzzle 41, Fear: Librarian, Watcher, Warden, Shadows
+- [x] Puzzle 42, Forgetting: radio, paper bird, exam paper, write ARAN. Jump back still works, or no attack comes
+- [x] Puzzle 43, Remembering: four jars, last mirror, main switch
 
 **Horror attacks**
 
-- [ ] Attack 29, Bone Man, Ten skeletons: ten copies, the tenth attacks from behind
-- [ ] Attack 30, Scratcher, The Scratcher's last jump: back, back, then sideways. Watch and light give the hint
+- [x] Attack 29, Bone Man, Ten skeletons: ten copies, the tenth attacks from behind
+- [x] Attack 30, Scratcher, The Scratcher's last jump: back, back, then sideways. Watch and light give the hint
 
 **Small scare**
 
-- [ ] All the lights in the jars go out for three seconds. It never hurts Aran
+- [x] All the lights in the jars go out for three seconds. It never hurts Aran
 
 **Scenes**
 
-- [ ] Scene 16, Teacher and student
-- [ ] Scene 17, The last light: the castle falls
+- [x] Scene 16, Teacher and student
+- [x] Scene 17, The last light: the castle falls
 
 **Done when**
 
-- [ ] Everything happens in the order written in `STORY_MAP.md`
+- [x] Everything happens in the order written in `STORY_MAP.md`
 - [ ] Every attack can be escaped by a new player who notices the warning, and none feels like a repeat
 - [ ] **Horror check:** every old fear returns, and Aran loses his abilities one by one
 - [ ] Every old idea is recognised without new teaching
-- [ ] Winning is possible with no Little Lights
-- [ ] The chapter can be finished three times in a row without a serious bug
+- [x] Winning is possible with no Little Lights
+- [x] The chapter can be finished three times in a row without a serious bug
 - [ ] No puzzle can become impossible to finish
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md

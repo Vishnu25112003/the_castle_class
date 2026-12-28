@@ -227,6 +227,7 @@ static func kael() -> Node3D:
 		GreyBox.mesh(man, Vector3(0.16, 1.1, 0.2), Vector3(side * 0.4, 1.35, 0), coat, 0.06)
 		GreyBox.mesh(man, Vector3(0.14, 0.2, 0.2), Vector3(side * 0.14, 0.1, 0.02), Color(0.05, 0.05, 0.05))
 	var glasses := glasses_only()
+	glasses.name = "Glasses"
 	glasses.position = Vector3(0, 2.18, 0.17)
 	man.add_child(glasses)
 	return man

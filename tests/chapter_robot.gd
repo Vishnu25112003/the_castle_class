@@ -2497,6 +2497,7 @@ func _hidden_4() -> void:
 	await until(func(): return not loader.busy, 900)
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(9 in data["finished"] or 9.0 in data["finished"], "Chapter 9 is finished")
+	check(game.chapter != null and game.chapter.number == 10, "Chapter 10 starts by itself")
 
 
 func _hidden_mistakes() -> void:
@@ -2537,3 +2538,343 @@ func _hidden_mistakes() -> void:
 	await until(func(): return not game.busy, 600)
 	await free_to_move()
 	check(game.now["memory"] >= 0.0 and p.control, "and begins again", p.global_position)
+
+
+# --- Chapter 10 -----------------------------------------------------------------------------
+
+const KNOWN := ["aran", "kael", "tara"]
+const S16 := ["c10_scene_16", "c10_scene_16_start"]
+const FEARS := ["c10_fear_1", "c10_fear_2", "c10_fear_3"]
+
+
+func _chapter_10() -> void:
+	match part():
+		"a":
+			await open(10, {"known": KNOWN, "memory": 100.0})
+			await free_to_move()
+			await _control_1()
+			await _control_2()
+			await _control_3()
+			await _control_4()
+		"b":
+			await open(10, {"place": [25.0, 0.05, 0.6], "attacks": ["c10_a29"], "seen": S16, "known": KNOWN, "memory": 100.0})
+			await free_to_move()
+			await _control_2()
+		"c":
+			await open(10, {"place": [113.0, 0.05, 0.6], "attacks": ["c10_a29"], "solved": ["c10_p41"], "seen": S16 + FEARS, "known": KNOWN, "memory": 100.0})
+			await free_to_move()
+			await _control_3()
+		"d", "d9", "d18":
+			var lights := []
+			for i in int(part().substr(1)):
+				lights.append("test_light_%d" % i)
+			await open(10, {"place": [167.5, 0.05, 0.6], "attacks": ["c10_a29", "c10_a30"], "solved": ["c10_p41", "c10_p42"], "seen": S16 + FEARS, "known": KNOWN, "memory": 100.0, "lights": lights})
+			await free_to_move()
+			await _control_4()
+		"lost":
+			await _control_mistakes()
+
+
+func _control_1() -> void:
+	press(&"move_right", true)
+	check(await until(func(): return "Mr. Kael: If you switch" in hud.words(), 1500), "Scene 16", hud.words())
+	release()
+	await free_to_move()
+	check(game.chapter.skeletons.size() == 10, "ten skeletons stand around him", game.chapter.skeletons.size())
+	press(&"move_right", true)
+	await escape("Attack29")
+	check(game.chapter.skeletons.is_empty(), "all ten fall into loose bones")
+	await free_to_move()
+
+
+## Goes to a place in x and z at the same time.
+func _to(x: float, z: float, run := false, limit := 600) -> void:
+	for i in limit:
+		if p == null or game.busy:
+			break
+		var gap := Vector2(x - p.global_position.x, z - p.global_position.z)
+		if gap.length() < 0.2:
+			break
+		press(&"run", run)
+		press(&"move_right", gap.x > 0.12)
+		press(&"move_left", gap.x < -0.12)
+		press(&"move_near", gap.y > 0.12)
+		press(&"move_away", gap.y < -0.12)
+		await physics_frame
+	release()
+
+
+func _control_2() -> void:
+	var fear: Puzzle = game.chapter.get_node("Fear")
+	await walk(28.0)
+	await tap(&"grab")
+	check(await until(func(): return fear.keeper.state == Monster.State.BUSY, 60), "the Librarian picks up the jars")
+	await wait(50)
+	await walk(46.6, false, true)
+	check(fear.step == 1, "he passes the Librarian", [fear.step, p.global_position])
+	await wait(20)
+	await depth(0.0)
+	await tap(&"grab")
+	check(fear.eye.cloud >= 0.0, "white cloud", p.global_position)
+	for i in 1200:
+		if fear.step > 1 or game.busy:
+			break
+		var gap: float = fear.eye.cloud_x + 0.5 - p.global_position.x
+		press(&"move_right", gap > 0.0)
+		await physics_frame
+	release()
+	check(fear.step == 2, "he crosses inside the cloud", [fear.step, p.global_position])
+	await walk(70.2)
+	check(await until(func(): return fear.warden.running, 200), "the Warden runs in", p.global_position)
+	for i in 3:
+		for place: Vector2 in [Vector2(83.8, 1.4), Vector2(83.8, -1.4), Vector2(73.2, -1.4), Vector2(73.2, 1.4)]:
+			if fear.step == 2:
+				await _to(place.x, place.y, true)
+	check(fear.step == 3, "his shoelaces tie themselves", [fear.warden.turned, p.global_position if p else null])
+	await wait(20)
+	await depth(0.6)
+	await walk(91.5)
+	if p.torch.is_on:
+		await tap(&"torch")
+	check(await until(func(): return fear.friends.remembers(), 300), "the Shadows remember him", fear.friends.still)
+	for i in 3:
+		press(&"jump", true)
+		await wait(14)
+		press(&"jump", false)
+		await wait(50)
+	check(await until(func(): return game.is_marked("solved", "c10_p41"), 300), "Puzzle 41 solved", fear.friends.jumps)
+	await free_to_move()
+
+
+## Goes from rack to rack, and hides there while the light is out or near.
+func _hide_and_go(x: float) -> void:
+	var puzzle: Puzzle = game.chapter.get_node("Forget")
+	for i in 6000:
+		if p == null or game.busy or absf(p.global_position.x - x) < 0.12:
+			break
+		var here := p.global_position.x
+		var side := signf(x - here)
+		var next := x
+		for rack: float in puzzle.RACKS:
+			if (rack - here) * side > 0.15 and absf(rack - here) < absf(next - here):
+				next = rack
+		var time_left: float = puzzle.PAUSE - puzzle._time if not puzzle.sweeping else 0.0
+		var hiding: bool = puzzle.RACKS.any(func(rack: float): return absf(rack - here) < 0.9)
+		var go: bool = not hiding or time_left > absf(next - here) / 2.6 + 0.9
+		press(&"crouch", hiding and not go)
+		press(&"move_right", go and side > 0.0)
+		press(&"move_left", go and side < 0.0)
+		await physics_frame
+	release()
+	await wait(4)
+
+
+## Waits at the nearest rack until the light is gone.
+func _wait_for_dark() -> void:
+	var puzzle: Puzzle = game.chapter.get_node("Forget")
+	if not puzzle.sweeping and puzzle._time < 1.2:
+		return
+	press(&"crouch", true)
+	await until(func(): return not puzzle.sweeping and puzzle._time < 0.3, 2400)
+	release()
+	await wait(10)
+
+
+func _control_3() -> void:
+	var forget: Puzzle = game.chapter.get_node("Forget")
+	check(await until(func(): return not p.abilities[&"run"], 400), "first he cannot run")
+	check(await until(func(): return not p.abilities[&"jump"], 400), "then he cannot jump")
+	check(await until(func(): return not p.abilities[&"push"], 400), "then he cannot push")
+	check(await until(func(): return game.is_marked("seen", "c10_forgot"), 400), "the number is 10", hud.memory_text())
+	check(not "aran" in game.now["known"] and "10%" in hud.memory_text(), "he is Boy again", hud.memory_text())
+	await _hide_and_go(123.0)
+	await _wait_for_dark()
+	await walk(125.0)
+	await tap(&"grab")
+	check(forget.found() == 1 and p.global_position.x < 126.0, "the radio", p.global_position)
+	await _hide_and_go(127.0)
+	await _wait_for_dark()
+	await walk(128.1, false, false, 200)
+	check(p.abilities[&"push"] and await drag(&"move_right", func(): return forget.box.is_down, 900), "pushes the box of jars away", [p.global_position, forget.box.global_position])
+	await _hide_and_go(131.6)
+	await _wait_for_dark()
+	await walk(134.0)
+	await tap(&"grab")
+	check(forget.found() == 2 and p.abilities[&"jump"], "the paper bird", p.global_position)
+	await _hide_and_go(139.0)
+	await _wait_for_dark()
+	await walk(143.5, true)
+	await _hide_and_go(143.5)
+	await _wait_for_dark()
+	await walk(146.0)
+	await depth(-0.6)
+	await dial(game.chapter.get_node("NameLock"))
+	check(await until(func(): return "Aran: You can take my memory" in hud.words(), 300), "his name comes back", hud.words())
+	check(await until(func(): return game.is_marked("solved", "c10_p42"), 900), "Puzzle 42 solved")
+	check(p.abilities.values().all(func(can: bool): return can) and game.now["memory"] == 100.0, "he can do everything again")
+	await free_to_move()
+	await _last_jump()
+
+
+func _last_jump() -> void:
+	var attack: HorrorAttack = game.chapter.get_node("Attack30")
+	press(&"move_right", true)
+	check(await until(func(): return attack.state == HorrorAttack.State.WARNING, 600), "the beast walks around him", p.global_position)
+	release()
+	for i in 2:
+		check(await until(func(): return attack.state == HorrorAttack.State.ATTACKING, 600), "jump %d comes" % (i + 1))
+		await wait(20)
+		await _jump()
+		await wait(4)
+	check(await until(func(): return "not afraid of you" in hud.words(), 200), "I am not afraid of you now", hud.words())
+	check(attack._lamp.visible and p.watch.strength >= 0.0, "light falls on the empty place")
+	check(await until(func(): return attack.state == HorrorAttack.State.ATTACKING, 600), "the biggest jump comes")
+	await wait(15)
+	var side: StringName = &"move_away" if attack.free_side() < 0.0 else &"move_near"
+	press(side, true)
+	await wait(2)
+	await _jump()
+	release()
+	check(attack.state != HorrorAttack.State.ATTACKING and not game.busy, "he jumps to the side", p.global_position)
+	await wait(150)
+	check(game.is_marked("attacks", "c10_a30"), "the beast is chalk dust")
+
+
+## From pillar to pillar, each time just after a wave.
+func _behind_pillars(x: float) -> void:
+	var waves: NoiseWaves = game.chapter.get_node("Waves")
+	for i in 6000:
+		if p == null or game.busy or absf(p.global_position.x - x) < 0.12:
+			break
+		var here := p.global_position.x
+		var side := signf(x - here)
+		var next := x
+		for place in waves.shelters:
+			if (place - here) * side > 0.15 and absf(place - here) < absf(next - here):
+				next = place
+		var left := waves.EVERY - waves.RISING - waves.TRAVEL - waves.time if waves.wave == NoiseWaves.Wave.NONE else 0.0
+		var go := not waves.is_safe(here) or left > absf(next - here) / 2.6 or not waves.active
+		press(&"move_right", go and side > 0.0)
+		press(&"move_left", go and side < 0.0)
+		await physics_frame
+	release()
+	await wait(4)
+
+
+func _after_wave() -> void:
+	var waves: NoiseWaves = game.chapter.get_node("Waves")
+	await until(func(): return waves.wave == NoiseWaves.Wave.MOVING, 900)
+	await until(func(): return waves.wave == NoiseWaves.Wave.NONE, 200)
+
+
+func _nilas_door() -> void:
+	var doors: BellDoors = game.chapter.get_node("JarDoors")
+	for i in 20:
+		for number in 3:
+			var x := doors.places[number].x
+			await _behind_pillars([170.0, 174.2, 178.7][number])
+			await _after_wave()
+			await walk(x)
+			if await until(func(): return p.watch.is_ticking(), 75) and doors.right == number:
+				await tap(&"grab")
+				await wait(5)
+				if game.is_marked("seen", "c10_jar_nila"):
+					return
+	check(false, "finds Nila's door")
+
+
+func _control_4() -> void:
+	var c: Chapter = game.chapter
+	var end: Puzzle = c.get_node("Remember")
+	press(&"move_right", true)
+	check(await until(func(): return c.jars.brightness == 0.0, 600), "all lights go out", p.global_position)
+	release()
+	check(await until(func(): return c.jars.brightness == 1.0, 300), "and come back")
+	await _nilas_door()
+	check(end.joined() == 1, "Nila's jar")
+	await _behind_pillars(183.2)
+	await _after_wave()
+	await walk(185.4)
+	await tap(&"grab")
+	check(end.heat == -1, "the heat goes to the ice", p.global_position)
+	await walk(190.0, false, true)
+	await tap(&"grab")
+	check(end.joined() == 2, "Ravi's jar", p.global_position)
+	await walk(208.2, false, true)
+	check(p.global_position.x > 207.0, "crosses the frozen bridge", p.global_position)
+	await tap(&"grab")
+	check(end.joined() == 3, "Leela's jar", p.global_position)
+	var lift: BookLift = c.get_node("JarLift")
+	for i in 3:
+		var jar: Node3D = c.get_node("EmptyJar%d" % (i + 1))
+		await depth(jar.global_position.z)
+		await walk(jar.global_position.x - 0.5)
+		await tap(&"grab")
+		await wait(6)
+		check(p.carried == jar, "takes an empty jar", [p.global_position, jar.global_position])
+		await depth(0.2)
+		await walk(213.0)
+		await tap(&"grab")
+		await wait(6)
+		check(lift.weight == i + 1, "it is in the basket", [lift.weight, p.global_position])
+	await walk(216.0)
+	check(await until(func(): return end.joined() == 4, 900), "Sam's jar", [p.global_position, lift.weight])
+	await depth(1.0)
+	await walk(222.2, false, false, 400)
+	await wait(60)
+	check(p.global_position.y < 0.3, "comes down again", p.global_position)
+	await _after_first_wave(225.6)
+	await depth(-0.4)
+	check(await drag(&"move_away", func(): return end.held >= 0.0, 400), "the last mirror turns, and the wall breaks", [p.global_position, end.mirror.aim])
+	print("  held for %.1f seconds" % end.held)
+	await depth(0.8)
+	await walk(242.0)  # Even walking is quick enough.
+	await tap(&"grab")
+	check(await until(func(): return game.is_marked("solved", "c10_p43"), 100), "the main switch", [p.global_position, end.held])
+	check(await until(func(): return "Arjun..." in hud.words(), 1500), "Scene 17", hud.words())
+	check(await until(func(): return loader.busy, 4000), "the castle falls, and the chapter ends")
+	await until(func(): return not loader.busy, 900)
+	var data: Dictionary = SaveStore.read(game.path)["data"]
+	check(10 in data["finished"] or 10.0 in data["finished"], "Chapter 10 is finished")
+
+
+func _after_first_wave(x: float) -> void:
+	await walk(x)
+
+
+func _control_mistakes() -> void:
+	# He waits until the Librarian has finished, and pushes the shelf again.
+	await open(10, {"place": [25.0, 0.05, 0.6], "attacks": ["c10_a29"], "seen": S16, "known": KNOWN, "memory": 100.0})
+	await free_to_move()
+	var fear: Puzzle = game.chapter.get_node("Fear")
+	await walk(28.0)
+	await tap(&"grab")
+	check(fear.keeper._left == 5, "five jars fall", fear.keeper._left)
+	await walk(24.4)
+	check(await until(func(): return fear.keeper._left == 0, 2400), "she puts all of them back", fear.keeper._left)
+	await until(func(): return fear.keeper.state == Monster.State.WAITING, 900)
+	await walk(28.0)
+	await tap(&"grab")
+	check(fear.keeper._left == 5, "the shelf falls again", fear.keeper._left)
+	# Without the cloud, the eye sees him.
+	await open(10, {"place": [46.6, 0.05, 0.6], "attacks": ["c10_a29"], "seen": S16 + FEARS.slice(0, 1), "known": KNOWN, "memory": 100.0})
+	await free_to_move()
+	press(&"move_right", true)
+	check(await until(func(): return game.busy, 300), "the eye sees him outside the cloud")
+	release()
+	await until(func(): return not game.busy, 600)
+	await free_to_move()
+	check(p.global_position.x < 48.0 and p.control, "he begins again before the eye", p.global_position)
+	# The heat comes back while he waits. He can send it again.
+	await open(10, {"place": [185.4, 0.05, 0.6], "attacks": ["c10_a29", "c10_a30"], "solved": ["c10_p41", "c10_p42"], "seen": S16 + FEARS + ["c10_scare"], "known": KNOWN, "memory": 100.0})
+	await free_to_move()
+	var end: Puzzle = game.chapter.get_node("Remember")
+	await tap(&"grab")
+	check(end.heat == -1, "the heat goes away")
+	await _behind_pillars(187.6)
+	check(await until(func(): return end.heat == 1, 900), "Mr. Kael sends it back")
+	await _behind_pillars(183.2)
+	await _after_wave()
+	await walk(185.4)
+	await tap(&"grab")
+	check(end.heat == -1, "and it can be sent again", p.global_position)
