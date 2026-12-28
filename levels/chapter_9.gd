@@ -303,9 +303,9 @@ func _scene_14() -> void:
 			player.model.act = &"look"
 			Sounds.play(&"song_box", -8.0)},
 		{"wait": 2.0},
-		{"tv": 0.6, "clarity": 0.95, "time": 5.0, "picture": Memories.happy_father()},
+		{"tv": 0.6, "clarity": 1.0, "time": 5.0, "picture": Memories.happy_father()},
 		{"wait": 1.6},
-		{"tv": 0.55, "clarity": 0.95, "time": 5.0, "picture": Memories.empty_bed()},
+		{"tv": 0.55, "clarity": 1.0, "time": 5.0, "picture": Memories.empty_bed()},
 		{"wait": 2.4},
 		{"say": "C9_S14", "by": &"aran"},
 		{"wait": 1.4},

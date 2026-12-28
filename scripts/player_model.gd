@@ -20,7 +20,7 @@ var _breath := 0.0
 var _in_dark := false
 var _look_time := 3.0
 var _back := 0.0
-## For story scenes: &"lie", &"kneel" (holding his head), &"look" (at his hands), or empty.
+## For story scenes: &"lie", &"kneel" (holding his head), &"look" (at his hands), &"write", or empty.
 var act := &""
 var face: Face
 ## Story scenes can choose his feeling. Empty: his face follows what happens.
@@ -96,6 +96,8 @@ func pose(player: Player, delta: float) -> void:
 		turn = PI * 0.5
 	else:  # A little toward us, so we see his face.
 		turn = -0.42 if player.facing > 0.0 else PI + 0.42
+	if act == &"write":  # To the wall, but we still see a part of his face.
+		turn = PI * 0.5 - 0.6
 	turn = lerp_angle(turn, -PI * 0.5, to_us)
 	rotation.y = lerp_angle(rotation.y, turn, 1.0 - exp((-16.0 if to_us == 0.0 else -5.0) * delta))
 
@@ -162,6 +164,10 @@ func pose(player: Player, delta: float) -> void:
 		&"sun":  # His face to the sky.
 			arms = Vector2(-0.35, -0.35)
 			lean = 0.2
+		&"write":  # His hand makes the letters.
+			var now := Time.get_ticks_msec() * 0.001
+			arms = Vector2(0.1, 1.75 + 0.2 * sin(now * 13.0) + 0.12 * sin(now * 4.3))
+			lean = -0.12
 		&"reach":
 			arms = Vector2(0.1, 1.6)
 		&"no":  # Hands in his hair. He shakes his head.

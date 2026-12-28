@@ -197,11 +197,8 @@ func _ten_skeletons() -> void:
 	attack.escaped.connect(func():
 		Sounds.play(&"click", 4.0)
 		for bones in skeletons:
-			for part in bones.get_children():
-				var tween: Tween = part.create_tween().set_parallel()
-				tween.tween_property(part, "position:y", -1.45, 0.5 + randf() * 0.3).set_ease(Tween.EASE_IN)
-				tween.tween_property(part, "rotation:z", randf_range(-2.0, 2.0), 0.5)
-			get_tree().create_timer(2.5, false).timeout.connect(bones.queue_free)
+			SmallThings.break_apart(self, bones.global_position, 0.0, "bone", 10)
+			bones.queue_free()
 		skeletons.clear())
 
 
@@ -537,7 +534,7 @@ class JarBox:
 		super()
 		GreyBox.fill(self, Vector3(1.4, 2.2, 4.6), Color(0.3, 0.32, 0.38))
 		for i in 3:
-			GreyBox.mesh(self, Vector3(0.36, 0.55, 0.36), Vector3(0, 1.35, -1.4 + i * 1.4), Color(1.0, 0.86, 0.6), 0.9)
+			SmallThings.jar(self, Vector3(0, 1.38, -1.4 + i * 1.4), Vector3(0.36, 0.55, 0.36), Color(1.0, 0.86, 0.6), 1.6)
 
 	func can_move(motion: Vector3) -> bool:
 		if is_down or motion.x < 0.0:
@@ -683,8 +680,11 @@ func _forgetting() -> void:
 		for side: float in [-0.75, 0.75]:
 			GreyBox.mesh(self, Vector3(0.1, 1.1, 0.6), Vector3(x + side, 0.55, BACK + 0.4), METAL)
 		GreyBox.mesh(self, Vector3(1.7, 0.08, 1.6), Vector3(x, 1.15, BACK + 0.8), METAL, 0.05)
+		var jars := Node3D.new()
+		add_child(jars)
 		for i in 3:
-			GreyBox.mesh(self, Vector3(0.36, 0.55, 0.36), Vector3(x - 0.5 + 0.5 * i, 1.47, BACK + 0.8), Color(1.0, 0.86, 0.6), 0.5)
+			SmallThings.jar(jars, Vector3(x - 0.5 + 0.5 * i, 1.47, BACK + 0.8), Vector3(0.36, 0.55, 0.36), Color(1.0, 0.86, 0.6), 1.3)
+		Joiner.join(jars)
 		GreyBox.mesh(self, Vector3(1.9, 0.015, 3.6), Vector3(x, 0.01, 0.4), Color(0.1, 0.13, 0.22), 0.25)
 	var radio := OldRadio.new()  # Only its shape. It already burned out.
 	radio.position = Vector3(125.0, 0.6, BACK + 0.6)
@@ -705,7 +705,7 @@ func _forgetting() -> void:
 	GreyBox.mesh(self, Vector3(1.0, 0.8, 0.8), Vector3(134.0, 0.4, BACK + 0.6), STONE)
 	_thing("PaperBird", 134.0, puzzle.remember.bind(1))
 	GreyBox.solid(self, Vector3(1.6, 1.15, 5), Vector3(141.2, 1.15, 0), STONE)
-	GreyBox.mesh(self, Vector3(1.5, 0.9, 0.9), Vector3(146.0, 0.45, BACK + 0.55), Color(0.34, 0.25, 0.18))
+	SmallThings.table(self, Vector3(146.0, 0.9, BACK + 0.55), 1.5, 0.9)
 	GreyBox.mesh(self, Vector3(2.8, 1.9, 0.04), Vector3(146.0, 2.1, BACK + 0.1), Color(0.8, 0.78, 0.7), 0.2)
 	var question := Label3D.new()
 	question.text = "C10_EXAM"
@@ -725,7 +725,14 @@ func _forgetting() -> void:
 		puzzle.remember(2)
 		Game.learn_name(&"aran")
 		Game.remember(100.0)
-		await story.play("c10_every_time", [{"close": 0.5}, {"say": "C10_EVERY_TIME", "by": &"aran", "pause": 0.8}, {"wait": 0.6}])
+		await story.play("c10_every_time", [
+				{"close": 0.5},
+				{"do": func():
+					player.model.act = &"write"
+					Sounds.play(&"scratch", -8.0)},
+				{"wait": 1.3},
+				{"do": func(): player.model.act = &""},
+				{"say": "C10_EVERY_TIME", "by": &"aran", "pause": 0.8}, {"wait": 0.6}])
 		if is_inside_tree():
 			puzzle.solve())
 	if Game.is_finished("c10_p42"):
@@ -899,8 +906,8 @@ func _remembering() -> void:
 	var lamps: Array[MeshInstance3D] = []
 	for x: float in [185.4, 206.0]:
 		_thing("Lever%d" % (lamps.size() + 1), x, puzzle.send)
-		GreyBox.mesh(self, Vector3(0.9, 1.3, 0.7), Vector3(x, 0.65, BACK + 0.6), METAL, 0.06)
-		lamps.append(GreyBox.mesh(self, Vector3(0.5, 0.25, 0.1), Vector3(x, 1.5, BACK + 0.9), COLD, 1.0))
+		SmallThings.power_box(self, Vector3(x, 0, BACK + 0.6), Vector3(0.9, 1.3, 0.7))
+		lamps.append(Face.ball(self, Vector3(0.34, 0.34, 0.34), Vector3(x, 1.42, BACK + 0.6), COLD, 1.0))
 	var length := HOLE.y - HOLE.x
 	GreyBox.mesh(self, Vector3(length, 0.1, 5), Vector3((HOLE.x + HOLE.y) * 0.5, -1.2, 0), Color(0.05, 0.1, 0.2), 0.3)
 	var bridge := GreyBox.solid(self, Vector3(length, 0.35, 5), Vector3((HOLE.x + HOLE.y) * 0.5, 0, 0), Color(0.6, 0.8, 1.0))
@@ -930,6 +937,7 @@ func _remembering() -> void:
 		jar.add_to_group(&"lift_books")
 		jar.position = Vector3([210.4, 218.6, 221.4][i], 0.3, [0.9, 0.2, -0.6][i])
 		GreyBox.fill(jar, Vector3(0.36, 0.5, 0.36), Color(0.6, 0.75, 0.95))
+		SmallThings.dress(jar, "EmptyJar", Vector3(0.36, 0.5, 0.36), Color(0.6, 0.75, 0.95))
 		add_child(jar)
 	lift.reached_top.connect(func(): puzzle.join("sam"))
 	if Game.is_marked("seen", "c10_jar_sam"):
@@ -969,8 +977,11 @@ func _remembering() -> void:
 	GreyBox.mesh(self, Vector3(12.0, 11.0, 2.5), Vector3(239.0, 5.5, -5.2), Color(0.1, 0.11, 0.15), 0.1)
 	for i in 5:
 		GreyBox.mesh(self, Vector3(0.5, 0.5, 0.1), Vector3(235.0 + i * 2.0, 5.4, -3.9), Color(1.0, 0.25, 0.15), 1.4)
-	GreyBox.mesh(self, Vector3(1.0, 1.7, 0.6), Vector3(242.0, 0.85, BACK + 0.5), METAL, 0.1)
-	GreyBox.mesh(self, Vector3(0.16, 0.9, 0.16), Vector3(242.0, 1.9, BACK + 0.9), Color(0.9, 0.15, 0.1), 0.9)
+	SmallThings.power_box(self, Vector3(242.0, 0, BACK + 0.5), Vector3(1.0, 1.7, 0.6))
+	var red := Color(0.9, 0.15, 0.1)
+	for side: float in [-0.2, 0.2]:  # A big switch with two arms and one handle.
+		SchoolThings.round_bar(self, Vector3(242.0 + side, 1.35, BACK + 0.86), Vector3(242.0 + side, 2.1, BACK + 1.0), 0.04, Color(0.55, 0.57, 0.6))
+	SchoolThings.round_bar(self, Vector3(241.68, 2.12, BACK + 1.0), Vector3(242.32, 2.12, BACK + 1.0), 0.075, red, -1.0, 0.9)
 	add_lamp(Vector3(238.5, 3.6, 1.8), 1.5, 8.0)
 	_thing("MainSwitch", 242.0, func():
 		if puzzle.held >= 0.0:
@@ -981,11 +992,10 @@ func _remembering() -> void:
 ## A jar with a light, and its wire along the ceiling to the wall of noise.
 func _wire(friend: String, place: Vector3) -> void:
 	var parts: Array[MeshInstance3D] = []
-	GreyBox.mesh(self, Vector3(0.6, 0.85, 0.6), place, Color(0.5, 0.65, 0.85), 0.1)
-	parts.append(GreyBox.mesh(self, Vector3(0.66, 0.3, 0.66), place, Color.WHITE))
+	parts.append(SmallThings.jar(self, place, Vector3(0.6, 0.85, 0.6), Color.WHITE, 0.2))
 	var high := 6.6 + 0.2 * _wires.size()
-	parts.append(GreyBox.mesh(self, Vector3(0.08, high - place.y, 0.08), Vector3(place.x, (high + place.y) * 0.5, place.z), Color.WHITE))
-	parts.append(GreyBox.mesh(self, Vector3(WALL_X - place.x, 0.08, 0.08), Vector3((WALL_X + place.x) * 0.5, high, place.z), Color.WHITE))
+	parts.append(SchoolThings.round_bar(self, place + Vector3(0, 0.42, 0), Vector3(place.x, high, place.z), 0.035, Color.WHITE))
+	parts.append(SchoolThings.round_bar(self, Vector3(place.x, high, place.z), Vector3(WALL_X, high, place.z), 0.035, Color.WHITE))
 	_wires[friend] = parts
 
 

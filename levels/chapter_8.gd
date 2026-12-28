@@ -817,7 +817,7 @@ func _scene_12(gate: Node3D) -> void:
 		{"do": func(): player.model.act = &"sit"},
 		{"wait": 2.4},
 		{"memory": 70.0},
-		{"tv": 0.5, "clarity": 0.75, "time": 2.4, "picture": Memories.machine(false)},
+		{"tv": 0.5, "clarity": 0.92, "time": 2.4, "picture": Memories.machine(false)},
 		{"do": func():  # He looks at his hands, and tries to clean them.
 			player.model.act = &"look"
 			player.shake()
@@ -847,10 +847,12 @@ class LinesPuzzle:
 		var player := Game.chapter.player
 		player.control = false
 		door.visible = true
+		player.model.act = &"write"
 		door.visible_ratio_text()
 		await get_tree().create_timer(2.6, false).timeout
 		if not is_inside_tree():
 			return
+		player.model.act = &""
 		Sounds.play(&"thump", 3.0)
 		Sounds.play(&"creak")
 		var tween := create_tween()
@@ -909,8 +911,8 @@ func _hundred_lines() -> void:
 	bucket.name = "Bucket"
 	bucket.size = Vector3(0.8, 1.5, 1.4)
 	bucket.position = Vector3(137.5, TOP, -1.0)
-	var pail := GreyBox.mesh(bucket, Vector3(0.6, 0.6, 0.6), Vector3(0, 0.3, 0), Color(0.42, 0.46, 0.52), 0.2)
-	var rag := GreyBox.mesh(bucket, Vector3(0.5, 0.1, 0.4), Vector3(0, 0.64, 0), Color(0.5, 0.7, 0.8), 0.4)
+	var pail := SmallThings.bucket(bucket, Vector3(0, 0.3, 0))
+	var rag := Face.ball(bucket, Vector3(0.56, 0.16, 0.5), Vector3(0, 0.62, 0), Color(0.5, 0.7, 0.8), 0.3)
 	var moved := Game.is_marked("lights", "c8_bucket")
 	if moved:
 		pail.position = Vector3(0.7, 0.3, 0)

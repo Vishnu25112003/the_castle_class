@@ -378,7 +378,7 @@ func _scene_3() -> void:
 		{"say": "C2_S3_WHO", "by": &"aran"},
 		{"say": "C2_S3_SLEEP", "by": &"kael", "pause": 1.6},
 		{"do": func(): model.act = &"kneel"},
-		{"tv": 0.9, "clarity": 0.1, "time": 2.6, "picture": Memories.tall_shape()},
+		{"tv": 0.9, "clarity": 0.18, "time": 2.6, "picture": Memories.tall_shape()},
 		{"wait": 1.0},
 		{"do": func():
 			player.shaking = 0.0
@@ -505,7 +505,7 @@ func _scene_4() -> void:
 		{"do": func():
 			player.shaking = 0.0
 			warm.create_tween().tween_property(warm, "light_energy", 2.6, 1.2)},
-		{"tv": 0.55, "clarity": 0.75, "time": 3.2, "picture": Memories.sunny_day()},
+		{"tv": 0.55, "clarity": 0.35, "time": 3.2, "picture": Memories.sunny_day()},
 		{"memory": 2.0},
 		{"do": func(): model.act = &""},
 		{"wait": 1.0},

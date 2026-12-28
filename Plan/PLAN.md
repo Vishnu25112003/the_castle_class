@@ -827,7 +827,7 @@ It is not a demo release.
 
 - [x] **Story check before:** read "The people in the story", "The monsters", "The horror characters" and "How the characters show feelings"
 - [x] Design each one by its outline first
-- [ ] Aran: model, rig and all movements, including jump back, headache, hanging, swinging, sitting and writing
+- [x] Aran: model, rig and all movements, including jump back, headache, hanging, swinging, sitting and writing
 - [x] Aran's face: moving eyes, eyebrows and mouth, wet eyes and tears, for the seven feelings in the story
 - [x] Aran in normal play: looks behind him in the dark, relaxes near lamps, shakes after attacks, stands straighter as memory grows
 - [x] Librarian: tall, paper skin, huge ears, crying
@@ -841,7 +841,7 @@ It is not a demo release.
 - [x] **Hands:** one long grey arm, repeated many times
 - [x] **Ghost Girl:** long wet hair, feet above the floor, comes out of glass
 - [x] **Stone Giant:** only the hand, the eye and the foot
-- [ ] **Bone Man:** skeleton with wires, falls into loose bones
+- [x] **Bone Man:** skeleton with wires, falls into loose bones
 - [x] **Broken Doll:** cracked face, one eye, also inside False Tara
 - [x] Nobody looks like a Little Nightmares character
 - [x] Tara, with full face movement, and False Tara, whose smile never changes and who never blinks
@@ -876,7 +876,7 @@ It is not a demo release.
 - [x] Chapter 9: Arjun's bedroom, broken classroom, false home, dark road
 - [x] Chapter 10: stadium-size room, machine, hundreds of jars
 - [ ] Ending: normal-size school, Aran's home, his bedroom
-- [ ] Memory pictures: each one clearer than the last
+- [x] Memory pictures: each one clearer than the last
 - [ ] For each scene: two people act it for a phone camera first, then copy their faces, pauses and hands
 - [ ] Final version of all 22 scenes, following each scene's "Acting" part
 - [ ] Final version of all 30 horror attacks and 10 small scares

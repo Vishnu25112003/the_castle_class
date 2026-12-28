@@ -71,6 +71,7 @@ func _eye_puzzle() -> void:
 	bag.weight = 0.7
 	GreyBox.fill(bag, Vector3(1.1, 2.3, 1.5), Color(0.2, 0.28, 0.42))
 	bag.position = Vector3(17.6, 1.17, 1.6)
+	SmallThings.dress(bag, "Bag", Vector3(1.1, 2.3, 1.5), Color(0.2, 0.28, 0.42))
 	add_child(bag)
 
 	# The stage, and the Watcher on it.
@@ -178,7 +179,8 @@ func _exam_puzzle() -> void:
 
 	for i in 3:
 		var x := 75.0 + i * 4.5
-		GreyBox.solid(self, Vector3(1.6, 0.9, 1.2), Vector3(x, 0.9, -1.5), WOOD)
+		SchoolThings.hide_look(GreyBox.solid(self, Vector3(1.6, 0.9, 1.2), Vector3(x, 0.9, -1.5), WOOD))
+		SmallThings.table(self, Vector3(x, 0.9, -1.5), 1.6, 1.2)
 		var question := Label3D.new()
 		question.text = "C4_QUESTION"
 		question.font_size = 90
@@ -200,8 +202,7 @@ func _exam_puzzle() -> void:
 	add_lamp(Vector3(79.5, 4.2, -0.8), 1.7, 6.5, Color(0.75, 0.85, 1.0))
 
 	# A big pen and ink. Writing "Arjun" opens the floor.
-	GreyBox.mesh(self, Vector3(0.5, 0.6, 0.5), Vector3(77.3, 0.3, -1.6), Color(0.05, 0.05, 0.1))
-	GreyBox.mesh(self, Vector3(0.09, 1.6, 0.09), Vector3(77.35, 1.1, -1.6), Color(0.7, 0.6, 0.3), 0.1).rotation.z = -0.3
+	SmallThings.ink(self, Vector3(77.3, 0, -1.6))
 	var written := Label3D.new()
 	written.text = "C4_ARJUN"
 	written.font_size = 130
@@ -220,8 +221,12 @@ func _exam_puzzle() -> void:
 		written.visible = true
 		Sounds.play(&"scratch", -8.0)
 		player.control = false
+		player.model.act = &"write"
 		await get_tree().create_timer(1.2, false).timeout
-		if not is_inside_tree() or Game.busy:
+		if not is_inside_tree():
+			return
+		player.model.act = &""
+		if Game.busy:
 			return
 		Sounds.play(&"thump")
 		await blink_to(Vector3(71.5, 0.05, 1.0))
@@ -415,7 +420,7 @@ func _chairs_puzzle() -> void:
 		chair.position = Vector3(ROOM_X + 2.5 + i * 2.5, 0, -1.4)
 		add_child(chair)
 		puzzle.chairs.append(chair)
-		puzzle.lamps.append(GreyBox.mesh(self, Vector3(0.3, 0.3, 0.1), Vector3(chair.position.x, 3.1, BACK + 0.06), Color(0.1, 0.1, 0.12)))
+		puzzle.lamps.append(Face.ball(self, Vector3(0.34, 0.34, 0.16), Vector3(chair.position.x, 3.1, BACK + 0.06), Color(0.1, 0.1, 0.12)))
 	for i in 2:
 		var bag := Carryable.new()
 		bag.name = "Bag%d" % (i + 1)
@@ -423,7 +428,9 @@ func _chairs_puzzle() -> void:
 		bag.reach = 0.34
 		for axis: String in ["x", "y", "z"]:
 			bag.set("axis_lock_angular_" + axis, true)
-		GreyBox.fill(bag, Vector3(0.66, 0.6, 0.45), [Color(0.2, 0.28, 0.42), Color(0.42, 0.2, 0.18)][i])
+		var color: Color = [Color(0.2, 0.28, 0.42), Color(0.42, 0.2, 0.18)][i]
+		GreyBox.fill(bag, Vector3(0.66, 0.6, 0.45), color)
+		SmallThings.dress(bag, "Bag", Vector3(0.66, 0.6, 0.45), color)
 		bag.position = Vector3(ROOM_X - 1.4 + i * 1.3, 0.35, -0.6)
 		add_child(bag)
 	puzzle.light = add_lamp(Vector3(ROOM_X + 7.5, 5.2, 0.4), 2.2, 10.0, Color(0.8, 0.88, 1.0))

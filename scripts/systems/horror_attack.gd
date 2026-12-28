@@ -279,17 +279,8 @@ func _leave() -> void:
 
 func _break_apart() -> void:
 	visual.visible = false
-	for i in 14:
-		var piece := GreyBox.mesh(self, Vector3.ONE * randf_range(0.1, 0.3), Vector3.ZERO, Color(0.5, 0.5, 0.48))
-		piece.top_level = true
-		piece.global_position = visual.global_position + Vector3(randf_range(-0.6, 0.6), randf_range(-0.6, 0.9), randf_range(-0.5, 0.5))
-		var fall := piece.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		var floor_y := _player.global_position.y + 0.08
-		fall.tween_property(piece, "global_position",
-				Vector3(piece.global_position.x * 1.0 + randf_range(-0.8, 0.8), floor_y, piece.global_position.z), 0.45)
-		fall.tween_interval(1.2)
-		fall.tween_property(piece, "scale", Vector3.ONE * 0.01, 0.5)
-		fall.tween_callback(piece.queue_free)
+	SmallThings.break_apart(self, visual.global_position, _player.global_position.y,
+			WHO.get(id.get_slice("_a", 1).to_int(), "") if not id.begins_with("test") else "")
 
 
 func _exit_tree() -> void:
