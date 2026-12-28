@@ -201,7 +201,7 @@ func _ten_skeletons() -> void:
 				var tween: Tween = part.create_tween().set_parallel()
 				tween.tween_property(part, "position:y", -1.45, 0.5 + randf() * 0.3).set_ease(Tween.EASE_IN)
 				tween.tween_property(part, "rotation:z", randf_range(-2.0, 2.0), 0.5)
-			get_tree().create_timer(2.5).timeout.connect(bones.queue_free)
+			get_tree().create_timer(2.5, false).timeout.connect(bones.queue_free)
 		skeletons.clear())
 
 
@@ -411,7 +411,7 @@ class FearPuzzle:
 			behind.closed = true
 			if _wait == 0.0:
 				for i in 3:
-					get_tree().create_timer(i * 0.4).timeout.connect(func(): Sounds.play(&"step", -4.0 + 3.0 * i))
+					get_tree().create_timer(i * 0.4, false).timeout.connect(func(): Sounds.play(&"step", -4.0 + 3.0 * i))
 			_wait += delta
 			if _wait > 1.2:
 				_wait = -1.0

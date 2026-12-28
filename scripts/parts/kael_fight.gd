@@ -222,7 +222,7 @@ func _end(man: Node3D) -> void:
 		return
 	_dots(man.global_position)
 	man.visible = false
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	if is_inside_tree():
 		solve()
 

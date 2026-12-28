@@ -3,16 +3,20 @@ extends CanvasLayer
 ## subtitles and the memory number. In normal play the screen stays empty.
 
 signal skip_pressed
+signal skip_shown
 
 const TEXT := Color(0.88, 0.9, 0.94)
 
 var _tv := ColorRect.new()
 var _dark := ColorRect.new()
 var _words := Label.new()
+var _panel := Panel.new()
+var _sound := Label.new()  ## Such as "The scratching stops."
 var _memory := Label.new()
 var _prompt := Label.new()
 var _skip := Button.new()
 var _shown_memory := 0.0
+var _back := StyleBoxFlat.new()
 var _tv_tween: Tween
 var _dark_tween: Tween
 var _memory_tween: Tween
@@ -37,8 +41,19 @@ func _ready() -> void:
 	_words.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_words.anchor_left = 0.2
 	_words.anchor_right = 0.8
-	_words.anchor_top = 0.7
+	_words.anchor_top = 0.6
 	_words.anchor_bottom = 0.95
+	add_child(_panel)
+	move_child(_panel, _words.get_index())
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.visible = false
+	_style(_sound, 32)
+	_sound.modulate.a = 0.0
+	_sound.anchor_right = 1.0
+	_sound.anchor_top = 0.62
+	_sound.anchor_bottom = 0.68
+	_use_words()
+	Settings.changed.connect(_use_words)
 	_style(_memory, 46)
 	_memory.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_memory.position = Vector2(90, 60)
@@ -152,10 +167,37 @@ func show_words(speaker: String, line: String) -> void:
 	var words := tr(line)
 	_words.text = "%s: %s" % [tr(speaker), words] if speaker else words
 	_words.visible = Settings.read("subtitles")
+	_panel.visible = _words.visible
+	var place := _words.get_rect()
+	var need := _words.get_theme_font("font").get_multiline_string_size(_words.text, HORIZONTAL_ALIGNMENT_CENTER,
+			place.size.x, _words.get_theme_font_size("font_size")) + Vector2(56, 28)
+	_panel.size = need
+	_panel.position = Vector2(place.get_center().x - need.x * 0.5, place.end.y - need.y + 14.0)
+
+
+func _use_words() -> void:
+	_words.add_theme_font_size_override("font_size", int(42 * Settings.read("subtitle_size")))
+	_back.bg_color = Color(0, 0, 0, 0.72 if Settings.read("subtitle_back") else 0.0)
+	_back.set_corner_radius_all(6)
+	_panel.add_theme_stylebox_override("panel", _back)
+	if not Settings.read("subtitles"):
+		_words.visible = false
+		_panel.visible = false
+
+
+## A warning sound in words, for players who cannot hear it.
+func show_sound(line: String) -> void:
+	_sound.text = tr(line)
+	var tween := create_tween()
+	tween.tween_property(_sound, "modulate:a", 0.9, 0.1)
+	tween.tween_interval(1.6)
+	tween.tween_property(_sound, "modulate:a", 0.0, 0.5)
 
 
 func hide_words() -> void:
 	_words.text = ""
+	_words.visible = false
+	_panel.visible = false
 
 
 func words() -> String:
@@ -176,6 +218,11 @@ func prompt() -> String:
 
 func allow_skip(allowed: bool) -> void:
 	_skip.visible = allowed
+	skip_shown.emit()
+
+
+func can_skip() -> bool:
+	return _skip.visible
 
 
 # --- Memory number ------------------------------------------------------------------

@@ -79,6 +79,7 @@ func _eye_puzzle() -> void:
 	eye.name = "Watcher"
 	eye.position = Vector3(STAGE_X + 2.0, 8.6, -0.4)
 	eye.early_from = 33.0
+	eye.edges[0] = 3.0  # The door is dark. A new player may stand there and look.
 	eye.active = not Game.is_finished("c4_p14")
 	add_child(eye)
 
@@ -219,7 +220,7 @@ func _exam_puzzle() -> void:
 		written.visible = true
 		Sounds.play(&"scratch", -8.0)
 		player.control = false
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(1.2, false).timeout
 		if not is_inside_tree() or Game.busy:
 			return
 		Sounds.play(&"thump")
@@ -374,7 +375,7 @@ class ChairPuzzle:
 	func _finish() -> void:
 		state = State.WAITING  # Nothing more is asked.
 		Game.chapter.story.whisper("C4_PRESENT", &"kael")
-		await get_tree().create_timer(2.6).timeout
+		await get_tree().create_timer(2.6, false).timeout
 		if is_inside_tree():
 			for chair in chairs:
 				chair.stand_up()
@@ -393,7 +394,7 @@ class ChairPuzzle:
 		var over := Game.chapter.player.global_position
 		hand.position = over + Vector3(0, 12, 0)
 		hand.create_tween().tween_property(hand, "position:y", over.y + 2.2, 0.5).set_ease(Tween.EASE_IN)
-		await get_tree().create_timer(0.55).timeout
+		await get_tree().create_timer(0.55, false).timeout
 		if is_inside_tree():
 			Game.caught()
 

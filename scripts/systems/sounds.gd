@@ -97,6 +97,13 @@ func foot(ground: StringName, volume_db: float) -> void:
 	play("foot_%s_%d" % [ground, randi() % 3], volume_db, randf_range(0.93, 1.07))
 
 
+## The pause menu stops every sound.
+func pause(paused: bool) -> void:
+	for player in get_children():
+		if player is AudioStreamPlayer:
+			player.stream_paused = paused
+
+
 # --- Surroundings --------------------------------------------------------------------------------
 
 ## The quiet sound of a chapter. 0 is only wind, for the title and loading.

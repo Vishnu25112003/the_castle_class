@@ -25,6 +25,7 @@ var ticks := 0
 
 var _time := 0.0
 var _seen := 0.0
+var _started := false
 var _early := false
 var _aim := 0.0
 var _visual := Creatures.watcher()
@@ -84,6 +85,10 @@ func _point() -> void:
 func _physics_process(delta: float) -> void:
 	if not active or Game.chapter == null or Game.busy or Loader.busy or Game.chapter.story.playing:
 		return
+	if not _started:  # He never begins by looking at the place where Aran wakes up.
+		_started = true
+		var here := part_of(Game.chapter.player.global_position.x)
+		step = [3, 0, 1][here]  # The next turn is his part, so he has a few seconds.
 	_time += delta
 	if _time >= TICK:
 		_time -= TICK

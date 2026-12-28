@@ -418,7 +418,7 @@ class HomePuzzle:
 			_save.call_deferred()
 
 	func _save() -> void:
-		await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.6, false).timeout
 		if is_inside_tree() and not Game.busy and Game.chapter.player.state == Player.State.NORMAL and not eating:
 			Game.silent_checkpoint()
 
@@ -435,7 +435,7 @@ class HomePuzzle:
 	func _break() -> void:
 		var player := Game.chapter.player
 		player.control = false
-		await get_tree().create_timer(3.4 if talks >= 3 else 0.8).timeout
+		await get_tree().create_timer(3.4 if talks >= 3 else 0.8, false).timeout
 		if not is_inside_tree():
 			return
 		await Game.chapter.story.whisper("C9_KNOWS")
@@ -596,7 +596,7 @@ func _false_home() -> void:
 	attack.screamed.connect(func():
 		puzzle.tara.visible = false
 		Hud.show_words(tr("NAME_FALSE_TARA"), "C9_SCREAM")
-		get_tree().create_timer(1.6).timeout.connect(Hud.hide_words))
+		get_tree().create_timer(1.6, false).timeout.connect(Hud.hide_words))
 	add_lamp(Vector3(101.6, 3.2, 1.0), 0.8, 4.0, Color(0.6, 0.7, 1.0))
 	if Game.is_finished("c9_a27"):
 		puzzle.tara.visible = false
@@ -815,7 +815,7 @@ func _giants_foot() -> void:
 	attack.warned.connect(func():
 		moon.create_tween().tween_property(moon, "light_energy", 0.25, 2.4)
 		for i in 5:
-			get_tree().create_timer(i * 0.55).timeout.connect(func(): Sounds.play(&"step", -6.0 + i * 1.5))
+			get_tree().create_timer(i * 0.55, false).timeout.connect(func(): Sounds.play(&"step", -6.0 + i * 1.5))
 		for pebble in pebbles:
 			var tween := pebble.create_tween().set_loops(5)
 			tween.tween_property(pebble, "position:y", 0.35, 0.12)
@@ -846,7 +846,7 @@ func _physics_process(delta: float) -> void:
 		foot.position = player.global_position + Vector3(1.6, 9.0, 0)
 		add_child(foot)
 		foot.create_tween().tween_property(foot, "position:y", 1.2, 0.35)
-		await get_tree().create_timer(0.35).timeout
+		await get_tree().create_timer(0.35, false).timeout
 		if is_inside_tree() and not story.playing:
 			Game.caught()
 

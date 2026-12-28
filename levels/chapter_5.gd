@@ -161,7 +161,7 @@ func _sand_box() -> void:
 	attack.visual = Creatures.stone_hand()
 	attack.warned.connect(func():
 		_shake_ground(0.09)
-		await get_tree().create_timer(1.1).timeout
+		await get_tree().create_timer(1.1, false).timeout
 		if not is_inside_tree():
 			return
 		_shake_ground(0.16)
@@ -169,7 +169,7 @@ func _sand_box() -> void:
 		eye.visible = true
 		ball.create_tween().tween_property(ball, "scale:y", 1.0, 0.7))
 	attack.escaped.connect(func():
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(2.0, false).timeout
 		if is_inside_tree():
 			eye.visible = false)
 	add_child(attack)
@@ -196,7 +196,7 @@ func _lonely_swing() -> void:
 		tween.kill()
 		Sounds.play(&"chain")
 		swing.rotation.x = 0.1  # It stops suddenly.
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.8, false).timeout
 		if is_inside_tree():
 			swing.create_tween().tween_property(swing, "rotation:y", 0.9, 0.5)).needs = "c5_a11"
 
@@ -294,14 +294,14 @@ func _mirror_road() -> void:
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
-		await get_tree().create_timer(0.7).timeout
+		await get_tree().create_timer(0.7, false).timeout
 		if is_inside_tree():  # One extra step, and long wet hair.
 			hair.visible = true
 			face.material_override = GreyBox.material(Color(0.78, 0.86, 0.92), 0.7)
 			reflection.create_tween().tween_property(reflection, "position:x", 63.95, 0.6))
 	attack.screamed.connect(func(): reflection.visible = false)
 	attack.escaped.connect(func():
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		if is_inside_tree():
 			Sounds.play(&"click", 3.0)
 			small.visible = false
@@ -446,9 +446,9 @@ func _copy_game() -> void:
 			add_light("c5_gift", friend.global_position + Vector3(0, 0.9, 0.4))
 			var gift: LittleLight = get_child(get_child_count() - 1)
 			gift.create_tween().tween_property(gift, "global_position", player.global_position + Vector3(0, 0.9, 0), 0.9)
-			await get_tree().create_timer(1.1).timeout
+			await get_tree().create_timer(1.1, false).timeout
 		else:
-			await get_tree().create_timer(1.1).timeout
+			await get_tree().create_timer(1.1, false).timeout
 		if is_inside_tree():
 			puzzle.solve())
 	add_child(puzzle)
@@ -469,7 +469,7 @@ func _copy_game() -> void:
 	attack.warned.connect(func():
 		friend.global_position = Vector3(player.global_position.x + 2.0 * player.facing, 0, -0.6)
 		puzzle.play.clap()
-		await get_tree().create_timer(1.3).timeout
+		await get_tree().create_timer(1.3, false).timeout
 		if is_inside_tree():
 			puzzle.play.point(-player.facing))
 	add_child(attack)

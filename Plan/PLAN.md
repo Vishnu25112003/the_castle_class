@@ -938,25 +938,25 @@ It is not a demo release.
 **Skills:** `game-ui-ux`, `godot-ui-control`, `input-systems`
 
 - [ ] **Story check before:** read "Rules of the game" and the rule about the secret
-- [ ] **OpenGame GUI check:** search `opengame-gui` for title screen, main menu, save and load, pause, settings, and level select, before designing
-- [ ] Main menu: Start or Continue Story, New Story, chapters, settings, credits, quit
-- [ ] Finish the first-time page and all story mode buttons from `APP_START.md`
+- [x] **OpenGame GUI check:** search `opengame-gui` for title screen, main menu, save and load, pause, settings, and level select, before designing
+- [x] Main menu: Start or Continue Story, New Story, chapters, settings, credits, quit
+- [x] Finish the first-time page and all story mode buttons from `APP_START.md`
 - [ ] Finish the loading screen, then run the test list in `APP_START.md`
-- [ ] Chapter list shows only reached chapters, and Little Lights found in each
-- [ ] Replay a finished chapter without losing the main save. Newly found Little Lights are kept
-- [ ] Ask before a new game replaces a save
-- [ ] Pause menu
+- [x] Chapter list shows only reached chapters, and Little Lights found in each
+- [x] Replay a finished chapter without losing the main save. Newly found Little Lights are kept
+- [x] Ask before a new game replaces a save
+- [x] Pause menu
 - [ ] Settings: volume, quality, brightness, language, vibration
-- [ ] Touch controls with adjustable size and position
-- [ ] Changeable keyboard and controller buttons
-- [ ] Subtitles on or off, on at the first start, with size and background
-- [ ] "More time" switch for horror attacks, off by default
-- [ ] Less flashing, less shaking and less motion
-- [ ] Warning for flashing and sudden screams at the first start
-- [ ] Brightness page with a simple picture: "Move until you can just see the shape"
-- [ ] Optional subtitles for warning sounds, such as "the scratching stops"
+- [x] Touch controls with adjustable size and position
+- [x] Changeable keyboard and controller buttons
+- [x] Subtitles on or off, on at the first start, with size and background
+- [x] "More time" switch for horror attacks, off by default
+- [x] Less flashing, less shaking and less motion
+- [x] Warning for flashing and sudden screams at the first start
+- [x] Brightness page with a simple picture: "Move until you can just see the shape"
+- [x] Optional subtitles for warning sounds, such as "the scratching stops"
 - [ ] Safe layout on small phones, wide phones and PC
-- [ ] Pause and save when a call or another app interrupts
+- [x] Pause and save when a call or another app interrupts
 
 **Done when**
 

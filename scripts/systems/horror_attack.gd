@@ -122,6 +122,8 @@ func _physics_process(delta: float) -> void:
 			# The warning is that the sound stops.
 			if _time >= warning_seconds * 0.6 and _warning.playing:
 				_warning.stop()
+				if Settings.read("sound_words"):
+					Hud.show_sound("SOUND_" + String(WHO.get(id.get_slice("_a", 1).to_int(), "beast")).to_upper())
 			if _time >= warning_seconds:
 				_enter(State.READY)
 		State.READY:
@@ -205,6 +207,7 @@ func _attack() -> void:
 		Engine.time_scale = SLOW
 		Hud.show_prompt("JUMP_BACK")
 	Sounds.play(scream_sound, -3.0)
+	Game.vibrate(220, 0.8)
 	Game.chapter.camera.rush = 1.0
 	_enter(State.ATTACKING)
 	screamed.emit()

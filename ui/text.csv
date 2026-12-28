@@ -231,3 +231,53 @@ CREDITS_TITLE,The Castle School
 CREDITS_ENGINE,Made with Godot Engine
 CREDITS_ENGINE_BY,"Godot Engine contributors, MIT licence"
 CREDITS_THANKS,Thank you for playing.
+CHAPTERS,Chapters
+CHAPTERS_HELP,A finished chapter can be played again. Your story stays where it is.
+CREDITS,Credits
+PAUSED,Paused
+LAST_SAFE_PLACE,Last safe place
+SET_PICTURE,Picture
+SET_SOUND,Sound
+SET_WORDS,Subtitles
+SET_COMFORT,Comfort
+SET_KEYS,Buttons
+SET_TOUCH,Touch buttons
+QUALITY,Quality
+QUALITY_LOW,Low
+QUALITY_MEDIUM,Medium
+QUALITY_HIGH,High
+LANGUAGE,Language
+VOLUME_MUSIC,Music
+VOLUME_EFFECTS,Effects
+VOLUME_SURROUNDINGS,Surroundings
+VOLUME_VOICES,Voices
+VIBRATION,Vibration
+SUBTITLE_SIZE,Text size
+SUBTITLE_BACK,Dark box behind the text
+SOUND_WORDS,Show warning sounds as words
+SOUND_WORDS_HELP,"For example: ""The scratching stops."""
+MORE_TIME_HELP,Gives you longer to get away from sudden danger.
+TOUCH_SIZE,Size
+TOUCH_SIDE,Further from the side
+TOUCH_HIGH,Higher
+KEYS_RESET,Use the first buttons again
+KEY_PRESS,press a button
+KEY_MOVE_LEFT,Left
+KEY_MOVE_RIGHT,Right
+KEY_MOVE_AWAY,Away
+KEY_MOVE_NEAR,Near
+KEY_RUN,Run
+KEY_CROUCH,Crouch
+KEY_JUMP,Jump
+KEY_JUMP_BACK,Jump back
+KEY_GRAB,Grab
+KEY_THROW,Throw
+KEY_TORCH,Torch
+SOUND_BEAST,The scratching stops.
+SOUND_HANDS,The whispering stops.
+SOUND_ZOMBIE,The slow breathing stops.
+SOUND_SPIDER,The clicking stops.
+SOUND_GHOST,The crying stops.
+SOUND_GIANT,The ground is still again.
+SOUND_BONE,"Click, click. Then nothing."
+SOUND_DOLL,The toy song stops.

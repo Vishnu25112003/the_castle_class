@@ -473,6 +473,9 @@ func _menus() -> void:
 	await until(_ready_to_play)
 	check(game.now["memory"] == 0.0 and settings.read("volume") == 0.4, "New Story keeps the settings")
 
+	await _pause_menu()
+	await _chapters()
+	_keys()
 	# Loading that fails.
 	check(loader.go("res://levels/missing.tscn", "TEST_CHAPTER"), "starts loading")
 	check(await until(loader.has_failed, 120), "shows the failure page")
@@ -495,3 +498,103 @@ func _menus() -> void:
 	check(more < 40, "ten loads do not collect objects", more)
 	check(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) < 5, "no lost nodes",
 			Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+
+
+func _pause_menu() -> void:
+	var sounds := root.get_node("Sounds")
+	game.silent_checkpoint()
+	var safe: Array = game.saved["place"].duplicate()
+	var here: Chapter = game.chapter
+	await _press(&"pause")
+	check(root.get_tree().paused and here.find_children("*", "PauseMenu", true, false).size() == 1, "pause stops the game")
+	check(sounds._around.stream_paused, "pause stops the sound")
+	var before: Vector3 = here.player.global_position
+	Input.action_press("move_right")
+	await wait(20)
+	Input.action_release("move_right")
+	check(here.player.global_position == before, "nobody moves in the pause menu")
+	check(not here.pause(), "only one pause menu")
+	_shown("Settings").pressed.emit()
+	await wait(3)
+	var page: SettingsPage = here.find_children("*", "SettingsPage", true, false)[0]
+	for group: String in SettingsPage.GROUPS:
+		page._open(group)
+		await wait(2)
+		check(page._list.get_child_count() > 2, "settings page has content", group)
+	page._done()
+	await wait(3)
+	check(root.get_tree().paused, "still paused after the settings")
+	await _press(&"pause")
+	check(not root.get_tree().paused and not sounds._around.stream_paused, "pause again goes on")
+	here.player.global_position.x += 2.0
+	await wait(5)
+	await _press(&"pause")
+	_shown("LastSafePlace").pressed.emit()
+	var old := here.get_instance_id()
+	await until(func(): return game.chapter and game.chapter.get_instance_id() != old and _ready_to_play())
+	await wait(10)
+	check(absf(game.chapter.player.global_position.x - safe[0]) < 0.3, "back at the last safe place", game.chapter.player.global_position)
+	await _press(&"pause")
+	_shown("MainMenu").pressed.emit()
+	await until(func(): return not loader.busy and current_scene.name == "TitleScreen")
+	check(not root.get_tree().paused, "the title is not paused")
+
+
+func _chapters() -> void:
+	check(_shown("Chapters") == null, "no chapter list before a chapter is finished")
+	var small: Dictionary = game.chapters
+	game.chapters = game.CHAPTERS
+	var data: Dictionary = game.EMPTY.duplicate(true)
+	data["chapter"] = 3
+	data["finished"] = [1, 2]
+	data["memory"] = 7.0
+	data["lights"] = ["c1_bag", "c2_clock", "c2_locker"]
+	SaveStore.write(game.path, data)
+	await _title()
+	_shown("Chapters").pressed.emit()
+	await wait(3)
+	check(_shown("Chapter3") != null and _shown("Chapter4") == null, "only reached chapters are in the list")
+	check(not _shown("Chapter2").disabled and _shown("Chapter3").disabled, "only finished chapters can be played again")
+	var found := []
+	for dots in current_scene.find_children("*", "", true, false).filter(func(each): return each is ChapterList.Dots):
+		found.append(dots.found)
+	check(found == [1, 2, 0], "Little Lights of each chapter", found)
+	_shown("BackButton").pressed.emit()
+	await wait(3)
+	check(_shown("Chapters") != null and _shown("Chapter2") == null, "back to the title")
+	_shown("Credits").pressed.emit()
+	await wait(3)
+	var credits: CreditsPage = current_scene.find_children("*", "CreditsPage", true, false)[0]
+	check(credits.page == 1, "credits in the menu do not begin with the end of the story", credits.page)
+	credits.closed.emit()
+	await wait(3)
+	check(current_scene.find_children("*", "CreditsPage", true, false).is_empty(), "credits close")
+	game.chapters = small
+
+
+func _keys() -> void:
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_P
+	check(settings.bind(&"jump", key) and settings.bound(&"jump", "key") == KEY_P, "a key can be changed")
+	var old: int = settings.bound(&"grab", "key")
+	check(settings.bind(&"grab", key) and settings.bound(&"jump", "key") == old and settings.bound(&"grab", "key") == KEY_P, "two actions change places")
+	key.physical_keycode = settings.bound(&"pause", "key")
+	check(not settings.bind(&"jump", key), "the pause key cannot be taken")
+	settings.load_file()
+	check(settings.bound(&"grab", "key") == KEY_P, "changed keys are saved")
+	settings.write("keys", {})
+	check(settings.bound(&"grab", "key") == old, "the first keys come back")
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_RIGHT_STICK
+	check(settings.bind(&"torch", pad) and settings.bound(&"torch", "pad") == JOY_BUTTON_RIGHT_STICK, "a controller button can be changed")
+	settings.write("keys", {})
+
+
+## A real press, for menus.
+func _press(action: StringName) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = down
+		Input.parse_input_event(event)
+		await wait(3)

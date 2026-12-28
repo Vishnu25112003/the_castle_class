@@ -473,7 +473,7 @@ func _door_puzzle() -> void:
 	attack.needs = "c1_p2"
 	attack.screamed.connect(func(): create_tween().tween_property(leaf, "rotation:y", -2.0, 0.12))
 	attack.escaped.connect(func():
-		await get_tree().create_timer(1.6).timeout
+		await get_tree().create_timer(1.6, false).timeout
 		if is_inside_tree():
 			story.whisper("C1_A1_AFTER"))
 	add_child(attack)

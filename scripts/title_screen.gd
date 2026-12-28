@@ -8,6 +8,7 @@ const TEST_ROOM := "res://levels/test_room.tscn"
 var _buttons := VBoxContainer.new()
 var _question := VBoxContainer.new()
 var _message := Label.new()
+var _page: Control
 
 
 func _ready() -> void:
@@ -22,7 +23,7 @@ func _ready() -> void:
 		add_child(list)
 		list.anchor_left = 0.3
 		list.anchor_right = 0.7
-		list.anchor_top = 0.47
+		list.anchor_top = 0.42
 		list.anchor_bottom = 0.97
 		list.alignment = BoxContainer.ALIGNMENT_CENTER
 		list.add_theme_constant_override("separation", 4)
@@ -40,7 +41,10 @@ func _ready() -> void:
 	else:
 		_button(_buttons, "CONTINUE_STORY", Game.continue_story)
 		_button(_buttons, "NEW_STORY", _ask.bind(true))
-	_button(_buttons, "SETTINGS", _open_settings)
+		if int(Game.saved_story()["chapter"]) > 1 or not Game.saved_story()["finished"].is_empty():
+			_button(_buttons, "CHAPTERS", _open_page.bind(func(): return ChapterList.new(), "Chapters"))
+	_button(_buttons, "SETTINGS", _open_page.bind(_settings_page, "Settings"))
+	_button(_buttons, "CREDITS", _open_page.bind(_credits_page, "Credits"))
 	_button(_buttons, "QUIT", get_tree().quit)
 	if OS.is_debug_build():  # Never in the released game.
 		_button(_buttons, "Test room", func(): Loader.go(TEST_ROOM))
@@ -58,7 +62,7 @@ func _button(list: Control, words: String, action: Callable) -> void:
 	var button := Button.new()
 	button.name = words.to_pascal_case()
 	button.text = words
-	button.custom_minimum_size.y = 84
+	button.custom_minimum_size.y = 76
 	button.pressed.connect(func(): action.call())
 	list.add_child(button)
 
@@ -74,13 +78,30 @@ func _ask(asking: bool) -> void:
 			break
 
 
-func _open_settings() -> void:
+func _settings_page() -> Control:
 	var page := SettingsPage.new()
 	page.full = true
-	page.closed.connect(_ask.bind(false))
-	add_child(page)
+	return page
+
+
+func _credits_page() -> Control:
+	var page := CreditsPage.new()
+	page.page = 0  # The first page belongs to the story.
+	return page
+
+
+## Opens a page over the title. Afterwards the same button is chosen again.
+func _open_page(make: Callable, from: String) -> void:
+	if is_instance_valid(_page):
+		return
+	_page = make.call()
+	add_child(_page)
+	_page.closed.connect(func():
+		_page.queue_free()
+		_page = null
+		(_buttons.get_node(from) as Button).grab_focus())
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not is_instance_valid(_page):
 		get_tree().quit()

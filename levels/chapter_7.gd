@@ -688,7 +688,7 @@ func _washroom() -> void:
 		words.text = ""
 		words.visible = true
 		for i in all.length():
-			await get_tree().create_timer(0.14).timeout
+			await get_tree().create_timer(0.14, false).timeout
 			if not is_inside_tree():
 				return
 			words.text = all.left(i + 1)
@@ -1005,7 +1005,7 @@ func _shoes() -> void:
 	var attack := _attack(20, 135.8, DOWN, "c7_p30", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, Creatures.scratcher(), 2.6)
 	attack.warned.connect(func():  # Three soft knocks.
 		for i in 3:
-			await get_tree().create_timer(0.5).timeout
+			await get_tree().create_timer(0.5, false).timeout
 			if not is_inside_tree():
 				return
 			Sounds.play(&"thump", -10.0)

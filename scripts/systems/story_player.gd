@@ -64,7 +64,7 @@ func whisper(line: String, by: StringName = &"aran") -> void:
 		return
 	Hud.show_words(Speakers.label(by, Game.now["known"]), line)
 	var seconds := _length(line)
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds, false).timeout
 	if is_inside_tree() and not playing:
 		Hud.hide_words()
 

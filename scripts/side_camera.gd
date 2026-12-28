@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	_focus.y = lerpf(_focus.y, place.y, 1.0 - exp(-FOLLOW_UP * delta))
 	# Scenes move slowly and never cut. Attacks are sudden.
 	if rush > 0.0:
-		_near = lerpf(_near, 0.62 * rush, 1.0 - exp(-14.0 * delta))
+		_near = lerpf(_near, (0.3 if Settings.read("less_motion") else 0.62) * rush, 1.0 - exp(-14.0 * delta))
 	else:
 		_near = lerpf(_near, close, 1.0 - exp(-1.6 * delta))
 	_place()

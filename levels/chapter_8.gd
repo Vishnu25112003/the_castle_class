@@ -237,9 +237,9 @@ func _stairs() -> void:
 		beast.rotation.y = PI
 		add_child(beast)
 		lightning.flash()
-		await get_tree().create_timer(Lightning.LENGTH).timeout
+		await get_tree().create_timer(Lightning.LENGTH, false).timeout
 		beast.queue_free()
-		await get_tree().create_timer(2.2).timeout
+		await get_tree().create_timer(2.2, false).timeout
 		lightning.flash())
 	scare.size.y = 6.0
 	scare.position.y = 2 * FLOOR_UP
@@ -585,7 +585,7 @@ func _melting_lift() -> void:
 		puzzle.tap_on = 5.0
 		stream.visible = true
 		Sounds.play(&"hush", -4.0)
-		get_tree().create_timer(5.0).timeout.connect(func(): stream.visible = false))
+		get_tree().create_timer(5.0, false).timeout.connect(func(): stream.visible = false))
 	add_child(tap)
 	puzzle.box = PushBlock.new()
 	puzzle.box.name = "IceBox"
@@ -719,7 +719,7 @@ func _giant() -> void:
 	attack.fixed_side = -1.0
 	attack.warned.connect(func():
 		for i in 5:
-			get_tree().create_timer(i * 0.5).timeout.connect(func(): Sounds.play(&"step", -4.0))
+			get_tree().create_timer(i * 0.5, false).timeout.connect(func(): Sounds.play(&"step", -4.0))
 		eye.visible = true
 		eye.scale.z = 0.05
 		eye.create_tween().tween_property(eye, "scale:z", 1.0, 0.5).set_delay(0.7))
@@ -729,7 +729,7 @@ func _giant() -> void:
 		wall.visible = false
 		Sounds.play(&"thump", 2.0))
 	attack.escaped.connect(func():
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.45, false).timeout
 		if not is_inside_tree():
 			return
 		player.global_position.x = maxf(player.global_position.x, 103.65)
@@ -848,7 +848,7 @@ class LinesPuzzle:
 		player.control = false
 		door.visible = true
 		door.visible_ratio_text()
-		await get_tree().create_timer(2.6).timeout
+		await get_tree().create_timer(2.6, false).timeout
 		if not is_inside_tree():
 			return
 		Sounds.play(&"thump", 3.0)
@@ -872,7 +872,7 @@ class SlowWords:
 		Sounds.play(&"chalk", -6.0)
 		for i in full.length() + 1:
 			text = full.left(i)
-			await get_tree().create_timer(0.11).timeout
+			await get_tree().create_timer(0.11, false).timeout
 			if not is_inside_tree():
 				return
 

@@ -50,6 +50,20 @@ func _process(delta: float) -> void:
 	_clock += delta / maxf(Engine.time_scale, 0.01)
 
 
+## Shakes a phone or a controller, if the player wants that.
+func vibrate(milliseconds: int, strength: float) -> void:
+	if not Settings.read("vibration"):
+		return
+	Input.vibrate_handheld(milliseconds, strength)
+	for pad in Input.get_connected_joypads():
+		Input.start_joy_vibration(pad, strength * 0.5, strength, milliseconds / 1000.0)
+
+
+## The saved story, for the list of chapters.
+func saved_story() -> Dictionary:
+	return _complete(SaveStore.read(path)["data"])
+
+
 func has_save() -> bool:
 	return not SaveStore.read(path)["data"].is_empty()
 
@@ -159,6 +173,7 @@ func big_checkpoint(place: Vector3, prepare := Callable()) -> void:
 	checkpoint_saved.emit(false)
 	await _real_seconds(0.7)
 	Sounds.play(&"heartbeat")
+	vibrate(60, 0.3)
 	await _real_seconds(maxf(0.0, end - _clock))
 	here.player.control = true
 	busy = false
@@ -181,8 +196,24 @@ func caught() -> void:
 	chapter.player.control = false
 	Hud.clear()
 	Sounds.play(&"scream", -4.0)
+	vibrate(350, 1.0)
 	Hud.show_tv(1.0, 0.0, 0.08)
 	await _real_seconds(0.55)
+	await _start_again()
+
+
+## From the pause menu, when something went wrong. No scream.
+func back_to_checkpoint() -> void:
+	if busy or Loader.busy or chapter == null:
+		return
+	busy = true
+	chapter.player.control = false
+	Hud.clear()
+	await Hud.fade_to_dark(0.4)
+	await _start_again()
+
+
+func _start_again() -> void:
 	Hud.set_dark(true)
 	Hud.hide_tv(0.0)
 	now = saved.duplicate(true)

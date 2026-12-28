@@ -465,7 +465,7 @@ func _spider_path() -> void:
 	var scare := add_trigger("c3_scare", 93.2, func():
 		face.visible = true
 		Sounds.play(&"page", -4.0)
-		await get_tree().create_timer(0.7).timeout
+		await get_tree().create_timer(0.7, false).timeout
 		if is_instance_valid(face):
 			face.visible = false)
 	scare.position.y = F
@@ -502,7 +502,7 @@ func _lift_puzzle() -> void:
 		angry.position = Vector3(LIFT_X + 9.0, U, 0)
 		angry.rotation.y = PI
 		angry.create_tween().tween_property(angry, "position:x", LIFT_X + 1.3, 0.9)
-		await get_tree().create_timer(0.95).timeout
+		await get_tree().create_timer(0.95, false).timeout
 		if is_inside_tree():
 			Game.caught())
 	for i in 3:

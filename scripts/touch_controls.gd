@@ -19,6 +19,11 @@ const BUTTONS := [
 	[&"torch", 340.0, 560.0, 65.0, "TOUCH_TORCH"],
 ]
 
+const PAUSE_RADIUS := 46.0
+
+## Only a picture, for the settings page.
+var preview := false
+
 var _stick_finger := -1
 var _stick_base := Vector2.ZERO
 var _stick := Vector2.ZERO
@@ -29,6 +34,9 @@ var _crouched := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_process_input(not preview)
+	Settings.changed.connect(queue_redraw)
+	Hud.skip_shown.connect(queue_redraw)
 
 
 func _exit_tree() -> void:
@@ -67,14 +75,23 @@ func _area() -> Rect2:
 
 
 func button_center(index: int) -> Vector2:
-	return _area().end - Vector2(BUTTONS[index][1], BUTTONS[index][2])
+	return _area().end - Vector2(BUTTONS[index][1], BUTTONS[index][2]) * _scale() - Vector2(Settings.read("touch_side"), Settings.read("touch_high"))
+
+
+func _scale() -> float:
+	return Settings.read("touch_size")
+
+
+## At the top, in the corner of the skip button. It is away while that one shows.
+func pause_center() -> Vector2:
+	return Vector2(_area().end.x - 90.0, _area().position.y + 80.0)
 
 
 func _button_at(place: Vector2) -> int:
 	var best := -1
 	var nearest := INF
 	for i in BUTTONS.size():
-		var away: float = place.distance_to(button_center(i)) - BUTTONS[i][3]
+		var away: float = place.distance_to(button_center(i)) - BUTTONS[i][3] * _scale()
 		if away < 22.0 and away < nearest:
 			nearest = away
 			best = i
@@ -90,10 +107,13 @@ func _input(event: InputEvent) -> void:
 			_lift(event.index)
 	elif event is InputEventScreenDrag and event.index == _stick_finger:
 		var place: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
-		_move_stick((place - _stick_base) / STICK_RADIUS)
+		_move_stick((place - _stick_base) / (STICK_RADIUS * _scale()))
 
 
 func _touch(finger: int, place: Vector2) -> void:
+	if place.distance_to(pause_center()) < PAUSE_RADIUS + 20.0 and not Hud.can_skip() and Game.chapter:
+		Game.chapter.pause()
+		return
 	var button := _button_at(place)
 	if button >= 0:
 		var action: StringName = BUTTONS[button][0]
@@ -154,7 +174,7 @@ func _draw() -> void:
 		var action: StringName = BUTTONS[i][0]
 		var held: bool = _fingers.values().has(action) or (action == &"crouch" and _crouched)
 		var center := button_center(i)
-		var radius: float = BUTTONS[i][3]
+		var radius: float = BUTTONS[i][3] * _scale()
 		draw_circle(center, radius, Color(COLOR, 0.24 if held else 0.07))
 		draw_arc(center, radius, 0.0, TAU, 48, Color(COLOR, 0.4), 3.0, true)
 		var label := tr(BUTTONS[i][4])
@@ -163,6 +183,12 @@ func _draw() -> void:
 		draw_string(font, center + Vector2(-width * 0.5, font_size * 0.35), label,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(COLOR, 0.6))
 	var base := _stick_base if _stick_finger >= 0 \
-			else Vector2(_area().position.x + 240.0, _area().end.y - 230.0)
-	draw_arc(base, STICK_RADIUS, 0.0, TAU, 48, Color(COLOR, 0.28), 3.0, true)
-	draw_circle(base + _stick * STICK_RADIUS, 52.0, Color(COLOR, 0.2))
+			else Vector2(_area().position.x + 240.0 * _scale() + Settings.read("touch_side"),
+					_area().end.y - 230.0 * _scale() - Settings.read("touch_high"))
+	draw_arc(base, STICK_RADIUS * _scale(), 0.0, TAU, 48, Color(COLOR, 0.28), 3.0, true)
+	draw_circle(base + _stick * STICK_RADIUS * _scale(), 52.0 * _scale(), Color(COLOR, 0.2))
+	if not preview and not Hud.can_skip():
+		var spot := pause_center()
+		draw_arc(spot, PAUSE_RADIUS, 0.0, TAU, 32, Color(COLOR, 0.3), 3.0, true)
+		for side: float in [-9.0, 9.0]:
+			draw_line(spot + Vector2(side, -15), spot + Vector2(side, 15), Color(COLOR, 0.6), 6.0)

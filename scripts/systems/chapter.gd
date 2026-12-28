@@ -175,6 +175,8 @@ func add_trigger(id: String, x: float, action: Callable, size := Vector3(1.0, 9.
 
 func _use_brightness() -> void:
 	environment.adjustment_brightness = Settings.read("brightness")
+	if mood:
+		environment.glow_enabled = Settings.quality() > 0
 
 
 func write_state(data: Dictionary) -> void:
@@ -213,10 +215,22 @@ func _saved_things() -> Array[Node]:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):  # The pause menu comes in Phase 20.
-		Game.to_title()
+	if event.is_action_pressed("pause") and pause():
+		get_viewport().set_input_as_handled()
+
+
+## Not in the dark of a checkpoint, and not while something loads.
+func pause() -> bool:
+	if Game.busy or Loader.busy or get_tree().paused:
+		return false
+	add_child(PauseMenu.new())
+	return true
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		Game.to_title()
+		pause()
+	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		# A call or another app. The last checkpoint is already saved. Test windows on a PC go on.
+		if is_inside_tree() and (OS.has_feature("mobile") or not OS.is_debug_build()):
+			pause()

@@ -650,7 +650,7 @@ func _heat() -> void:
 		Sounds.play(&"thump", 5.0)
 		var hand := GreyBox.mesh(self, Vector3(0.05, 0.42, 0.34), Vector3(91.26, 1.7, -1.4), Color(0.8, 0.85, 0.85), 0.8)
 		hand.create_tween().tween_property(hand, "position:y", 0.8, 1.5).set_delay(0.6)
-		await get_tree().create_timer(2.2).timeout
+		await get_tree().create_timer(2.2, false).timeout
 		if is_instance_valid(hand):
 			hand.queue_free()).needs = "c6_a15"
 
@@ -876,12 +876,12 @@ func _dark_tv() -> void:
 		Sounds.play(&"click")
 		mirror.visible = true
 		mirror.position.x = clampf(player.global_position.x, 141.5, 142.6)
-		await get_tree().create_timer(1.3).timeout
+		await get_tree().create_timer(1.3, false).timeout
 		if is_inside_tree():
 			ghost.visible = true)
 	attack.escaped.connect(func():
 		mirror.visible = false
-		await get_tree().create_timer(1.6).timeout
+		await get_tree().create_timer(1.6, false).timeout
 		if is_inside_tree():
 			lamp.visible = true
 			_glass(Vector3(3.4, 0.02, 0.3), Vector3(player.global_position.x + 1.2, 0.02, 0.1), Color(0.5, 0.7, 0.9, 0.5)))
