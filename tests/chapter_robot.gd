@@ -2195,3 +2195,345 @@ func _tower_mistakes() -> void:
 	check(await until(func(): return lift.ice == null and lift.lift == 0, 4500), "the ice melts, and it comes back", [lift.ice_left, lift.lift])
 	await _make_ice()
 	check(lift.frozen >= 1.0, "new ice can be made")
+
+
+# --- Chapter 9 ------------------------------------------------------------------------------
+
+const C9 := ["c9_p37", "c9_p38", "c9_p39", "c9_p40"]
+const A9 := ["c9_a25", "c9_a26", "c9_a27", "c9_a28"]
+
+
+func _chapter_9() -> void:
+	match part():
+		"a":
+			await open(9, {"known": ["aran", "kael", "tara"]})
+			await free_to_move()
+			await _hidden_1()
+			await _hidden_2()
+			await _hidden_3()
+			await _hidden_4()
+		"b":
+			await open(9, {"place": [33.0, 0.05, 0.6], "solved": C9.slice(0, 1), "attacks": A9.slice(0, 1), "seen": ["c9_scare", "c9_scene_14", "c9_scene_14_start", "c9_to_class"]})
+			await free_to_move()
+			await _hidden_2()
+		"c":
+			await open(9, {"place": [76.0, 0.05, 0.6], "solved": C9.slice(0, 2), "attacks": A9.slice(0, 2), "seen": ["c9_scene_14", "c9_scene_14_start"]})
+			await free_to_move()
+			await _hidden_3()
+		"d":
+			await open(9, {"place": [117.0, 0.05, 0.6], "solved": C9.slice(0, 3), "attacks": A9.slice(0, 3), "seen": ["c9_scene_14", "c9_scene_14_start", "c9_scene_15", "c9_scene_15_start"], "known": ["tara", "aran", "kael"]})
+			await free_to_move()
+			await _hidden_4()
+		"lost":
+			await _hidden_mistakes()
+
+
+func _put_toys_right(puzzle: Puzzle) -> void:
+	for toy: String in puzzle.homes:
+		var home: Holder = puzzle.homes[toy]
+		var thing: Carryable = puzzle.toys[toy]
+		if home.thing == thing:
+			continue
+		if p.carried != thing:
+			var where := thing.global_position.x
+			for other: Holder in puzzle.homes.values():
+				if other.thing == thing:
+					where = other.global_position.x
+			await depth(0.3)
+			await walk(where - (0.45 if thing.global_position.y < 0.5 and thing.global_position.z > 0.0 else 0.0))
+			await tap(&"grab")
+			await wait(6)
+			check(p.carried == thing, "takes the " + toy, [p.global_position, thing.global_position])
+		await walk(home.global_position.x)
+		await tap(&"grab")
+		await wait(6)
+		check(home.thing == thing, "the %s is in its place" % toy, p.global_position)
+		if p.carried:  # The wrong toy came out. It waits on the floor, or goes home now.
+			var held := String(p.carried.name)
+			await walk(puzzle.homes[held].global_position.x)
+			await tap(&"grab")
+			await wait(6)
+			while p.carried:
+				held = String(p.carried.name)
+				await walk(puzzle.homes[held].global_position.x)
+				await tap(&"grab")
+				await wait(6)
+
+
+func _wheels_in(puzzle: Puzzle, order: Array) -> void:
+	for wheel: String in order:
+		var thing: Carryable = puzzle.wheels[wheel]
+		await depth(0.8)
+		await walk(thing.global_position.x - 0.1)
+		await tap(&"grab")
+		await wait(6)
+		check(p.carried == thing, "takes " + wheel, [p.global_position, thing.global_position])
+		await depth(-0.1)
+		await walk(3.9)
+		await tap(&"grab")
+		await wait(6)
+		check(p.carried == null and (wheel in puzzle.stack or puzzle.stack.is_empty()), wheel + " is in the music box", p.global_position)
+
+
+func _hidden_1() -> void:
+	var c: Chapter = game.chapter
+	var puzzle: Puzzle = c.get_node("Toys")
+	await walk(12.4)
+	await wait(150)
+	check(puzzle.toys["Ball"].visible, "the ball rolls out by itself")
+	await _put_toys_right(puzzle)
+	check(puzzle.right() == 6 and puzzle.given == 3, "six toys give three wheels", [puzzle.right(), puzzle.given])
+	await depth(0.3)
+	await walk(19.7)
+	await wait(20)
+	check(game.is_marked("lights", "c9_train"), "light in the toy train", p.global_position)
+	await wait(60)
+	await _wheels_in(puzzle, ["WheelSmall", "WheelMiddle", "WheelLarge"])
+	await wait(80)
+	check(puzzle.right() < 6 and puzzle.stack.is_empty(), "the wrong song moves the toys again", puzzle.right())
+	await _put_toys_right(puzzle)
+	await _wheels_in(puzzle, ["WheelLarge", "WheelMiddle", "WheelSmall"])
+	check(await until(func(): return game.is_marked("solved", "c9_p37"), 200), "Puzzle 37 solved", puzzle.stack)
+	check(await until(func(): return "good father" in hud.words(), 2500), "Scene 14", hud.words())
+	await free_to_move()
+	press(&"move_right", true)
+	await escape("Attack25")
+	await free_to_move()
+	await wait(100)
+	press(&"move_right", true)
+	check(await until(func(): return p.global_position.x > 32.0, 1200), "comes into the classroom", p.global_position)
+	release()
+	await free_to_move()
+
+
+## Turns the sand clock and holds the curtain until the room has turned.
+func _turn_room(room: TurningRoom) -> void:
+	var before := room.turns
+	await depth(1.6)  # Around the book.
+	await walk(room.x_of(TurningRoom.CLOCK))
+	await depth(-0.6)
+	await tap(&"grab")
+	check(room._soon > 0.0, "turns the sand clock", p.global_position)
+	await walk(room.x_of(TurningRoom.CURTAIN), false, true)
+	await tap(&"grab")
+	check(room.holding, "holds the curtain", p.global_position)
+	check(await until(func(): return room.turns > before and not room.turning, 900), "the room turns", room.turns)
+	await wait(10)
+	await depth(1.4)
+
+
+func _hidden_2() -> void:
+	var c: Chapter = game.chapter
+	var room: TurningRoom = c.get_node("Turning")
+	await _turn_room(room)
+	check(room.flipped and not room.broken and p.global_position.y < 0.3, "he stands on the ceiling", p.global_position)
+	await _turn_room(room)
+	check(not room.flipped, "the room is normal again")
+	var goal := room.x_of(TurningRoom.GLASS)
+	await depth(0.3)
+	await walk(room.book.global_position.x + 0.95)
+	check(await drag(&"move_left", func(): return absf(room.book.global_position.x - goal) < 0.3 or room.turning, 1500), "pushes the book under the glass box", [p.global_position, room.book.global_position, room.sand])
+	if room.sand < 14.0:  # Not enough sand left: he waits for the next turns at the curtain.
+		await depth(0.8)
+		await walk(room.x_of(TurningRoom.CURTAIN), false, true)
+		await depth(-0.6)
+		await tap(&"grab")
+		await until(func(): return room.flipped and not room.turning, 1200)
+	else:
+		await _turn_room(room)
+	check(room.broken and room.key != null, "the book breaks the glass box", room.along(room.book.global_position.x))
+	await depth(0.8)
+	await walk(room.key.global_position.x)
+	await tap(&"grab")
+	await wait(6)
+	check(p.carried == room.key, "takes the key", [p.global_position, room.key.global_position])
+	await walk(room.x_of(TurningRoom.DOOR) + 0.6)
+	await depth(0.6)
+	await tap(&"grab")
+	await wait(20)
+	check(p.carried == null and absf(room.along(room.key.global_position.x) - TurningRoom.DOOR) < 1.0, "puts the key above the door", room.along(room.key.global_position.x))
+	await _turn_room(room)
+	await wait(30)
+	await depth(0.6)
+	await walk(room.key.global_position.x)
+	await tap(&"grab")
+	await wait(6)
+	check(p.carried == room.key, "the key lies beside the door", [p.global_position, room.key.global_position])
+	await walk(room.x_of(TurningRoom.DOOR))
+	await depth(-0.4)
+	await tap(&"grab")
+	check(await until(func(): return game.is_marked("solved", "c9_p38"), 100), "Puzzle 38 solved", p.global_position)
+	await free_to_move()
+	press(&"move_right", true)
+	await escape("Attack26")
+	await free_to_move()
+
+
+func _hidden_3() -> void:
+	var c: Chapter = game.chapter
+	var home: Puzzle = c.get_node("Home")
+	press(&"move_right", true)
+	check(await until(func(): return "You are home" in hud.words(), 1500), "Scene 15", hud.words())
+	release()
+	await free_to_move()
+	await depth(-0.2)
+	var number := 0
+	for what: String in ["Clock", "FamilyPhoto", "PaintedWindow"]:
+		await walk(c.get_node(what).global_position.x)
+		await tap(&"grab")
+		number += 1
+		check(home.found() == number, "finds what is wrong: " + what, p.global_position)
+		await wait(70)
+	await walk(c.get_node("Plant").global_position.x)
+	await tap(&"grab")
+	check(home.found() == 3, "a plant is only a plant")
+	await walk(c.get_node("Table").global_position.x)
+	await tap(&"grab")
+	check(await until(func(): return home.memory < 85.0, 400), "the memory number falls while he eats", home.memory)
+	await tap(&"grab")
+	check(home.found() == 4 and not home.eating, "the soup never becomes less", home.found())
+	await wait(80)
+	await walk(c.get_node("Cupboard").global_position.x)
+	await tap(&"grab")
+	await wait(30)
+	check(game.is_marked("lights", "c9_cupboard"), "light in the kitchen cupboard", p.global_position)
+	await walk(c.get_node("FalseTara").global_position.x)
+	for i in 3:
+		await tap(&"grab")
+		await wait(120)
+	check(game.is_marked("seen", "c9_wrong_voice"), "she says the wrong name", hud.words())
+	check(await until(func(): return game.is_marked("solved", "c9_p39"), 1500), "Puzzle 39 solved")
+	await free_to_move()
+	press(&"move_right", true)
+	await escape("Attack27")
+	await free_to_move()
+	await wait(100)
+	press(&"move_right", true)
+	check(await until(func(): return p.global_position.x > 112.0, 1500), "comes to the road", p.global_position)
+	release()
+	await free_to_move()
+
+
+## Walks and waits on the road, and steps away from every light ring.
+func _road_go(x: float, stay := 0, stop := Callable()) -> void:
+	var stones: FallingStones = game.chapter.get_node("Stones")
+	var stood := 0
+	for i in 1500:
+		if game.busy or p == null or (stop.is_valid() and stop.call()):
+			break
+		var here := p.global_position.x
+		var side := signf(x - here) if absf(x - here) > 0.12 else 0.0
+		for place in stones.places:
+			if absf(here - place) < 1.05:
+				side = signf(here - place) if here != place else 1.0
+			elif side != 0.0 and absf(here + side * 0.3 - place) < 1.05:
+				side = 0.0
+		press(&"run", absf(x - here) > 1.0)
+		press(&"move_right", side > 0.0)
+		press(&"move_left", side < 0.0)
+		if side == 0.0 and absf(x - here) <= 0.12:
+			stood += 1
+			if stood > stay:
+				break
+		await physics_frame
+	release()
+
+
+## Listens at each door like a player: reads the words, and looks at the watch.
+func _choose_door(road: Puzzle) -> void:
+	var before: int = road.turn
+	var doors: BellDoors = road.doors
+	for i in 12:
+		if game.busy or p == null:
+			return
+		await until(func(): return doors.left > 9.0, 1200)
+		var found := -1
+		for number in 3:
+			await _road_go(doors.places[number].x, 12)
+			var said: String = hud.words()
+			var good := false
+			if before == 0:
+				await _road_go(doors.places[number].x, 60, func(): return p.watch.is_ticking())
+			if p == null:
+				return
+			match before:
+				0: good = p.watch.is_ticking()
+				1: good = "Keep going" in said
+				2: good = "radio noise" in said
+			if good:
+				found = number
+				break
+		if found < 0:
+			continue
+		await _road_go(doors.places[found].x)
+		await depth(-1.0)
+		await tap(&"grab")
+		await wait(4)
+		if road.turn > before:
+			return
+		await depth(0.3)
+	check(false, "finds the real voice", [before, p.global_position])
+
+
+func _hidden_4() -> void:
+	var c: Chapter = game.chapter
+	var road: Puzzle = c.get_node("Road")
+	for i in 3:
+		await _choose_door(road)
+		check(not game.busy or i == 2, "nothing catches him in round %d" % (i + 1))
+		check(road.turn == i + 1, "round %d is right" % (i + 1), road.turn)
+		if i < 2:
+			await wait(60)
+			await free_to_move()
+	check(await until(func(): return game.is_marked("solved", "c9_p40"), 200), "Puzzle 40 solved")
+	await free_to_move()
+	press(&"move_right", true)
+	await escape("Attack28")
+	press(&"run", true)
+	press(&"move_right", true)
+	check(await until(func(): return "Tara: Aran!" in hud.words(), 900), "Tara, the real voice", [p.global_position, hud.words()])
+	release()
+	check(await until(func(): return loader.busy, 3000), "the chapter ends")
+	await until(func(): return not loader.busy, 900)
+	var data: Dictionary = SaveStore.read(game.path)["data"]
+	check(9 in data["finished"] or 9.0 in data["finished"], "Chapter 9 is finished")
+
+
+func _hidden_mistakes() -> void:
+	# A turn without the curtain, a key in the cracks, and eating for too long.
+	await open(9, {"place": [33.0, 0.05, 0.6], "solved": C9.slice(0, 1), "attacks": A9.slice(0, 1), "seen": ["c9_scare", "c9_scene_14", "c9_scene_14_start", "c9_to_class"]})
+	await free_to_move()
+	var room: TurningRoom = game.chapter.get_node("Turning")
+	room.book.global_position.x = room.x_of(TurningRoom.GLASS)
+	await depth(1.6)
+	await walk(room.x_of(TurningRoom.CLOCK))
+	await depth(-0.6)
+	await tap(&"grab")
+	check(await until(func(): return room.turns == 1 and not room.turning, 600), "the room turns without the curtain", room.turns)
+	check(p.control and p.global_position.y < 0.4 and room.broken, "he falls, and stands up again", p.global_position)
+	await depth(0.8)
+	await walk(room.key.global_position.x)
+	await tap(&"grab")
+	await wait(6)
+	check(p.carried == room.key, "takes the key")
+	await walk(room.x_of(TurningRoom.CLOCK))
+	await depth(-0.6)
+	await until(func(): return room.turns == 2 and not room.turning, 4500)
+	check(room.turns == 2 and p.carried == null, "the sand ends, and the room turns by itself", room.sand)
+	check(room.key.global_position.y > 5.0, "the key is lost in the cracks", room.key.global_position)
+	await until(func(): return room.turns == 3 and not room.turning, 4500)
+	check(room.key.global_position.y < 1.0 and room.flipped, "it lies on the ceiling again", room.key.global_position)
+	await depth(0.8)
+	await walk(room.key.global_position.x)
+	await tap(&"grab")
+	await wait(6)
+	check(p.carried == room.key, "and can be taken again", [p.global_position, room.key.global_position])
+	await open(9, {"place": [98.0, 0.05, 0.6], "solved": C9.slice(0, 2), "attacks": A9.slice(0, 2), "seen": ["c9_scene_14", "c9_scene_14_start", "c9_scene_15", "c9_scene_15_start"]})
+	await free_to_move()
+	await depth(-0.2)
+	await walk(98.6)
+	await tap(&"grab")
+	check(await until(func(): return game.busy, 1500), "who eats too long stays there")
+	await until(func(): return not game.busy, 600)
+	await free_to_move()
+	check(game.now["memory"] >= 0.0 and p.control, "and begins again", p.global_position)

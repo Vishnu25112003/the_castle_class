@@ -462,7 +462,10 @@ func _use_grab() -> bool:
 	var block: PushBlock
 	for thing in _things_near():
 		if thing.has_meta("usable"):
-			thing.get_meta("usable").use(self)
+			var usable: Node = thing.get_meta("usable")
+			if usable is Holder and usable.thing == null:
+				continue  # An empty place must not hide what lies beside it.
+			usable.use(self)
 			return false
 		if thing is Carryable and thing.can_take(self) and (nearest == null or global_position.distance_squared_to(
 				thing.global_position) < global_position.distance_squared_to(nearest.global_position)):

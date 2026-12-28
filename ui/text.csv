@@ -170,6 +170,27 @@ C8_S13_HIDE,I must not forget. I will hide them.
 C8_S13_COME,"I will come with you, Arjun. I will finish this myself."
 C8_S13_ME,The watch. The photo. The radio. Nobody left them here for me. It was me. I was helping myself the whole time.
 C8_S13_NAME,"My name is Aran. I have a sister called Tara. I have a home. He took my life, and I am going to take it back."
+CHAPTER_9,Chapter 9: The hidden castle
+HELP_PHOTO,Look at the pictures on the walls. They remember.
+NAME_FALSE_TARA,Tara
+C9_P37_CLUE,The photo remembers this room better than I do.
+C9_P38_CLUE,"What falls when the room turns, and what stays?"
+C9_P39_CLUE,It is a nice house. But is it my house?
+C9_P40_CLUE,I know my sister. What did she promise me?
+C9_S14,He was a good father. He was so sad that he forgot what is right.
+C9_S15,You are home! Sit down. Everything is finished.
+C9_TARA_1,You are home!
+C9_TARA_2,Sit down. Everything is finished.
+C9_TARA_3,"Stay with us, Arjun."
+C9_KNOWS,My sister knows my name.
+C9_SCREAM,STAY WITH US!
+C9_VOICE_ARJUN,Arjun!
+C9_VOICE_BROTHER,Brother!
+C9_VOICE_STOP,"Brother! Stop, rest now."
+C9_VOICE_GO,Brother! Keep going.
+C9_VOICE_RADIO,(radio noise) Brother! Keep going.
+C9_END_TARA,"Aran! I followed the signal of your radio, and I found the room! The police are coming! I am outside the machine! Switch it off from inside!"
+C9_END_ARAN,I am coming!
 TEST_CHAPTER,Test chapter
 TEST_CLUE,This is a test clue: pull the block onto the light square.
 TEST_LINE_1,This is a test line. I can walk while I speak.

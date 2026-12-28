@@ -14,6 +14,8 @@ const HEAR := 2.2
 @export var locked := false
 ## How far from the wall a door can be opened. Less when other things lie near.
 @export var deep := 2.4
+## False when something else than the watch must show the right door.
+@export var ticks := true
 
 var right := 0
 var active := true
@@ -62,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		if left <= 0.0:
 			ring()
 	var player := Game.chapter.player
-	if locked or not player.control:
+	if locked or not ticks or not player.control:
 		return
 	var away := absf(player.global_position.x - (global_position + places[right]).x)
 	if away < HEAR and absf(player.global_position.y - (global_position + places[right]).y) < 3.0:

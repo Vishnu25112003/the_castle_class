@@ -243,3 +243,26 @@ static func second_chair() -> Texture2D:
 		_person(image, x, 68, 32 + i * 10, Color(0.9, 0.9, 0.92) if i == 0 else Color(0.3, 0.31, 0.35))
 		image.fill_rect(Rect2i(x - 7, 27 - i * 10, 14, 5), Color(0.75, 0.75, 0.8))
 	return ImageTexture.create_from_image(image)
+
+
+## A young father with a small boy on his shoulders. Both laugh.
+static func happy_father() -> Texture2D:
+	var image := _paper(Color(0.95, 0.82, 0.55))
+	_disc(image, Vector2i(128, 22), 12, Color(1.0, 0.94, 0.7))
+	image.fill_rect(Rect2i(0, 74, 160, 16), Color(0.5, 0.62, 0.34))
+	_person(image, 72, 84, 54, Color(0.35, 0.45, 0.6))
+	_person(image, 72, 32, 20, Color(0.3, 0.5, 0.75))
+	image.fill_rect(Rect2i(60, 20, 24, 3), Color(0.62, 0.46, 0.36))
+	image.fill_rect(Rect2i(69, 33, 7, 2), Color(1, 1, 0.95))
+	return ImageTexture.create_from_image(image)
+
+
+## The same room later. The bed is empty.
+static func empty_bed() -> Texture2D:
+	var image := _paper(Color(0.16, 0.18, 0.26))
+	image.fill_rect(Rect2i(100, 10, 36, 30), Color(0.32, 0.38, 0.52))
+	image.fill_rect(Rect2i(26, 54, 84, 14), Color(0.55, 0.58, 0.66))
+	image.fill_rect(Rect2i(30, 47, 20, 8), Color(0.8, 0.82, 0.88))
+	image.fill_rect(Rect2i(22, 38, 5, 42), Color(0.35, 0.25, 0.18))
+	image.fill_rect(Rect2i(109, 50, 5, 30), Color(0.35, 0.25, 0.18))
+	return ImageTexture.create_from_image(image)

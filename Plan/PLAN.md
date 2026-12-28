@@ -650,53 +650,53 @@ It is not a demo release.
 **Goal:** understand Mr. Kael and refuse the false home, about 45 minutes.
 **Skills:** `level-design`, `puzzle`, `game-feel`, `godot-gdscript-headless-testing`, `dialogue-systems`, `godot-physics`
 
-- [ ] **Story check before:** read Chapter 9 completely
-- [ ] Build the rooms with plain blocks at giant size
-- [ ] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
-- [ ] Light test: 80% dark, one or two real lights in each room, as written in the chapter's "Light" part
-- [ ] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
-- [ ] Place the two Little Lights: toy train, kitchen cupboard
-- [ ] Add temporary sounds where a puzzle depends on hearing
+- [x] **Story check before:** read Chapter 9 completely
+- [x] Build the rooms with plain blocks at giant size
+- [x] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
+- [x] Light test: 80% dark, one or two real lights in each room, as written in the chapter's "Light" part
+- [x] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
+- [x] Place the two Little Lights: toy train, kitchen cupboard
+- [x] Add temporary sounds where a puzzle depends on hearing
 
 **New parts to build**
 
-- [ ] Room that turns upside down, with safe object movement
-- [ ] 60-second sand clock
-- [ ] Home walls that become grey dots
-- [ ] Memory number that falls while eating
+- [x] Room that turns upside down, with safe object movement
+- [x] 60-second sand clock
+- [x] Home walls that become grey dots
+- [x] Memory number that falls while eating
 
 **Puzzles**
 
-- [ ] Puzzle 37, Arjun's room: six toys, three wheels
-- [ ] Puzzle 38, The upside-down classroom: four turns
-- [ ] Puzzle 39, Five mistakes: the last is heard
-- [ ] Puzzle 40, Three voices: three rounds
+- [x] Puzzle 37, Arjun's room: six toys, three wheels
+- [x] Puzzle 38, The upside-down classroom: four turns
+- [x] Puzzle 39, Five mistakes: the last is heard
+- [x] Puzzle 40, Three voices: three rounds
 
 **Horror attacks**
 
-- [ ] Attack 25, Broken Doll, The doll under the bed: after the sad scene, ball rolls out
-- [ ] Attack 26, Scratcher, The Scratcher and the old cupboard: the cupboard is empty, it comes from the desk
-- [ ] Attack 27, Broken Doll, That is not Tara: False Tara breaks open, the doll ends here
-- [ ] Attack 28, Stone Giant, The giant's foot: stone foot, then run to the door
+- [x] Attack 25, Broken Doll, The doll under the bed: after the sad scene, ball rolls out
+- [x] Attack 26, Scratcher, The Scratcher and the old cupboard: the cupboard is empty, it comes from the desk
+- [x] Attack 27, Broken Doll, That is not Tara: False Tara breaks open, the doll ends here
+- [x] Attack 28, Stone Giant, The giant's foot: stone foot, then run to the door
 
 **Small scare**
 
-- [ ] A ball rolls out from under the bed by itself. It never hurts Aran
+- [x] A ball rolls out from under the bed by itself. It never hurts Aran
 
 **Scenes**
 
-- [ ] Scene 14, A father
-- [ ] Scene 15, The false home
+- [x] Scene 14, A father
+- [x] Scene 15, The false home
 
 **Done when**
 
-- [ ] Everything happens in the order written in `STORY_MAP.md`
+- [x] Everything happens in the order written in `STORY_MAP.md`
 - [ ] Every attack can be escaped by a new player who notices the warning, and none feels like a repeat
 - [ ] **Horror check:** the false home is warm but wrong. Fear without any monster
 - [ ] The room turn does not make players feel sick, and has a reduced-motion version
-- [ ] Voice clues also appear in the subtitles, including the radio noise
+- [x] Voice clues also appear in the subtitles, including the radio noise
 - [ ] An object in the wrong place can always be recovered
-- [ ] The chapter can be finished three times in a row without a serious bug
+- [x] The chapter can be finished three times in a row without a serious bug
 - [ ] No puzzle can become impossible to finish
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md

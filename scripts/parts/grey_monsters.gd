@@ -279,3 +279,33 @@ static func uniform() -> Node3D:
 		arm.rotation.z = side * 0.3
 		GreyBox.mesh(clothes, Vector3(0.2, 0.7, 0.22), Vector3(side * 0.13, 0.35, 0), Color(0.18, 0.2, 0.27), 0.06)
 	return clothes
+
+
+## A stone foot as big as a house.
+static func stone_foot() -> Node3D:
+	var monster := Node3D.new()
+	var stone := Color(0.4, 0.39, 0.37)
+	GreyBox.mesh(monster, Vector3(3.2, 1.3, 2.6), Vector3(-1.3, 0.1, 0), stone, 0.05)
+	GreyBox.mesh(monster, Vector3(1.9, 6.0, 2.0), Vector3(-1.9, 3.6, 0), stone, 0.03)
+	for i in 4:
+		GreyBox.mesh(monster, Vector3(0.6, 0.8, 0.55), Vector3(0.45, -0.15, (i - 1.5) * 0.62), stone, 0.07)
+	return monster
+
+
+## She looks like his sister. Her smile never changes. Her feet are at the origin.
+static func false_tara() -> Node3D:
+	var girl := Node3D.new()
+	var skin := Color(0.66, 0.5, 0.4)
+	GreyBox.mesh(girl, Vector3(0.42, 0.75, 0.3), Vector3(0, 0.95, 0), Color(0.75, 0.5, 0.2), 0.1)
+	GreyBox.mesh(girl, Vector3(0.36, 0.38, 0.32), Vector3(0, 1.55, 0), skin, 0.12)
+	GreyBox.mesh(girl, Vector3(0.42, 0.3, 0.2), Vector3(0, 1.66, -0.12), Color(0.1, 0.07, 0.06))
+	GreyBox.mesh(girl, Vector3(0.2, 0.035, 0.02), Vector3(0, 1.44, 0.165), Color(0.95, 0.95, 0.9), 0.5)
+	for side: float in [-1.0, 1.0]:
+		GreyBox.mesh(girl, Vector3(0.055, 0.075, 0.02), Vector3(side * 0.08, 1.58, 0.165), Color(0.03, 0.03, 0.03))
+		GreyBox.mesh(girl, Vector3(0.11, 0.6, 0.12), Vector3(side * 0.28, 0.98, 0), skin, 0.08)
+		GreyBox.mesh(girl, Vector3(0.14, 0.58, 0.14), Vector3(side * 0.1, 0.29, 0), Color(0.2, 0.2, 0.3))
+	var crack := GreyBox.mesh(girl, Vector3(0.03, 0.42, 0.02), Vector3(0.02, 1.55, 0.175), Color(0, 0, 0))
+	crack.rotation.z = 0.35
+	crack.name = "Crack"
+	crack.visible = false
+	return girl
