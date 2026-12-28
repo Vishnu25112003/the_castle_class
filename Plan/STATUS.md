@@ -1,0 +1,146 @@
+# The Castle School: status
+
+Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tasks in [PLAN.md](PLAN.md).
+
+| | |
+|---|---|
+| Last updated | 2026-12-26 |
+| Current phase | Phase 12: Chapter 8. Phases 1 to 11 are not closed yet: they wait for people, a phone and a backup |
+| Next task | Play the test room and the test chapter on PC and phone, then close Phases 1 to 4 |
+| Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
+| Test phone | Team member chooses it at the start of Phase 2 |
+| Release date | No fixed date. As soon as possible |
+
+## Phases
+
+Use only: not started, in progress, blocked, review, done.
+
+| Phase | Name | Who | Status | Story read before | Story compared after | Finished on |
+|---|---|---|---|---|---|---|
+| 1 | Story | | in progress | by Claude only | by Claude only | |
+| 2 | Project base | | blocked | yes | no | |
+| 3 | Player and camera | | review | yes | no | |
+| 4 | Story and horror systems | | review | yes | no | |
+| 5 | Chapter 1 in grey, locked classroom | | review | yes | yes, by Claude | |
+| 6 | Chapter 2 in grey, endless corridor | | review | yes | yes, by Claude | |
+| 7 | Chapter 3 in grey, giant library | | review | yes | yes, by Claude | |
+| 8 | Chapter 4 in grey, exam hall | | review | yes | yes, by Claude | |
+| 9 | Chapter 5 in grey, night playground | | review | yes | yes, by Claude | |
+| 10 | Chapter 6 in grey, science lab | | review | yes | yes, by Claude | |
+| 11 | Chapter 7 in grey, school hostel | | review | yes | yes, by Claude | |
+| 12 | Chapter 8 in grey, principal's tower | | not started | no | no | |
+| 13 | Chapter 9 in grey, hidden castle | | not started | no | no | |
+| 14 | Chapter 10 in grey, control room | | not started | no | no | |
+| 15 | Ending in grey | | not started | no | no | |
+| 16 | Look | | not started | no | no | |
+| 17 | Characters | | not started | no | no | |
+| 18 | Final art | | not started | no | no | |
+| 19 | Sound, music and voices | | not started | no | no | |
+| 20 | Menus and settings | | not started | no | no | |
+| 21 | Speed and size | | not started | no | no | |
+| 22 | Full testing | | not started | no | no | |
+| 23 | Release | | not started | no | no | |
+
+## Team
+
+One team member does all the areas, in phase order.
+
+| Work area | Name | Main phases |
+|---|---|---|
+| Game code | | 2 to 15, 21 |
+| Level and puzzle building | | 5 to 15 |
+| 3D art and animation | | 16 to 18 |
+| Sound and music | | 19 |
+| Menus | | 20 |
+| Testing and release | | 22, 23, and the end of every phase |
+
+## Questions for the owner
+
+A suggested answer is not a decision. Write the real answer in the last column.
+
+| Question | Suggested answer | Needed before | Answer |
+|---|---|---|---|
+| The story is called The Castle School, and the project Class Hunter. Which is the game's title? | The Castle School fits the story better | Phase 1 | The Castle School |
+| Are the scenes spoken by voice actors, or shown as text? | Text first, voices later if there is money | Phase 1 | Changed: real voices are compulsory, subtitles are optional |
+| Which languages? | English first | Phase 1 | English |
+| What age group? | 12 and older | Phase 1 | Changed: horror comes first. The stores decide the age rating |
+| Is there a target release date? | Decide after Chapter 1 is built, when the real speed is known | Phase 5 | No fixed date. Finish as soon as possible |
+| Which Android phone is the test phone? | A normal, mid-price phone that a team member has | Phase 2 | The team member decides and writes it here when Phase 2 starts |
+| Puzzle 6: what time does the stopped clock show? | 9 o'clock, so two full turns are needed | Phase 6 | 9 o'clock |
+| Puzzle 8: can Aran reach the highest red book from the lowest one? The order is lowest, highest, middle | Place the books so he can | Phase 7 | Yes, place the books so he can |
+| Puzzle 25: the watch lies on the first tray, but Aran jumps to the second. How does he get it back? | The first tray stops beside the exit, and he takes it there | Phase 10 | The first tray also stops near the exit, and he takes the watch |
+| Puzzle 36: all lines say "I will forget", which has no word starting with A, R or N. What do the four special lines say? | Write four slightly different lines with a big A, R, A and N | Phase 12 | I will forget All. I will not Remember. I will never Ask. I will forget my Name |
+| If the game becomes too much work, what do we simplify first? | Background art and the number of different objects. Keep all puzzles, scenes, attacks and voices | Phase 1 | |
+| Puzzle 7: the torch dies, but the story also says it never runs out. When does it work again? | It comes back on at the end of Scene 4, in the library | Phase 6 | Not answered. The suggestion is built for now, and is easy to change |
+| Puzzle 28: Aran climbs down out of the sleeping room, but Puzzles 30 and 31 need beds again. Where are they? | A second, smaller sleeping room downstairs, with the four students' beds and lockers | Phase 11 | The owner was asked and wrote "next". Built as suggested |
+| Some Little Lights can be missed, such as under the stage before the ink flood. Can players go back? | Yes, by replaying a chapter from the menu | Phase 5 | Yes, by replaying a chapter from the menu |
+
+## Phase test record
+
+One row each time a phase is closed.
+
+| Phase | Date | Automatic tests | Played on PC | Played on phone | Old chapters still work | Old save opens | Bugs fixed | Git mark | Backup opened |
+|---|---|---|---|---|---|---|---|---|---|
+
+## Playtest notes
+
+| Date | Chapter | Player | Where they got stuck | Fixed |
+|---|---|---|---|---|
+
+## Blocked
+
+| What | Why | Who can fix it | Since |
+|---|---|---|---|
+| Phone tests in Phases 2, 3 and 4 | No test phone is chosen or connected | Team member | 2026-12-26 |
+| Mobile renderer on the building PC | `vulkan-intel` is not installed, so Godot uses OpenGL instead | Team member, needs the password | 2026-12-26 |
+| Backup outside this computer | No place is chosen | Owner | 2026-12-26 |
+
+## Decisions
+
+| Decision | Date |
+|---|---|
+| 2.5D story game in Godot | 2026-12-26 |
+| Android and PC. iOS skipped because it needs a Mac and a paid Apple account | 2026-12-26 |
+| The owner makes the plan. One team member builds the game | 2026-12-26 |
+| Build the next phases one after another without waiting. Tests that need people or a phone are done later, and stay open here | 2026-12-26 |
+| Puzzles 6, 8, 25 and 36: gaps filled, see "Owner's additions" in STORY_MAP.md | 2026-12-26 |
+| Build the complete game, not a demo | 2026-12-26 |
+| The title is The Castle School. The project folder stays `class hunter` | 2026-12-26 |
+| Real voices are compulsory before release, in English. Subtitles are optional. Text is used only while building in grey | 2026-12-26 |
+| Torch clips to the belt. "More time" setting, off by default. Attack 12 breaks a different small lamp | 2026-12-26 |
+| New story version added: 30 horror attacks, 8 horror characters, torch, darkness, checkpoints, acting and voices. It replaces the old story | 2026-12-26 |
+| The game is horror. Fear comes first, with no blood, as the story says. This replaces "mild fear for all ages" | 2026-12-26 |
+| The horror and puzzles must work in Chapter 1 before Chapter 2 starts. No waiting for the owner | 2026-12-26 |
+| Players can replay finished chapters to find missed Little Lights | 2026-12-26 |
+| OpenGame GUI must be installed, and used before designing any screen | 2026-12-26 |
+| Add app start, story mode and loading screen, as written in APP_START.md | 2026-12-26 |
+| Test, fix, save and record each phase, then go to the next without waiting. Only publishing waits for the owner | 2026-12-26 |
+
+## Known bugs
+
+| Bug | Phase | How serious | Fixed |
+|---|---|---|---|
+
+## Ideas for later
+
+-
+
+## Work record
+
+Newest first.
+
+| Date | What was done | Tested on | Next |
+|---|---|---|---|
+| 2026-12-26 | Phase 11 built: Chapter 7 in grey, with Puzzles 27 to 31, Attacks 17 to 20, Scenes 10 and 11, the Warden, the giant beds and both lights. Changed for the whole game: grab now always takes the nearest thing, and the game also saves silently after an escaped attack, so the same scare never comes twice. Building choices to check: the Warden walks behind the beds, he hears but does not see in the washroom, Puzzle 28 uses the same beds as Puzzle 27, and Aran slides down the sheet rope by himself | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the Warden. All older chapters pass again. Pictures checked on PC. Not played by a person or on a phone: "is there enough time to think?" and the horror check are open | Phase 12 |
+| 2026-12-26 | Phase 10 built: Chapter 6 in grey, with Puzzles 22 to 26, Attacks 14 to 16, Scene 9, Mr. Kael and both lights. Fixed on the way: the battery, the key or Aran himself could be locked away for ever, the TVs fell down after he was caught, and the second flying tray left too quickly. Building choices to check: both electric doors of Puzzle 22 stand one after the other on the right, with coloured cables, and the exit of Puzzle 24 is the dark checkpoint itself. Attack 16's reflection was not seen in a picture yet | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the eye. Pictures checked on PC. Not played by a person or on a phone: "are both labs readable on a small phone?" and the horror check are open | Answer about the beds, then Phase 11 |
+| 2026-12-26 | Phase 9 built: Chapter 5 in grey, with Puzzles 17 to 21, Attacks 11 to 13, Scene 8, the Shadows, the turning swing and both lights. Fixed on the way: a player who pushed the giant swing four times before hanging the lantern could never finish, the Shadows were too dark to see, and the Stone Giant's hand hid Aran. The test robot now checks that a chapter really opened, and waits for loading in real seconds | A robot player finishes the chapter with button presses, three times in a row, also with the swing pushed first, and is caught once by a Shadow. Pictures checked on PC. Not played by a person or on a phone: "do players feel the Shadows were lonely?" and the horror check are open. Left for the art phases: Aran's white breath before Attack 12 is only a sound now, and laughing, tears and the scarf in Scene 8 are simple poses | Phase 10 |
+| 2026-12-26 | Phase 8 built: Chapter 4 in grey, with Puzzles 13 to 16, Attacks 8 to 10, Scene 7, the Watcher, the moving chairs and both lights. Fixed on the way: it was hard to see where the Watcher looks, the ink could be seen through, and the angry Watcher was behind the wall | A robot player finishes the chapter with button presses, three times in a row, and is seen once by the Watcher. Pictures checked on PC. Not played by a person or on a phone: "does being seen feel fair?" and the horror check are open | Phase 9 |
+| 2026-12-26 | Phase 7 built: Chapter 3 in grey, with Puzzles 8 to 12, Attacks 5 to 7, Scenes 5 and 6, the Librarian, the white face and both lights. Fixed on the way: warning sounds played once never stopped (also in Chapter 2, Scene 3), the first book blocked the lift basket, and the Librarian ignored books thrown far left | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the Librarian. Pictures checked on PC. Not played by a person or on a phone: "does a new player understand her habit?", the horror check and the falling books' speed on a phone are open | Phase 8 |
+| 2026-12-26 | Phase 6 built: Chapter 2 in grey, with Puzzles 4 to 7, Attacks 3 and 4, Scenes 3 and 4, the photos and both lights. Fixed on the way: one grab press put Aran back into the locker, mats under his feet were out of reach, he was hidden behind the clock, the timetable was too dark, and chase obstacles could not be seen | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the dark. Pictures checked on PC. Not played by a person or on a phone: "is the chase fair on touch?" and the horror check are open | Phase 7 |
+| 2026-12-26 | Phase 5 built: Chapter 1 in grey, all scenes, puzzles, attacks, the small scare and both lights, in story order. Owner asked to go on to each next phase automatically. Found and fixed by the robot player: a missing way up to the chair, the wrong drawer being taken, flat things out of reach | A robot player finishes the chapter with button presses, three times in a row. Pictures checked on PC. Not played by a person: the three friends' test and "is it frightening?" are open | Phase 6 |
+| 2026-12-26 | Phase 4 built, asked for by the user before Phases 1 to 3 were closed: saving with a backup, big and silent checkpoints, being caught, attack system, small scares, puzzle base with clues, Little Lights, story scenes, old TV effect, memory number, loading screen, first-time page, title buttons, a simple settings page and a test chapter. "More time" gives 1.6 times longer: this number is a first guess. Sounds are temporary and made by code. OpenGame GUI used: Frostline Rangers and Fold Logic (dialogue), Nacre Lock Survey and Ash Blade (loading), Hallway Radio Loop (settings), Saltwind Passage (menu) | 349 checks pass on PC without a screen (`tests/run_all.sh`), with attack timing at 30 and 60 frames per second. Pictures checked on PC with OpenGL. Not played by a person, and not tested on a phone | Play the test chapter on PC and phone |
+| 2026-12-26 | Phase 3 built, asked for by the user before Phases 1 and 2 were closed: movement, jump back, side jump, ledges, ladder, pipe, swing, pushing, carrying, throwing, torch, camera, touch controls and a grey test room. OpenGame GUI used: Dread Vessel (two gameplay screens) and Marshlight Garden (gameplay). The game skills in SETUP.md are not installed and were not used | 92 movement checks and the base checks pass on PC without a screen. Pictures checked on PC with OpenGL. Not played by a person, and not tested on a phone or with a real controller | Play the test room on PC and phone |
+| 2026-12-26 | Phase 2 built: Git with LFS, Godot 4.8 project, input, layers, app start, tests, and debug builds for Android, Windows and Linux. No story or plan file is inside the builds. OpenGame GUI used: Dread Vessel, Saltwind Passage and Hallway Radio Loop (title screens) | Start screens on PC. The Linux build starts without errors. The Windows and Android builds were not opened | Phone, graphics driver, backup |
+| 2026-12-26 | Phase 1: Claude read the whole story and compared it with `STORY_MAP.md` and the chapter phases in `PLAN.md`. Counts, order, attacks, darkness and Little Lights match. Corrected when Tara, Nila, Ravi, Leela, Sam, Arjun and Mother first appear, and two missing speaker names in Phase 4. Added three questions for the owner | Documents only | Team member reads the story, watches the video and writes their name. Owner answers the new Phase 1 question |
+| 2026-12-26 | New story version added. Plan, story map, rules and app start rewritten to match. Old story kept as a backup | Links and counts checked | Team member reads the new story |
+| 2026-12-26 | Story added and read. Plan, control, status, setup and story map written | Nothing to test yet | Owner answers the Phase 1 questions |

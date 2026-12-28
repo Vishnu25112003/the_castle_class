@@ -1,0 +1,146 @@
+keys,en
+START_STORY,Start Story
+CONTINUE_STORY,Continue Story
+NEW_STORY,New Story
+NEW_STORY_QUESTION,Start a new story? Your saved story will be replaced.
+KEEP_STORY,Keep my story
+START_AGAIN,Start again
+SETTINGS,Settings
+QUIT,Quit
+CONTINUE,Continue
+BACK_BUTTON,Back
+WARNING_TEXT,"This game has flashing pictures, darkness and sudden screams."
+LESS_FLASHING,Less flashing
+LESS_MOTION,Less motion
+SUBTITLES,Subtitles
+MORE_TIME,More time to escape
+BRIGHTNESS,Brightness
+BRIGHTNESS_HELP,Move until you can just see the shape.
+VOLUME,Volume
+ON,On
+OFF,Off
+LOAD_FAILED,Something went wrong.
+TRY_AGAIN,Try again
+MAIN_MENU,Main menu
+BACKUP_OPENED,"Your last save was damaged, so an earlier one is used."
+SKIP,Skip
+MEMORY,Memory %s%%
+JUMP_BACK,JUMP BACK!
+HELP_CROUCH,Hold crouch to walk quietly.
+NAME_BOY,Boy
+NAME_ARAN,Aran
+NAME_VOICE,Voice
+NAME_KAEL,Mr. Kael
+NAME_GIRL,Girl
+NAME_TARA,Tara
+NAME_WOMAN,Woman
+NAME_MOTHER,Mother
+TOUCH_BACK,BACK
+TOUCH_JUMP,JUMP
+TOUCH_GRAB,GRAB
+TOUCH_CROUCH,CROUCH
+TOUCH_THROW,THROW
+TOUCH_TORCH,TORCH
+CHAPTER_1,Chapter 1: The locked classroom
+C1_S1_HELLO,Hello? Is anybody here?
+C1_S1_WHO,Who am I? What is my name?
+C1_S1_STOP,Stop... stop. It hurts when I think.
+C1_S1_TORCH,It is small. But it is better than nothing.
+C1_P1_CLUE,That book looks strong enough to stand on.
+C1_P2_CLUE,"Shapes, not numbers. But shapes have corners."
+C1_A1_AFTER,What... what was that?
+C1_P3_CLUE,"Drawers can be stairs, if I pull them the right way."
+C1_S2_MINE,This is mine. Somebody gave it to me. But who?
+C1_CHALK,SIT DOWN
+CHAPTER_2,Chapter 2: The endless corridor
+HELP_PUSH,Hold grab to push and pull heavy things.
+C2_P4_CLUE,My watch is broken. So why is it ticking here?
+C2_P5_CLUE,Soft things make no sound.
+C2_P6_CLUE,The gate opens for library class. What time is that?
+C2_TIMETABLE,First class starts at 9.|Every class is one hour.|Library is the third class.
+C2_S3_AWAKE,"You are awake too early, Arjun."
+C2_S3_WHO,Who is there? Who is Arjun?
+C2_S3_SLEEP,"Do not walk. Do not think. Sleep, and forget."
+C2_S3_ENEMY,I don’t know your voice. But my head hurts when you speak. You did something to me. You are my enemy.
+C2_S3_FIND,I will find out who I am.
+C2_P7_CLUE,"When the bell rings, the doors change!"
+C2_S4_SUN,There is a place with sun. I was there. I want to go back.
+NAME_LIBRARIAN,Librarian
+CHAPTER_3,Chapter 3: The giant library
+HELP_QUIET,Some ears are very good. Crouch to walk without a sound.
+C3_P8_CLUE,Every red book moves a blue one. I should look before I pull.
+C3_S5_SHHH,Shhh.
+C3_P9_CLUE,She cannot leave a book on the floor.
+C3_P10_CLUE,"What comes first, the tree or the seed?"
+C3_P11_CLUE,Not too light. Not too heavy.
+C3_P12_CLUE,One book stops her for a moment. What about a hundred?
+C3_S6_HEAR,She is calling me. Why can’t I hear her?
+CHAPTER_4,Chapter 4: The exam hall
+HELP_TORCH,Light can be seen from far away. The torch can be turned off.
+C4_P13_CLUE,Count the ticks. He moves with the clock.
+C4_P14_CLUE,I should not write something that I don’t know.
+C4_QUESTION,What is your name?
+C4_ARJUN,Arjun
+C4_ROW,Row
+C4_MAP,"Row 4, desk 2"
+C4_P15_CLUE,I have two bags. But I am heavy too.
+C4_CALL_1,"Chairs one, two and three."
+C4_CALL_2,"Chairs two, three and four."
+C4_CALL_3,"Chairs three, four and five."
+C4_PRESENT,All present.
+C4_S7_FAILED,"You failed the exam, Arjun. You always fail without me."
+C4_S7_CALL,Don’t call me that! Tell me who you are!
+C4_S7_CARES,I am the only one who cares about you.
+C4_S7_HIDING,Then why are you hiding? Show your face! I am not afraid of you!
+C4_S7_SHOULD,You should be.
+C4_P16_CLUE,Wood floats. And he cannot see through chalk dust.
+CHAPTER_5,Chapter 5: The night playground
+HELP_CIRCLE,Big lamps and fires make safe places. The small torch is too weak.
+C5_P17_CLUE,They stop where the light starts.
+C5_P18_CLUE,"If I move this one first, I will stand in the dark."
+C5_P19_CLUE,"I need to cross, and I need light when I land."
+C5_P20_CLUE,It does not want to hurt me. It wants to play.
+C5_P21_CLUE,I know how to repair this. How do I know?
+C5_S8_BROTHER,"Brother! Can you hear me? Please, where are you?"
+C5_S8_RADIO,"I am using your old radio, the one you repaired. I call you every night. Please answer me!"
+C5_S8_SISTER,She is my sister. I have a sister!
+C5_S8_NEVER,I will not stop looking for you! Do you hear? I will never stop!
+C5_S8_ME_TOO,Then I will not stop too.
+CHAPTER_6,Chapter 6: The science lab
+HELP_LABS,What happens in one lab changes the other.
+C6_P22_CLUE,A door cannot close if something is in the way.
+C6_P23_CLUE,Both of them need yellow. I must share it.
+C6_P24_CLUE,Cold here means hot there.
+C6_P25_CLUE,"The magnets meet in the middle, only for a moment."
+C6_P26_CLUE,"Morning first, night last. And when did I get the watch?"
+NAME_TEACHER_TV,Teacher on TV
+C6_S9_BEST,"Very good, Aran. You are the best student I have ever had."
+C6_S9_NAME,Aran. My name is Aran! I am a student. This is my school... but not like this.
+C6_S9_KAEL,Mr. Kael? You are my teacher. That voice... it was you.
+C6_S9_SLEPT,"You should have slept, Arjun."
+C6_S9_WHY,My name is Aran! Why did you bring me here?
+C6_S9_ASK,Ask a better question. Who helped me build this place?
+CHAPTER_7,Chapter 7: The school hostel
+HELP_BEDS,The Warden cannot see under a bed.
+C7_P27_CLUE,He only wants to count to twelve.
+C7_P28_CLUE,"If I take something, I should leave something."
+C7_P29_CLUE,Somebody wrote on this mirror. I need steam.
+C7_P30_CLUE,Their beds can tell me who they are.
+C7_P31_CLUE,His shoes are big. So are his laces.
+NAME_WARDEN,Warden
+NAME_NILA,Nila
+C7_S10_COUNT,One. Two. Three. Four...
+C7_TWELVE,Twelve. Good.
+C7_NILA,Nila. I know that name.
+C7_BEHIND,BEHIND YOU
+C7_LOCKER_NILA,NILA
+C7_LOCKER_RAVI,RAVI
+C7_LOCKER_LEELA,LEELA
+C7_LOCKER_SAM,SAM
+C7_S11_DRAWING,"Nila, your drawing is beautiful."
+C7_S11_NILA,Thank you. Sorry... who are you? And what is my name?
+C7_S11_ARAN,She forgot everything. Just like me. How many students did he take?
+TEST_CHAPTER,Test chapter
+TEST_CLUE,This is a test clue: pull the block onto the light square.
+TEST_LINE_1,This is a test line. I can walk while I speak.
+TEST_LINE_2,"Now I stand still, and the camera comes near."

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Runs every test group at the same time. Ends with 1 if anything fails.
+cd "$(dirname "$0")/.." || exit 1
+out=$(mktemp -d)
+run() { name=$1; shift; { timeout 150 godot --headless --path . "$@" >"$out/$name" 2>&1; echo "exit $?" >>"$out/$name"; } & }
+run base -s tests/run_tests.gd
+for part in 1 2 3; do run "player$part" --fixed-fps 60 -s tests/test_player.gd -- "$part/3"; done
+for group in saves checkpoints attacks scenes menus; do run "$group" --fixed-fps 60 -s tests/test_story.gd -- "$group"; done
+for chapter in 1 2 3 4 5 6 7; do for run in 1 2 3; do run "chapter${chapter}_run$run" --fixed-fps 60 -s tests/test_chapters.gd -- $chapter; done; done
+run chapter5_swing_first --fixed-fps 60 -s tests/test_chapters.gd -- 5 c
+run chapter6_lost_things --fixed-fps 60 -s tests/test_chapters.gd -- 6 lost
+run attacks_30fps --fixed-fps 30 -s tests/test_story.gd -- attacks
+wait
+bad=0
+for file in "$out"/*; do
+	echo "$(basename "$file"): $(grep -E '[0-9]+ passed' "$file") $(tail -1 "$file")"
+	grep -E 'FAILED|SCRIPT ERROR|Parse Error|^ERROR|^ +at: .*\.gd' "$file" | head -20
+	grep -q '^exit 0$' "$file" || bad=1
+	grep -q 'SCRIPT ERROR' "$file" && bad=1
+	grep -qE '^[1-9][0-9]* passed' "$file" || bad=1
+done
+rm -r "$out"
+exit $bad

@@ -1,0 +1,111 @@
+class_name StoryPlayer
+extends Node
+## Plays a story scene from a list of steps. Skipping still does every step that
+## changes the story, so a skipped scene and a watched scene end the same.
+##
+## Steps:
+##   {"say": "LINE_KEY", "by": &"aran", "pause": 1.0}   the pause comes before the words
+##   {"wait": 2.0}
+##   {"walk": true}                                     the player can or cannot walk
+##   {"close": 1.0}                                     camera: 0 far, 1 near the face
+##   {"tv": 0.8, "clarity": 0.1, "time": 2.0, "picture": texture}
+##   {"memory": 0.5}
+##   {"learn": &"aran"}
+##   {"do": Callable}                                   always runs, also when skipped
+
+signal finished(skipped: bool)
+
+var playing := false
+var skipped := false
+
+var _step_done := false
+
+
+func _ready() -> void:
+	Hud.skip_pressed.connect(skip)
+
+
+func _exit_tree() -> void:
+	if playing:
+		Hud.clear()
+
+
+func skip() -> void:
+	if playing:
+		skipped = true
+
+
+func play(id: String, steps: Array) -> void:
+	if playing or Game.is_marked("seen", id):
+		return
+	playing = true
+	skipped = false
+	var chapter := Game.chapter
+	chapter.player.control = false
+	Hud.allow_skip(true)
+	for step: Dictionary in steps:
+		await _do(step, chapter)
+		if not is_inside_tree():
+			return
+	Hud.hide_words()
+	Hud.hide_tv()
+	Hud.allow_skip(false)
+	Sounds.stop_speaking()
+	chapter.camera.close = 0.0
+	chapter.player.control = true
+	Game.mark("seen", id)
+	playing = false
+	finished.emit(skipped)
+
+
+## A short line during play, such as a clue. It never stops the player.
+func whisper(line: String, by: StringName = &"aran") -> void:
+	if playing:
+		return
+	Hud.show_words(Speakers.label(by, Game.now["known"]), line)
+	var seconds := _length(line)
+	await get_tree().create_timer(seconds).timeout
+	if is_inside_tree() and not playing:
+		Hud.hide_words()
+
+
+func _do(step: Dictionary, chapter: Chapter) -> void:
+	if step.has("walk"):
+		chapter.player.control = step["walk"]
+	elif step.has("close"):
+		chapter.camera.close = step["close"]
+	elif step.has("memory"):
+		Game.remember(step["memory"], step.get("stay", false))
+	elif step.has("learn"):
+		Game.learn_name(step["learn"])
+	elif step.has("do"):
+		await step["do"].call()
+	elif skipped:
+		return
+	elif step.has("say"):
+		await _wait(step.get("pause", 1.0))
+		if skipped:
+			return
+		Hud.show_words(Speakers.label(step["by"], Game.now["known"]), step["say"])
+		await _wait(_length(step["say"]))
+		Hud.hide_words()
+	elif step.has("tv"):
+		Hud.show_tv(step["tv"], step.get("clarity", 0.0), 0.3, step.get("picture"))
+		await _wait(step.get("time", 2.0))
+		Hud.hide_tv()
+	elif step.has("wait"):
+		await _wait(step["wait"])
+
+
+## The recorded voice decides the time. Without one, there is time to read slowly.
+func _length(line: String) -> float:
+	var voice := Sounds.speak(line)
+	return voice + 0.3 if voice > 0.0 else 1.4 + tr(line).length() * 0.055
+
+
+func _wait(seconds: float) -> void:
+	var left := seconds
+	while left > 0.0 and not skipped and is_inside_tree():
+		await get_tree().physics_frame
+		if is_inside_tree():
+			left -= get_physics_process_delta_time()
