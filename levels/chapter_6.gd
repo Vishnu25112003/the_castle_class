@@ -77,7 +77,7 @@ func _glass(size: Vector3, place: Vector3, color := Color(0.6, 0.85, 1.0, 0.13))
 
 ## Two small round lights, far behind. They go out when he comes near.
 func _somebody(place: Vector3, near: float) -> void:
-	var glasses := GreyMonsters.glasses_only(0.5)
+	var glasses := Creatures.glasses_only(0.5)
 	glasses.position = place
 	add_child(glasses)
 	var gone := func():
@@ -217,7 +217,7 @@ func _tanks() -> void:
 		var x := 29.0 + i * 2.7
 		GreyBox.mesh(self, Vector3(1.8, 0.4, 1.3), Vector3(x, 0.2, BACK + 0.8), METAL)
 		GreyBox.mesh(self, Vector3(1.8, 0.3, 1.3), Vector3(x, 4.4, BACK + 0.8), METAL)
-		var body := GreyMonsters.zombie()
+		var body := Creatures.zombie()
 		body.position = Vector3(x, 2.0, BACK + 0.7)
 		body.rotation.y = -PI * 0.5
 		body.rotation.x = 0.0
@@ -241,7 +241,7 @@ func _tanks() -> void:
 	attack.ending = HorrorAttack.Ending.DISAPPEARS  # It melts.
 	attack.warning_sound = &"bubbles"
 	attack.warning_seconds = 2.0
-	attack.visual = GreyMonsters.zombie()
+	attack.visual = Creatures.zombie()
 	attack.warned.connect(func():  # A hand touches the glass from inside.
 		var hand := GreyBox.mesh(self, Vector3(0.24, 0.32, 0.06), Vector3(34.1, 2.5, BACK + 1.38), Color(0.5, 0.55, 0.5), 0.5)
 		glass[0].create_tween().tween_property(glass[0], "position:z", BACK + 1.0, 1.0)
@@ -454,7 +454,7 @@ func _glass_walk() -> void:
 	add_lamp(Vector3(73.0, 3.6, -3.6), 1.0, 6.0, ORANGE)
 	add_zone(62.0, 76.0, 10.0, 2.6)
 	_somebody(Vector3(75.0, 2.2, -5.9), 6.0)
-	var copy := GreyMonsters.bone_man()
+	var copy := Creatures.bone_man()
 	copy.position = Vector3(63.0, 1.5, -3.6)
 	add_child(copy)
 	copy.visible = not Game.is_marked("attacks", "c6_a15")
@@ -484,7 +484,7 @@ func _glass_walk() -> void:
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.BREAKS
 	attack.warning_sound = &"chalk"
-	attack.visual = GreyMonsters.bone_man()
+	attack.visual = Creatures.bone_man()
 	attack.screamed.connect(func(): copy.visible = false)
 	add_child(attack)
 
@@ -873,7 +873,7 @@ func _dark_tv() -> void:
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.warning_sound = &"breath"
 	attack.warning_seconds = 2.6
-	attack.visual = GreyMonsters.ghost_girl()
+	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
 		lamp.visible = false
 		Sounds.play(&"click")
@@ -1038,7 +1038,7 @@ func _six_tvs() -> void:
 
 func _scene_9() -> void:
 	var model := player.model
-	var teacher := GreyMonsters.kael()
+	var teacher := Creatures.kael()
 	teacher.position = Vector3(player.global_position.x + 1.5, 0.0, BACK + 0.35)
 	teacher.visible = false
 	add_child(teacher)

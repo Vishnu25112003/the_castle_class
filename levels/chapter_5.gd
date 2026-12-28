@@ -158,7 +158,7 @@ func _sand_box() -> void:
 	attack.ending = HorrorAttack.Ending.RISES
 	attack.warning_seconds = 2.4
 	attack.warning_sound = &"step"
-	attack.visual = GreyMonsters.stone_hand()
+	attack.visual = Creatures.stone_hand()
 	attack.warned.connect(func():
 		_shake_ground(0.09)
 		await get_tree().create_timer(1.1).timeout
@@ -293,7 +293,7 @@ func _mirror_road() -> void:
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.warning_sound = &"breath"
-	attack.visual = GreyMonsters.ghost_girl()
+	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
 		await get_tree().create_timer(0.7).timeout
 		if is_inside_tree():  # One extra step, and long wet hair.
@@ -420,7 +420,7 @@ func _copy_game() -> void:
 	add_child(puzzle.play)
 	friend = puzzle.play.friend
 	for i in 6:
-		var child := GreyMonsters.child_shadow(0.85 + 0.1 * (i % 3))
+		var child := Creatures.child_shadow(0.85 + 0.1 * (i % 3))
 		child.position = Vector3(SQUARES_X + 9.6 + 0.35 * (i % 2), 0, -2.0 + i * 0.75)
 		add_child(child)
 		puzzle.crowd.append(child)
@@ -467,7 +467,7 @@ func _copy_game() -> void:
 	attack.from = HorrorAttack.From.BEHIND
 	attack.warning_seconds = 2.2
 	attack.warning_sound = &"scratch"
-	attack.visual = GreyMonsters.scratcher()
+	attack.visual = Creatures.scratcher()
 	attack.warned.connect(func():
 		friend.global_position = Vector3(player.global_position.x + 2.0 * player.facing, 0, -0.6)
 		puzzle.play.clap()

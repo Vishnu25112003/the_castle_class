@@ -27,7 +27,7 @@ var _time := 0.0
 var _seen := 0.0
 var _early := false
 var _aim := 0.0
-var _visual := GreyMonsters.watcher()
+var _visual := Creatures.watcher()
 var _spot := SpotLight3D.new()
 var _sign := MeshInstance3D.new()
 ## The part of the hall he looks at is clearly lit, so being seen is always fair.

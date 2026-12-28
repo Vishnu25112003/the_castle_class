@@ -11,7 +11,7 @@ const COLD := Color(0.6, 0.75, 1.0)
 const HOT := Color(1.0, 0.4, 0.15)
 
 var jars := JarLights.new()
-var kael := GreyMonsters.kael()
+var kael := Creatures.kael()
 
 var _heart := 0.0
 
@@ -139,7 +139,7 @@ func _show_skeletons() -> void:
 		return
 	for i in 10:
 		var angle := TAU * (i + 0.5) / 10.0
-		var bones := GreyMonsters.bone_man()
+		var bones := Creatures.bone_man()
 		bones.set_meta("offset", Vector3(cos(angle) * 5.2, 1.5, sin(angle) * 2.6 - 0.4))
 		add_child(bones)
 		skeletons.append(bones)
@@ -188,7 +188,7 @@ func _ten_skeletons() -> void:
 	attack.ending = HorrorAttack.Ending.BREAKS
 	attack.warning_sound = &"creak"
 	attack.warning_seconds = 2.6
-	attack.visual = GreyMonsters.bone_man()
+	attack.visual = Creatures.bone_man()
 	_attack(attack, 29, 14.0, "")
 	attack.screamed.connect(func(): skeletons[4].visible = false)
 	attack.escaped.connect(func():
@@ -222,7 +222,7 @@ class OpenEye:
 	var _puff := CPUParticles3D.new()
 
 	func _ready() -> void:
-		var eye := GreyMonsters.watcher()
+		var eye := Creatures.watcher()
 		eye.position = Vector3(65.0, 6.0, -3.6)
 		add_child(eye)
 		for i in 3:
@@ -308,7 +308,7 @@ class OldFriends:
 
 	func _ready() -> void:
 		for i in 6:
-			var child := GreyMonsters.child_shadow(1.0 + 0.1 * (i % 3))
+			var child := Creatures.child_shadow(1.0 + 0.1 * (i % 3))
 			child.position = Vector3(97.0 + i * 2.1, 0, -1.3 + 0.8 * (i % 3))
 			add_child(child)
 			children.append(child)
@@ -751,12 +751,12 @@ func _last_jump() -> void:
 	_noise(NOISE_X)
 	add_lamp(Vector3(161.0, 4.6, 0.6), 1.3, 8.0, COLD)
 	var attack := LastJump.new()
-	attack.visual = GreyMonsters.scratcher(1.35)
+	attack.visual = Creatures.scratcher()
 	attack.warning_seconds = 4.0
 	attack.wall_x = NOISE_X
 	_attack(attack, 30, 159.6, "c10_p42")
 	attack.warned.connect(func():  # It walks around him slowly. It does not hide.
-		var beast := GreyMonsters.scratcher(1.35)
+		var beast := Creatures.scratcher()
 		add_child(beast)
 		var middle := player.global_position
 		var tween := beast.create_tween()

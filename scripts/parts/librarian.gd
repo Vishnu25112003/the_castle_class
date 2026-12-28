@@ -15,7 +15,7 @@ var _holding := false
 
 
 func _init() -> void:
-	visual = GreyMonsters.librarian()
+	visual = Creatures.librarian()
 
 
 ## Every book that has a right place must be told here.

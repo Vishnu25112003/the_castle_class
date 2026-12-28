@@ -180,7 +180,7 @@ func _high_shelf() -> void:
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.warning_sound = &"page"
-	attack.visual = GreyMonsters.hands(10)
+	attack.visual = Creatures.hands(10)
 	attack.screamed.connect(row.burst)
 	add_child(attack)
 	if Game.is_marked("attacks", "c3_a5"):
@@ -452,7 +452,7 @@ func _spider_path() -> void:
 	attack.ending = HorrorAttack.Ending.BREAKS
 	attack.thread = true
 	attack.warning_sound = &"page"
-	attack.visual = GreyMonsters.spider()
+	attack.visual = Creatures.spider()
 	add_child(attack)
 
 	for i in 14:  # Books with one gap.
@@ -498,7 +498,7 @@ func _lift_puzzle() -> void:
 		player.global_position = Vector3(LIFT_X + 2.0, U + 0.05, 0.0)
 		puzzle.solve())
 	puzzle.lift.too_fast.connect(func():  # The bell brings the Librarian.
-		var angry := GreyMonsters.librarian()
+		var angry := Creatures.librarian()
 		add_child(angry)
 		angry.position = Vector3(LIFT_X + 9.0, U, 0)
 		angry.rotation.y = PI
@@ -527,7 +527,7 @@ func _lift_puzzle() -> void:
 	attack.from = HorrorAttack.From.BELOW
 	attack.fixed_side = -1.0  # Out of the hole behind him.
 	attack.ending = HorrorAttack.Ending.FALLS
-	attack.visual = GreyMonsters.scratcher()
+	attack.visual = Creatures.scratcher()
 	add_child(attack)
 
 

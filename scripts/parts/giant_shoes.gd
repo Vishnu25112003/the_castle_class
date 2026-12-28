@@ -14,7 +14,7 @@ var state := State.AWAY
 var _time := 0.0
 var _next_step := 0.0
 var _from := 0.0
-var _visual := GreyMonsters.shoes()
+var _visual := Creatures.shoes()
 
 
 func _ready() -> void:

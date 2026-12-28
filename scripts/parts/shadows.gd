@@ -22,7 +22,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	for i in count:
-		var child := GreyMonsters.child_shadow(0.9 + 0.12 * (i % 3))
+		var child := Creatures.child_shadow(0.9 + 0.12 * (i % 3))
 		child.position = Vector3(lerpf(from_x, to_x, (i + 0.7) / count), 0, -1.2 + 0.7 * (i % 4))
 		add_child(child)
 		_children.append(child)

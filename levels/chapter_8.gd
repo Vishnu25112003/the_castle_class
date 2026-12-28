@@ -232,7 +232,7 @@ func _stairs() -> void:
 	# The small scare: lightning shows the beast on the window. The next one shows nothing.
 	GreyBox.mesh(self, Vector3(2.6, 2.4, 0.06), Vector3(17.6, 2 * FLOOR_UP + 2.6, BACK + 0.03), Color(0.2, 0.27, 0.42), 0.35)
 	var scare := add_trigger("c8_scare", 9.0, func():
-		var beast := GreyMonsters.scratcher(1.0)
+		var beast := Creatures.scratcher()
 		beast.position = Vector3(18.0, 2 * FLOOR_UP + 2.7, BACK + 0.35)
 		beast.rotation.y = PI
 		add_child(beast)
@@ -254,7 +254,7 @@ func _beast_jumps() -> void:
 		GreyBox.mesh(self, Vector3(1.0, 0.3, 2.0), Vector3(27.0 + i, HALL + 4.6 + i * 0.45, -1.4), Color(0.28, 0.29, 0.33))
 	add_lamp(Vector3(25.0, HALL + 3.8, -0.8), 1.4, 7.0)
 	_zone(22.0, 36.0, HALL, 10.0, 2.8)
-	var attack := _attack(21, 28.5, HALL, "c8_p32", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RUNS_AWAY, &"scratch", GreyMonsters.scratcher(1.45))
+	var attack := _attack(21, 28.5, HALL, "c8_p32", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RUNS_AWAY, &"scratch", Creatures.scratcher())
 	attack.jumps = [HorrorAttack.Jump.BACK, HorrorAttack.Jump.BACK] as Array[HorrorAttack.Jump]
 
 
@@ -336,7 +336,7 @@ func _spider_and_lamp() -> void:
 	var open_gate := func(): gate.position.y = HALL + 14.0
 	if Game.is_finished("c8_a22"):
 		open_gate.call()
-	var attack := _attack(22, 71.5, HALL, "c8_p33", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RISES, &"creak", GreyMonsters.spider(), 2.6)
+	var attack := _attack(22, 71.5, HALL, "c8_p33", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RISES, &"creak", Creatures.spider(), 2.6)
 	attack.thread = true
 	var eye: TowerEye = get_node("Eye")
 	var dark := {"for": 0.0}
@@ -714,7 +714,7 @@ func _giant() -> void:
 		guard.position.y = TOP + 1.5
 		wall.visible = false
 		crack.visible = false
-	var attack := _attack(23, LIFT_X, TOP, "c8_p34", HorrorAttack.From.FRONT, HorrorAttack.Ending.FALLS, &"creak", GreyMonsters.stone_hand(), 2.6)
+	var attack := _attack(23, LIFT_X, TOP, "c8_p34", HorrorAttack.From.FRONT, HorrorAttack.Ending.FALLS, &"creak", Creatures.stone_hand(), 2.6)
 	attack.size.x = 2.4
 	attack.fixed_side = -1.0
 	attack.warned.connect(func():
@@ -949,7 +949,7 @@ func _big_tv() -> void:
 	GreyBox.mesh(self, Vector3(7.6, 5.2, 0.5), Vector3(175.5, TOP + 3.0, BACK + 0.1), Color(0.12, 0.12, 0.14), 0.1)
 	var screen := GreyBox.mesh(self, Vector3(6.8, 4.4, 0.06), Vector3(175.5, TOP + 3.0, BACK + 0.38), Color(0.5, 0.6, 0.72), 0.6)
 	add_lamp(Vector3(174.5, TOP + 3.0, 0.6), 1.8, 9.0, Color(0.7, 0.82, 1.0))
-	var attack := _attack(24, 166.5, TOP, "c8_p36", HorrorAttack.From.BELOW, HorrorAttack.Ending.DISAPPEARS, &"whispers", GreyMonsters.hands(14), 2.4)
+	var attack := _attack(24, 166.5, TOP, "c8_p36", HorrorAttack.From.BELOW, HorrorAttack.Ending.DISAPPEARS, &"whispers", Creatures.hands(14), 2.4)
 	attack.warned.connect(func():
 		words.create_tween().tween_property(words, "position:x", 166.6, 2.2))
 	attack.screamed.connect(func():  # A gate of hands, on both sides of him.

@@ -22,7 +22,7 @@ var _b := Node3D.new()
 var _beam := Node3D.new()
 var _inside: Array[Carryable] = []
 var _wait := 0.0
-var _beast := GreyMonsters.scratcher()
+var _beast := Creatures.scratcher()
 
 
 func _ready() -> void:

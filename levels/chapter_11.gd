@@ -33,6 +33,7 @@ var _day := true  ## The light outside and inside follows where he walks.
 
 func _init() -> void:
 	mood = false
+	GreyBox.clean = true
 
 
 func _start_place() -> Vector3:
@@ -207,6 +208,7 @@ func _wake(number: int) -> void:
 	child.act = &"sit"
 	child.position = Vector3(child.position.x - 0.8, LOW, -1.35)
 	child.look = -90.0
+	child.head.feeling = &"happy" if number == 0 else &"surprise"
 
 
 ## They sit on the beds. Later nobody stands in the way.
@@ -224,6 +226,9 @@ func _everyone_awake() -> void:
 	if _radio:
 		_radio.visible = false
 	tara.act = &""
+	tara.head.tears = false
+	tara.head.feeling = &"happy"
+	player.model.feeling = &""
 	tara.friend = player
 
 
@@ -240,17 +245,24 @@ func _scene_18() -> void:
 			tara.position = Vector3(5.85, LOW, 0.4)
 			tara.look = 180.0
 			tara.act = &"hold"
+			tara.head.feeling = &"sad"
+			model.feeling = &"asleep"
 			tara.settle()
 			camera.close = 0.75
 			camera.jump_to_target()},
 		{"wait": 1.8},
-		{"do": func(): Hud.fade_from_dark(2.2)},
+		{"do": func():
+			Hud.fade_from_dark(2.2)
+			model.feeling = &"calm"},
 		{"wait": 2.6},
 		{"say": "END_S18_KNOW", "by": &"tara"},
 		{"wait": 2.6},  # He looks at her for a long time.
 		{"say": "END_S18_TARA", "by": &"aran", "pause": 0.4},
 		{"do": func():
 			Sounds.play(&"laugh", -16.0)
+			tara.head.feeling = &"laugh"
+			tara.head.tears = true
+			model.feeling = &"happy"
 			tara.create_tween().tween_property(tara, "position:x", 5.55, 0.7)},
 		{"wait": 2.4},
 		{"do": func():
@@ -408,10 +420,13 @@ func player_was_past(x: float) -> bool:
 func _touch(id: String, door: int) -> void:
 	await story.play(id, [
 		{"close": 0.45},
-		{"do": func(): player.model.act = &"reach"},
+		{"do": func():
+			player.model.act = &"reach"
+			player.model.feeling = &"happy"},
 		{"wait": 2.2},
 		{"do": func():
 			player.model.act = &""
+			player.model.feeling = &""
 			if door >= 0:
 				Sounds.play(&"click", -8.0)
 				_open(door)},
@@ -520,11 +535,14 @@ func _the_sun() -> void:
 			tara.act = &""
 			player.model.act = &""},
 		{"wait": 0.5},
-		{"do": Sounds.play.bind(&"laugh", -9.0)},
+		{"do": func():
+			Sounds.play(&"laugh", -9.0)
+			player.model.feeling = &"laugh"},
 		{"wait": 1.8},
 	])
 	tara.act = &""
 	player.model.act = &""
+	player.model.feeling = &""
 
 
 func _talk() -> void:
@@ -659,15 +677,18 @@ func _watch_tv() -> void:
 	await story.play("end_scene_20", [
 		{"do": func():
 			player.control = false
-			model.act = &"chair"},
+			model.act = &"chair"
+			model.feeling = &"asleep"},
 		{"wait": 5.0},
 		{"do": func():
 			model.act = &"remote"
+			model.feeling = &"calm"
 			_remote.visible = true},
 		{"wait": 1.2},
 		{"do": func():
 			_show_on()
-			Sounds.play_music(Sounds.soft_music())},
+			Sounds.play_music(Sounds.soft_music())
+			model.feeling = &"happy"},
 		{"wait": 2.0},
 		{"do": func():
 			model.act = &"chair"
@@ -692,9 +713,12 @@ func _not_again() -> void:
 			Sounds.start_noise(-20.0)},
 		{"wait": 2.2},
 		{"do": func(): camera.close = 0.8},
+		{"wait": 1.0},
+		{"do": func(): model.feeling = &"surprise"},
 		{"wait": 2.0},
 		{"do": func():
 			model.seated = true
+			model.feeling = &""
 			model.act = &"no"},
 		{"say": "END_S21_NO", "by": &"aran", "pause": 0.6},
 		{"do": func():
@@ -760,6 +784,7 @@ func _not_again() -> void:
 	model.act = &""
 	model.to_us = 0.0
 	model.pretend = 0.0
+	model.feeling = &""
 	player.shaking = 0.0
 	camera.close = 0.0
 	await get_tree().create_timer(3.2, false).timeout
@@ -843,6 +868,7 @@ func _bedroom() -> void:
 	_mother.visible = false
 	add_child(_mother)
 	_mother.settle()
+	_mother.head.feeling = &"angry"
 
 
 ## The camera leaves him slowly, looks at the table, and comes back.
@@ -890,6 +916,7 @@ func _good_morning() -> void:
 	tara.friend = null
 	tara.visible = false
 	model.seated = false
+	model.seat = 0.1  # He sits up on the bed, with his legs in front of him.
 	model.glow.light_energy = 0.0
 	player.return_to(Vector3(BED + 2.9, 0.47, 0.2))
 	player.facing = 1.0
@@ -945,6 +972,8 @@ func _good_morning() -> void:
 		{"do": func():
 			model.seated = false
 			model.act = &"sleep"
+			model.feeling = &"laugh"
+			model.face.tears = true
 			_offset(-0.8, -0.4)},
 		{"wait": 0.9},
 		{"do": Sounds.play.bind(&"laugh", -8.0)},

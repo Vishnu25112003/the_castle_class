@@ -15,7 +15,7 @@ var turn := 0
 var order: Array[int] = []
 var done := 0
 var mistakes := 0
-var friend := GreyMonsters.child_shadow(1.15)
+var friend := Creatures.child_shadow(1.15)
 
 var _squares: Array[MeshInstance3D] = []
 var _glow: Array[float] = []

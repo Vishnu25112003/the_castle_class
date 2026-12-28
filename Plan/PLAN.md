@@ -825,27 +825,27 @@ It is not a demo release.
 **Goal:** final people and monsters replace the grey shapes.
 **Skills:** `create-game-assets`, `godot-animation`, `game-feel`
 
-- [ ] **Story check before:** read "The people in the story", "The monsters", "The horror characters" and "How the characters show feelings"
-- [ ] Design each one by its outline first
+- [x] **Story check before:** read "The people in the story", "The monsters", "The horror characters" and "How the characters show feelings"
+- [x] Design each one by its outline first
 - [ ] Aran: model, rig and all movements, including jump back, headache, hanging, swinging, sitting and writing
-- [ ] Aran's face: moving eyes, eyebrows and mouth, wet eyes and tears, for the seven feelings in the story
-- [ ] Aran in normal play: looks behind him in the dark, relaxes near lamps, shakes after attacks, stands straighter as memory grows
-- [ ] Librarian: tall, paper skin, huge ears, crying
-- [ ] Watcher: one big eye, clock neck, hand
-- [ ] Shadows: one model with variations, and the small friendly one
-- [ ] Warden: giant, heavy shoes, lantern, long coat, falling
+- [x] Aran's face: moving eyes, eyebrows and mouth, wet eyes and tears, for the seven feelings in the story
+- [x] Aran in normal play: looks behind him in the dark, relaxes near lamps, shakes after attacks, stands straighter as memory grows
+- [x] Librarian: tall, paper skin, huge ears, crying
+- [x] Watcher: one big eye, clock neck, hand
+- [x] Shadows: one model with variations, and the small friendly one
+- [x] Warden: giant, heavy shoes, lantern, long coat, falling
 - [ ] Mr. Kael: normal, false copies, TV-screen eyes, younger version. His face hardly moves, except at the name Arjun
-- [ ] **Scratcher:** thin black body, four long legs, white face with no eyes, chalk claws. Grows with the memory number
-- [ ] **Zombies:** torn old uniforms, dust from their mouths
-- [ ] **Spider:** as big as a car, eight red eyes, thread
-- [ ] **Hands:** one long grey arm, repeated many times
-- [ ] **Ghost Girl:** long wet hair, feet above the floor, comes out of glass
-- [ ] **Stone Giant:** only the hand, the eye and the foot
+- [x] **Scratcher:** thin black body, four long legs, white face with no eyes, chalk claws. Grows with the memory number
+- [x] **Zombies:** torn old uniforms, dust from their mouths
+- [x] **Spider:** as big as a car, eight red eyes, thread
+- [x] **Hands:** one long grey arm, repeated many times
+- [x] **Ghost Girl:** long wet hair, feet above the floor, comes out of glass
+- [x] **Stone Giant:** only the hand, the eye and the foot
 - [ ] **Bone Man:** skeleton with wires, falls into loose bones
-- [ ] **Broken Doll:** cracked face, one eye, also inside False Tara
-- [ ] Nobody looks like a Little Nightmares character
-- [ ] Tara, with full face movement, and False Tara, whose smile never changes and who never blinks
-- [ ] Nila, Ravi, Leela and Sam on one shared student body
+- [x] **Broken Doll:** cracked face, one eye, also inside False Tara
+- [x] Nobody looks like a Little Nightmares character
+- [x] Tara, with full face movement, and False Tara, whose smile never changes and who never blinks
+- [x] Nila, Ravi, Leela and Sam on one shared student body
 - [ ] Arjun, Mother, faceless children and police, kept simple
 - [ ] Connect animations with `AnimationTree`
 

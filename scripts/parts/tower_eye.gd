@@ -32,7 +32,7 @@ var long_done := false
 var _time := 0.0
 var _look := LOOKING
 var _seen := 0.0
-var _body := GreyMonsters.watcher()
+var _body := Creatures.watcher()
 var _pool := SpotLight3D.new()
 
 

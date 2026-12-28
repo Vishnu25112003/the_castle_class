@@ -468,7 +468,7 @@ func _door_puzzle() -> void:
 	attack.name = "Attack1"
 	attack.id = "c1_a1"
 	attack.teaches = true
-	attack.visual = GreyMonsters.scratcher()
+	attack.visual = Creatures.scratcher()
 	attack.size = Vector3(1, 6, 8)
 	attack.position.x = 58.4
 	attack.needs = "c1_p2"
@@ -531,7 +531,7 @@ func _outside() -> void:
 	attack.needs = "c1_p3"
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.warning_sound = &"whispers"
-	attack.visual = GreyMonsters.hands(5)
+	attack.visual = Creatures.hands(5)
 	add_child(attack)
 
 	# Outside: the first lockers of the long corridor stand in the dark.

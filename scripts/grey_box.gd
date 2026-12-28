@@ -9,6 +9,8 @@ const EDGE := Color(0.2, 0.27, 0.38)
 ## One picture covers this many metres.
 const METERS := {&"stone": 5.0, &"wood": 2.4, &"paint": 2.6}
 
+## Real life has clean walls, with no cracks. Every chapter sets this when it starts.
+static var clean := false
 static var _meshes := {}
 static var _pictures := {}
 
@@ -28,7 +30,7 @@ static func material(color: Color, glow := 0.0) -> StandardMaterial3D:
 static func surface_of(size: Vector3, color: Color) -> StringName:
 	if color.h > 0.02 and color.h < 0.14 and color.s > 0.22 and color.v < 0.75:
 		return &"wood"
-	return &"stone" if color.s < 0.45 and maxf(size.x, maxf(size.y, size.z)) > 2.6 else &"paint"
+	return &"stone" if not clean and color.s < 0.45 and maxf(size.x, maxf(size.y, size.z)) > 2.6 else &"paint"
 
 
 ## Gives a material its surface. The size decides which way the wood lines go.

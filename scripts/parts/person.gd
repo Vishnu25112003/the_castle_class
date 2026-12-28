@@ -1,6 +1,6 @@
 class_name Person
 extends Node3D
-## A plain block figure of a normal person. The real models come in Phase 17.
+## A normal person with a face.
 ## The feet are at the origin, and the person looks along +x.
 
 const SKIN := Color(0.66, 0.48, 0.36)
@@ -16,7 +16,7 @@ var speed := 1.5
 ## Somebody to walk beside. The offset is behind him, and nearer to us or farther away.
 var friend: Player
 var beside := Vector2(0.9, 0.7)
-var head := Node3D.new()
+var head: Face
 var tall := 1.0
 
 var _body := Node3D.new()
@@ -35,12 +35,17 @@ static func make(size: float, clothes: Color, legs: Color, hair := &"short", hai
 	return person
 
 
+func _named(who: StringName) -> Person:
+	head.called(who)
+	return self
+
+
 static func tara() -> Person:
-	return make(1.08, Color(0.75, 0.5, 0.2), Color(0.2, 0.2, 0.3), &"long")
+	return make(1.08, Color(0.75, 0.5, 0.2), Color(0.2, 0.2, 0.3), &"long")._named(&"tara")
 
 
 static func mother() -> Person:
-	return make(1.14, Color(0.2, 0.5, 0.45), Color(0.2, 0.5, 0.45), &"long", Color(0.12, 0.09, 0.08))
+	return make(1.14, Color(0.2, 0.5, 0.45), Color(0.2, 0.5, 0.45), &"long", Color(0.12, 0.09, 0.08))._named(&"mother")
 
 
 static func police() -> Person:
@@ -50,7 +55,7 @@ static func police() -> Person:
 ## The four students: Nila, Ravi, Leela and Sam.
 static func student(number: int) -> Person:
 	return make([0.98, 1.02, 0.95, 1.0][number], Color(0.88, 0.88, 0.9), Color(0.16, 0.2, 0.36),
-			&"long" if number % 2 == 0 else &"short", [DARK, DARK, Color(0.2, 0.11, 0.06), Color(0.12, 0.08, 0.05)][number])
+			&"long" if number % 2 == 0 else &"short", [DARK, DARK, Color(0.2, 0.11, 0.06), Color(0.12, 0.08, 0.05)][number])._named([&"nila", &"ravi", &"leela", &"sam"][number])
 
 
 ## Mr. Kael in real life. His glasses do not shine.
@@ -58,7 +63,17 @@ static func teacher() -> Person:
 	var man := make(1.25, Color(0.3, 0.31, 0.35), Color(0.2, 0.2, 0.23), &"short", Color(0.34, 0.34, 0.34))
 	GreyBox.mesh(man._body, Vector3(0.24, 0.55, 0.36), Vector3(0, -0.2, 0), Color(0.3, 0.31, 0.35))
 	for side: float in [-1.0, 1.0]:
-		GreyBox.mesh(man.head, Vector3(0.02, 0.07, 0.08), Vector3(0.125, 0.0, side * 0.055), Color(0.75, 0.8, 0.85))
+		var ring := TorusMesh.new()
+		ring.inner_radius = 0.03
+		ring.outer_radius = 0.037
+		ring.rings = 16
+		ring.ring_segments = 6
+		var frame := MeshInstance3D.new()
+		frame.mesh = ring
+		frame.material_override = GreyBox.material(Color(0.55, 0.57, 0.6))
+		frame.rotation.z = PI * 0.5
+		frame.position = Vector3(0.132, 0.016, side * 0.048)
+		man.head.add_child(frame)
 	return man
 
 
@@ -66,27 +81,27 @@ func _build(clothes: Color, legs: Color, hair: StringName, hair_color: Color) ->
 	scale = Vector3.ONE * tall
 	_body.position.y = 0.75
 	add_child(_body)
-	GreyBox.mesh(_body, Vector3(0.22, 0.52, 0.32), Vector3(0, 0.26, 0), clothes)
+	Face.shirt(_body, -0.05, 0.44, 0.35, clothes)
+	SchoolThings.round_bar(_body, Vector3(0, 0.45, 0), Vector3(0, 0.6, 0), 0.045, SKIN)
+	head = Face.make(SKIN, hair, hair_color)
 	head.position.y = 0.69
 	_body.add_child(head)
-	GreyBox.mesh(head, Vector3(0.23, 0.25, 0.23), Vector3.ZERO, SKIN)
-	GreyBox.mesh(head, Vector3(0.26, 0.1, 0.26), Vector3(-0.02, 0.12, 0), hair_color)
-	if hair == &"long":
-		GreyBox.mesh(head, Vector3(0.09, 0.4, 0.26), Vector3(-0.12, -0.08, 0), hair_color)
-	elif hair == &"cap":
-		GreyBox.mesh(head, Vector3(0.14, 0.03, 0.24), Vector3(0.16, 0.09, 0), hair_color)
 	for side: float in [-1.0, 1.0]:
-		GreyBox.mesh(head, Vector3(0.01, 0.04, 0.03), Vector3(0.118, 0.02, side * 0.055), Color(0.04, 0.03, 0.03))
 		_legs.append(_limb(self, Vector3(0, 0.75, side * 0.08), Vector3(0.13, 0.75, 0.12), legs))
 		_arms.append(_limb(_body, Vector3(0, 0.48, side * 0.2), Vector3(0.09, 0.5, 0.09), clothes))
-	GreyBox.mesh(head, Vector3(0.01, 0.015, 0.07), Vector3(0.118, -0.06, 0), Color(0.45, 0.2, 0.18))
 
 
 func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.position = joint
 	parent.add_child(pivot)
-	GreyBox.mesh(pivot, size, Vector3(0, -size.y * 0.5, 0), color)
+	var thick := size.x * 0.5
+	SchoolThings.round_bar(pivot, Vector3(0, -size.y + 0.05, 0), Vector3.ZERO, thick * 0.78, color, thick * 1.05)
+	Face.ball(pivot, Vector3.ONE * thick * 2.1, Vector3.ZERO, color)
+	if parent == self:
+		Face.ball(pivot, Vector3(0.2, 0.09, 0.11), Vector3(0.035, -size.y + 0.045, 0), Color(0.08, 0.06, 0.05))
+	else:
+		Face.ball(pivot, Vector3(0.075, 0.1, 0.055), Vector3(0, -size.y + 0.02, 0), SKIN)
 	return pivot
 
 
@@ -156,6 +171,10 @@ func _pose(pace: float, delta: float) -> void:
 			out = 0.75
 		&"tap":
 			arms = Vector2(0.0, 1.5)
+	if act == &"lie":
+		head.feeling = &"asleep"
+	elif head.feeling == &"asleep":
+		head.feeling = &"calm"
 	var soft := 1.0 - exp(-7.0 * delta)
 	rotation.y = lerp_angle(rotation.y, deg_to_rad(look), soft)
 	rotation.z = lerpf(rotation.z, tilt, soft)

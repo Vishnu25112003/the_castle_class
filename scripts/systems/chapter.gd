@@ -30,6 +30,10 @@ func _begin() -> void:
 	pass
 
 
+func _init() -> void:
+	GreyBox.clean = false
+
+
 func _ready() -> void:
 	Game.chapter = self
 	_make_dark()
@@ -108,6 +112,7 @@ func add_lamp(place: Vector3, energy := 2.0, reach := 6.0, color := Color(1.0, 0
 	lamp.light_color = color
 	lamp.light_energy = energy
 	lamp.omni_range = reach
+	lamp.add_to_group(&"lamps")
 	add_child(lamp)
 	return lamp
 

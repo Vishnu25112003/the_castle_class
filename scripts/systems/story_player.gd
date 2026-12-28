@@ -87,7 +87,11 @@ func _do(step: Dictionary, chapter: Chapter) -> void:
 		if skipped:
 			return
 		Hud.show_words(Speakers.label(step["by"], Game.now["known"]), step["say"])
-		await _wait(_length(step["say"]))
+		var seconds := _length(step["say"])
+		get_tree().call_group("face_" + step["by"], &"talk", seconds)
+		if "Arjun" in tr(step["say"]):
+			get_tree().call_group(&"face_kael", &"tremble", 1.8)
+		await _wait(seconds)
 		Hud.hide_words()
 	elif step.has("tv"):
 		Hud.show_tv(step["tv"], step.get("clarity", 0.0), 0.3, step.get("picture"))

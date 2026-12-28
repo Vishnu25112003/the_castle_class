@@ -15,7 +15,7 @@ var turned: Array[float] = [0.0, 0.0]
 
 var _trail: Array[Vector3] = []
 var _step := 0.0
-var _visual := GreyMonsters.warden()
+var _visual := Creatures.warden()
 var _laces: Array[MeshInstance3D] = []
 
 

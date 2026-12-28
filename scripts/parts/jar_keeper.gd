@@ -15,7 +15,7 @@ var _holding := false
 
 
 func _init() -> void:
-	visual = GreyMonsters.librarian()
+	visual = Creatures.librarian()
 	walk_speed = 3.2
 	chase_speed = 6.4
 

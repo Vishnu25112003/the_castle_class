@@ -100,7 +100,7 @@ func _eye_puzzle() -> void:
 func _still_student() -> void:
 	_exam_desk(47.3, true)
 	_exam_desk(52.2, true, 1.2)
-	var student := GreyMonsters.doll()
+	var student := Creatures.doll()
 	student.position = Vector3(51.4, 1.9, -0.6)
 	student.rotation.y = PI * 0.5
 	student.rotation.z = -0.4
@@ -116,7 +116,7 @@ func _still_student() -> void:
 	attack.warning_sound = &"toy"
 	attack.warning_seconds = 2.2
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
-	attack.visual = GreyMonsters.doll()
+	attack.visual = Creatures.doll()
 	attack.visual.scale = Vector3.ONE * 1.35
 	attack.screamed.connect(func(): student.visible = false)
 	add_child(attack)
@@ -322,7 +322,7 @@ func _ring_and_zombies() -> void:
 	attack.warning_seconds = 3.0  # Very dark below. Nothing happens.
 	attack.warning_sound = &"breath"
 	attack.ending = HorrorAttack.Ending.BREAKS
-	attack.visual = GreyMonsters.three_zombies()
+	attack.visual = Creatures.three_zombies()
 	add_child(attack)
 	var down := add_trigger("c4_down", HOLE_X, func(): blink_to(Vector3(ROOM_X - 2.6, 0.05, 1.2)), Vector3(1.2, 4, 8))
 	down.needs = "c4_a9"
@@ -653,7 +653,7 @@ func _ink_puzzle() -> void:
 		puzzle.dusters.append(duster)
 
 	# The angry Watcher, and the window high above.
-	var angry := GreyMonsters.watcher()
+	var angry := Creatures.watcher()
 	angry.position = Vector3(164.0, 10.4, BACK + 0.15)
 	angry.rotation.y = -PI * 0.5 + PI
 	angry.scale = Vector3.ONE * 0.8
@@ -712,7 +712,7 @@ func _windows() -> void:
 			add_child(shape)
 			_reflections.append(shape)
 	var last := PATH_X + 5.0 + 3 * 4.2
-	var girl := GreyMonsters.ghost_girl()
+	var girl := Creatures.ghost_girl()
 	girl.position = Vector3(last, TOP + 1.3, -1.75)
 	girl.rotation.y = -PI * 0.5
 	girl.scale = Vector3(0.3, 1, 1)
@@ -749,7 +749,7 @@ func _windows() -> void:
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.RUNS_AWAY
 	attack.warning_sound = &"breath"
-	attack.visual = GreyMonsters.ghost_girl()
+	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
 		breath.emitting = true
 		girl.visible = true)

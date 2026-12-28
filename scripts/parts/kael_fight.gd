@@ -34,7 +34,7 @@ var _ending := false
 
 func _ready() -> void:
 	for i in 3:
-		var man := GreyMonsters.kael()
+		var man := Creatures.kael()
 		man.position = Vector3(SLOTS[i], 2.4, BACK + 0.35)
 		add_child(man)
 		_figures.append(man)
