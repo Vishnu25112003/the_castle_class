@@ -88,7 +88,9 @@ func _physics_process(delta: float) -> void:
 	if not _started:  # He never begins by looking at the place where Aran wakes up.
 		_started = true
 		var here := part_of(Game.chapter.player.global_position.x)
-		step = [3, 0, 1][here]  # The next turn is his part, so he has a few seconds.
+		step = [3, 0, 1][here]  # The next turn is his part.
+		if not Game.now["place"].is_empty():
+			ticks = -4  # After a restart it comes later, so he can look around first.
 	_time += delta
 	if _time >= TICK:
 		_time -= TICK
@@ -125,7 +127,7 @@ func sees(player: Player) -> bool:
 			or player.global_position.x > edges[3] or player.global_position.x < edges[0]:
 		return false
 	# A horror attack is never made unfair by the eye.
-	if player.danger != 0.0 or player.state == Player.State.JUMP_BACK:
+	if player.danger != 0.0 or Sounds.silent or player.is_waking() or player.state == Player.State.JUMP_BACK:
 		return false
 	var moving := Vector2(player.velocity.x, player.velocity.z).length() > 0.5 or absf(player.velocity.y) > 1.5
 	return (moving or player.torch.is_on) and not is_covered(player)

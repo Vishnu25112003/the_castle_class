@@ -5,8 +5,8 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 | | |
 |---|---|
 | Last updated | 2026-12-28 |
-| Current phase | Phase 16: Look. Phases 1 to 15 are not closed yet: they wait for people and a phone |
-| Next task | Play the test room and the test chapter on PC and phone, then close Phases 1 to 4 |
+| Current phase | Phase 22: Full testing by people. Everything a computer can build and test alone is done. Phases 1 to 21 are not closed: they wait for people, a phone and the voices |
+| Next task | Play the game on PC and phone with [PLAYTEST.md](PLAYTEST.md). Choose the voice actors. Decide the points in [RELEASE.md](RELEASE.md) |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
 | Test phone | Team member chooses it at the start of Phase 2 |
 | Release date | No fixed date. As soon as possible |
@@ -38,8 +38,8 @@ Use only: not started, in progress, blocked, review, done.
 | 19 | Sound, music and voices | | in progress | yes | no | |
 | 20 | Menus and settings | | in progress | yes | no | |
 | 21 | Speed and size | | in progress | yes | no | |
-| 22 | Full testing | | not started | no | no | |
-| 23 | Release | | not started | no | no | |
+| 22 | Full testing | | in progress | no | no | |
+| 23 | Release | | blocked | yes | no | |
 
 ## Team
 
@@ -132,6 +132,8 @@ Newest first.
 
 | Date | What was done | Tested on | Next |
 |---|---|---|---|
+| 2026-12-28 | Phase 23, preparation only: `Plan/RELEASE.md` (what the owner must decide, store text, privacy text, suggested age answers, Google Play rules, order on the release day), five draft store pictures from Chapters 1 to 3 in `art_source/store`, release builds for Windows and Linux. **Nothing is published, no account is made and no signing key exists** | No plan, story or test file found inside the builds. The Linux release build starts. The Windows one was not started: there is no Windows computer here | The owner reads RELEASE.md |
+| 2026-12-28 | Phase 22, the part a computer can test. A robot stood still for 25 seconds at every one of the 147 checkpoints of the game. Fixed: the Watcher could catch him 2.7 seconds after a restart, also at a big checkpoint; the eye of the tower could catch him during the warning of the spider; the Librarian and the dark began to hunt before he could move. Now nothing hunts him for 2 seconds after a restart, or until he moves. `Plan/PLAYTEST.md` is a sheet for real players | The robot played the whole game in one run, from the first scene to the credits: 652 checks, none failed. All 51 test groups pass. **No person has played it yet, on any device**, so none of the boxes for players and phones is ticked | People play with PLAYTEST.md |
 | 2026-12-28 | Phase 21, speed and size, the part that needs no phone. `joiner.gd` makes one shape of the still parts of a monster or person: Chapter 6 went from 431 to 248 drawn pieces at its heaviest place, Chapter 4 from 305 to 197, the ending from 395 to 294. Every monster of the attacks is drawn once in the dark while loading: the three zombies needed 79 ms for their first picture, now 5 ms. Three picture qualities. New debug builds: Android 32 MB, Linux 81 MB, Windows 103 MB, with no plan or story file inside the Android one | All 51 test groups pass. On this PC each chapter loads in about 1 second. Chapters 1, 4, 5, 8, 9 and 10 ran for 30 minutes of game time with nobody playing: memory does not grow. **Not measured on a phone:** frames per second, heat, battery and loading there are unknown | Phase 22 |
 | 2026-12-28 | Phase 20, menus: pause menu (continue, last safe place, settings, main menu), settings in six groups, changeable keys and controller buttons, chapter list with the Little Lights of each chapter, credits from the title, touch buttons with size and position, subtitle size and dark box, warning sounds as words, vibration, picture quality. A phone call or another app opens the pause menu; the last checkpoint is always saved already, so nothing is saved in the middle of danger. OpenGame GUI used: Nacre Lock Survey (pause), Hallway Radio Loop (load menu and settings), Archive Camera Route (options). **Fixed an old serious bug: a player who stood still at the start of Chapter 4 was caught again and again without end.** The Watcher never starts by looking at Aran now, and the door is outside his view. Not done: only English exists, so the language button is hidden until there is a second language | All 51 test groups pass, with new checks for pause, settings, chapter list, credits and keys. Pictures of all menus checked on PC. Standing still for 40 seconds at the start of Chapters 1 to 10: not caught. Not tried with a real controller, a real phone, or a real phone call | Phase 21 |
 | 2026-12-28 | Phase 19, all sounds and music, without the voices. `art_source/make_sounds.py` makes 67 files: own work, no outside sounds. Every chapter has its surroundings from the story, his steps sound different on stone, wood and sand, and each horror character has one warning and one scream (the attack number decides it). The song of eight notes: slow and wrong near the doll, a few piano notes when the memory number grows, drums and strings in the final fight, calm in Scene 20. The last note is missing everywhere before Scene 20, because the story says it is complete there for the first time. Before an attack the music stops and the surroundings almost stop. Big halls have an echo. Four separate volumes are saved; their sliders come in Phase 20. `Plan/VOICE_LINES.md` lists all 147 spoken lines for the actors, and a recorded file plays by itself when it is put in `audio/voices` | All 51 test groups pass, with new checks for attack sounds, surroundings, silence and volumes. Every clue was measured with only the high sounds a phone speaker can play. **Nobody has listened to the sounds yet:** they were made and checked by numbers only. No voice is recorded: the owner must choose the actors and the cost | Phase 20 |

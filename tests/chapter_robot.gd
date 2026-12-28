@@ -899,6 +899,7 @@ func _hall_2() -> void:
 		await tap(&"torch")
 	await until(func(): return eye.looks_at() == 2, 900)
 	await until(func(): return eye.looks_at() != 2, 900)
+	await depth(1.4)  # Around the desk that hides him.
 	press(&"move_right", true)
 	await until(func(): return c.get_node("Attack8").state != HorrorAttack.State.WAITING, 200)
 	release()

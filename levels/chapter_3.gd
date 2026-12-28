@@ -559,7 +559,7 @@ class FallPuzzle:
 				hunter.active = true
 				hunter.enter(Monster.State.SCRIPTED)
 			return
-		if not _over:
+		if not _over and not player.is_waking():
 			# Slower after the big hole, so he has time to push the shelf.
 			hunter.walk_to(player.global_position.x, 4.1 if hunter.global_position.x < 131.0 else 2.6, delta)
 			if hunter.touches(player):

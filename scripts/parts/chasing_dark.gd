@@ -38,7 +38,7 @@ func stop() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not running or Game.busy or Game.chapter == null:
+	if not running or Game.busy or Game.chapter == null or Game.chapter.player.is_waking():
 		return
 	if global_position.x < stop_x:
 		global_position.x += speed * delta

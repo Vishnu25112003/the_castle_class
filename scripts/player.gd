@@ -169,8 +169,18 @@ func _physics_process(delta: float) -> void:
 	_remember_safe_place()
 	model.pose(self, delta)
 	_hear_steps(delta)
+	if control and not Game.busy and not Loader.busy:
+		_waking = 0.0 if wish.length() > 0.1 else _waking - delta
 	torch.position = Vector3(0.2 * facing, 0.75, 0.25) if hands_busy() \
 			else Vector3(0.4 * facing, 0.6 if crouching else 1.05, 0.3)
+
+
+## After a restart nothing hunts him until he moves, or until this time is over.
+var _waking := 2.0
+
+
+func is_waking() -> bool:
+	return _waking > 0.0
 
 
 var _stride := 0.0

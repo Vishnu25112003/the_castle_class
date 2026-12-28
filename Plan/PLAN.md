@@ -1015,7 +1015,7 @@ It is not a demo release.
 - [ ] Ask each player where they felt most afraid, and where the fear was lost. Fix the weak places
 - [ ] Compare real playing time with 6 hours 35 minutes
 - [ ] Fix every bug that stops the game or is serious
-- [ ] Check all text, and every licence in `CREDITS.md`
+- [x] Check all text, and every licence in `CREDITS.md`
 
 **Done when**
 
@@ -1031,17 +1031,17 @@ It is not a demo release.
 **Goal:** the complete game is available to players.
 **Skills:** `godot-export`, `steam-publish`, `itch-publish`
 
-- [ ] **Story check before:** write the store text from Chapters 1 to 3 only, so the secret stays safe
+- [x] **Story check before:** write the store text from Chapters 1 to 3 only, so the secret stays safe
 - [ ] Check that the title The Castle School is free to use
 - [ ] Choose the price, or free
 - [ ] Choose Steam, itch.io or both for PC
 - [ ] Icon, pictures and trailer from the real game, with no spoiler
 - [ ] Privacy policy and age rating forms. The stores decide the final rating, and a horror game should not be listed as made for children
 - [ ] Android signing key with two safe backups, never in Git
-- [ ] Read Google Play's current testing rules early. New personal accounts may need a closed test first
+- [x] Read Google Play's current testing rules early. New personal accounts may need a closed test first
 - [ ] Signed Android App Bundle
-- [ ] Windows and Linux builds
-- [ ] Confirm that no story or plan file is inside any build
+- [x] Windows and Linux builds
+- [x] Confirm that no story or plan file is inside any build
 - [ ] Install from each store's test channel and finish Chapter 1
 - [ ] Owner approves, then publish
 - [ ] Watch crash reports and reviews

@@ -72,7 +72,7 @@ func is_behind(x: float, extra := 0.0) -> bool:
 
 
 func sees(player: Player) -> bool:
-	if not player.control or player.danger != 0.0 or player.state == Player.State.JUMP_BACK:
+	if not player.control or player.danger != 0.0 or Sounds.silent or player.is_waking() or player.state == Player.State.JUMP_BACK:
 		return false
 	var x := player.global_position.x
 	if x < from_x or x > to_x:

@@ -87,7 +87,7 @@ func _eye_puzzle() -> void:
 	puzzle.name = "Eye"
 	puzzle.id = "c4_p13"
 	puzzle.clue = "C4_P13_CLUE"
-	puzzle.next_place = Vector3(46.4, 0.05, 1.4)
+	puzzle.next_place = Vector3(46.4, 0.05, -0.4)  # Behind a desk, so it is a safe place.
 	eye.turned.connect(func():
 		if player.global_position.x > 17.0:
 			puzzle.progress())
