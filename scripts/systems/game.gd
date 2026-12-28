@@ -19,6 +19,7 @@ const CHAPTERS := {
 	5: {"scene": "res://levels/chapter_5.tscn", "title": "CHAPTER_5", "help": "HELP_CIRCLE"},
 	6: {"scene": "res://levels/chapter_6.tscn", "title": "CHAPTER_6", "help": "HELP_LABS"},
 	7: {"scene": "res://levels/chapter_7.tscn", "title": "CHAPTER_7", "help": "HELP_BEDS"},
+	8: {"scene": "res://levels/chapter_8.tscn", "title": "CHAPTER_8", "help": "HELP_LAMP"},
 }
 const EMPTY := {
 	"version": VERSION, "chapter": 1, "place": [], "facing": 1.0, "memory": 0.0,

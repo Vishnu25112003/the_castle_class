@@ -11,6 +11,8 @@ const LIMIT := 3
 
 @export var length := 20.0
 @export var depth := 5.0
+## Old boards can be louder: fewer noises, and something happens.
+@export var limit := LIMIT
 
 var count := 0
 var active := true
@@ -56,7 +58,7 @@ func _physics_process(_delta: float) -> void:
 		count += 1
 		Sounds.play(&"board", -4.0)
 		noise.emit(count)
-		if count >= LIMIT:
+		if count >= limit:
 			too_loud.emit()
 
 

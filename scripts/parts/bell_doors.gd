@@ -12,6 +12,8 @@ const HEAR := 2.2
 ## Seconds between bells. 0 means it rings only when something calls ring().
 @export var every := 0.0
 @export var locked := false
+## How far from the wall a door can be opened. Less when other things lie near.
+@export var deep := 2.4
 
 var right := 0
 var active := true
@@ -39,10 +41,10 @@ func _ready() -> void:
 		door.collision_mask = 0
 		door.set_meta("usable", door)
 		var shape := BoxShape3D.new()
-		shape.size = Vector3(1.5, 3.0, 2.4)
+		shape.size = Vector3(1.5, 3.0, deep)
 		var collider := CollisionShape3D.new()
 		collider.shape = shape
-		collider.position = Vector3(0, 1.5, 1.0)
+		collider.position = Vector3(0, 1.5, deep * 0.5 - 0.2)
 		door.add_child(collider)
 		door.position = places[i]
 		GreyBox.mesh(door, Vector3(2.3, 4.6, 0.12), Vector3(0, 2.3, 0.0), Color(0.12, 0.14, 0.14))

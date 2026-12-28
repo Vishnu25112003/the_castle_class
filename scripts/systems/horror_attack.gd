@@ -35,6 +35,8 @@ const SCREEN_SCALE := 1.4
 @export var needs := ""
 ## Only for Attack 1: slow time, and "JUMP BACK!" on the screen.
 @export var teaches := false
+## While this returns true the attack waits, such as for a lamp to be opened.
+var waits_for := Callable()
 
 var state := State.WAITING
 ## The horror character. Hidden until it attacks. Tests use a plain block.
@@ -110,7 +112,7 @@ func _physics_process(delta: float) -> void:
 				_enter(State.READY)
 		State.READY:
 			# Only fair when he can jump: standing, not climbing or falling.
-			if _player.can_jump_back():
+			if _player.can_jump_back() and not (waits_for.is_valid() and waits_for.call()):
 				_attack()
 		State.ATTACKING:
 			_attacking()

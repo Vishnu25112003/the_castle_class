@@ -9,6 +9,7 @@ const TOUCH := 0.5
 @export var from_x := 0.0
 @export var to_x := 20.0
 @export var count := 5
+@export var speed := SPEED
 
 var active := true:
 	set(value):
@@ -48,7 +49,7 @@ func _physics_process(delta: float) -> void:
 			# A light came here. It runs out on the nearer side.
 			child.global_position.x += (signf(x - _middle(x)) if x != _middle(x) else 1.0) * SPEED * 2.0 * delta
 		else:
-			var next := move_toward(x, goal, (SPEED if hunting else 2.4) * delta)
+			var next := move_toward(x, goal, (speed if hunting else minf(speed, 2.4)) * delta)
 			if not SafeLight.covered(Vector3(next, 0, 0), get_tree()):
 				child.global_position.x = next
 		var gap := player.global_position.x - child.global_position.x

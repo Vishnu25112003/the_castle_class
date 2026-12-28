@@ -5,7 +5,7 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 | | |
 |---|---|
 | Last updated | 2026-12-26 |
-| Current phase | Phase 12: Chapter 8. Phases 1 to 11 are not closed yet: they wait for people, a phone and a backup |
+| Current phase | Phase 13: Chapter 9. Phases 1 to 12 are not closed yet: they wait for people and a phone |
 | Next task | Play the test room and the test chapter on PC and phone, then close Phases 1 to 4 |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
 | Test phone | Team member chooses it at the start of Phase 2 |
@@ -28,7 +28,7 @@ Use only: not started, in progress, blocked, review, done.
 | 9 | Chapter 5 in grey, night playground | | review | yes | yes, by Claude | |
 | 10 | Chapter 6 in grey, science lab | | review | yes | yes, by Claude | |
 | 11 | Chapter 7 in grey, school hostel | | review | yes | yes, by Claude | |
-| 12 | Chapter 8 in grey, principal's tower | | not started | no | no | |
+| 12 | Chapter 8 in grey, principal's tower | | review | yes | yes, by Claude | |
 | 13 | Chapter 9 in grey, hidden castle | | not started | no | no | |
 | 14 | Chapter 10 in grey, control room | | not started | no | no | |
 | 15 | Ending in grey | | not started | no | no | |
@@ -93,7 +93,6 @@ One row each time a phase is closed.
 |---|---|---|---|
 | Phone tests in Phases 2, 3 and 4 | No test phone is chosen or connected | Team member | 2026-12-26 |
 | Mobile renderer on the building PC | `vulkan-intel` is not installed, so Godot uses OpenGL instead | Team member, needs the password | 2026-12-26 |
-| Backup outside this computer | No place is chosen | Owner | 2026-12-26 |
 
 ## Decisions
 
@@ -131,6 +130,8 @@ Newest first.
 
 | Date | What was done | Tested on | Next |
 |---|---|---|---|
+| 2026-12-28 | The project is on GitHub (github.com/Vishnu25112003/the_castle_class), the first backup outside this computer. The Git history was started again that day, so commits before it are gone. No files are missing. The repository is public, and holds the whole story | All 33 test groups passed on the pushed code | Make the repository private |
+| 2026-12-28 | Phase 12 built: Chapter 8 in grey, with Puzzles 32 to 36, Attacks 21 to 24, Scenes 12 and 13, lightning, the first fight and both lights. Building choices to check: too much noise on the stairs brings Aran back to the start of that floor; the pillars are low, so the lamp must stand on the floor behind one; after Attack 22 the lamp hangs on his back; Mr. Kael stands on three high places. Four short rules on the walls were written by Claude, because the story gives no words: DO NOT SPEAK, DO NOT BE LATE, DO NOT ASK, DO NOT CRY. Mr. Kael talking from many speakers is not built: the story gives no words for it. Scene 13 is one long scene with simple pictures, and is not playable in parts yet | A robot player finishes the chapter with button presses, three times in a row, and won the fight 16 of 16 times. Mistakes on the stairs and with the ice were tested too. All older chapters pass again. Pictures checked on PC. Not played by a person or on a phone | Phase 13 |
 | 2026-12-26 | Phase 11 built: Chapter 7 in grey, with Puzzles 27 to 31, Attacks 17 to 20, Scenes 10 and 11, the Warden, the giant beds and both lights. Changed for the whole game: grab now always takes the nearest thing, and the game also saves silently after an escaped attack, so the same scare never comes twice. Building choices to check: the Warden walks behind the beds, he hears but does not see in the washroom, Puzzle 28 uses the same beds as Puzzle 27, and Aran slides down the sheet rope by himself | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the Warden. All older chapters pass again. Pictures checked on PC. Not played by a person or on a phone: "is there enough time to think?" and the horror check are open | Phase 12 |
 | 2026-12-26 | Phase 10 built: Chapter 6 in grey, with Puzzles 22 to 26, Attacks 14 to 16, Scene 9, Mr. Kael and both lights. Fixed on the way: the battery, the key or Aran himself could be locked away for ever, the TVs fell down after he was caught, and the second flying tray left too quickly. Building choices to check: both electric doors of Puzzle 22 stand one after the other on the right, with coloured cables, and the exit of Puzzle 24 is the dark checkpoint itself. Attack 16's reflection was not seen in a picture yet | A robot player finishes the chapter with button presses, three times in a row, and is caught once by the eye. Pictures checked on PC. Not played by a person or on a phone: "are both labs readable on a small phone?" and the horror check are open | Answer about the beds, then Phase 11 |
 | 2026-12-26 | Phase 9 built: Chapter 5 in grey, with Puzzles 17 to 21, Attacks 11 to 13, Scene 8, the Shadows, the turning swing and both lights. Fixed on the way: a player who pushed the giant swing four times before hanging the lantern could never finish, the Shadows were too dark to see, and the Stone Giant's hand hid Aran. The test robot now checks that a chapter really opened, and waits for loading in real seconds | A robot player finishes the chapter with button presses, three times in a row, also with the swing pushed first, and is caught once by a Shadow. Pictures checked on PC. Not played by a person or on a phone: "do players feel the Shadows were lonely?" and the horror check are open. Left for the art phases: Aran's white breath before Attack 12 is only a sound now, and laughing, tears and the scarf in Scene 8 are simple poses | Phase 10 |

@@ -154,3 +154,92 @@ static func nila() -> Texture2D:
 	for i in 3:
 		image.fill_rect(Rect2i(71 + i * 7, 55 + i % 2, 4, 2), [Color(0.8, 0.2, 0.2), Color(0.2, 0.4, 0.8), Color(0.9, 0.7, 0.1)][i])
 	return ImageTexture.create_from_image(image)
+
+
+## After class a teacher and a boy repair a radio. Both smile.
+static func radio_lesson() -> Texture2D:
+	var image := _paper(Color(0.8, 0.66, 0.42))
+	image.fill_rect(Rect2i(104, 8, 46, 34), Color(1.0, 0.8, 0.5))
+	image.fill_rect(Rect2i(0, 72, 160, 18), Color(0.5, 0.36, 0.24))
+	_person(image, 44, 80, 62, Color(0.36, 0.37, 0.41))
+	_person(image, 96, 80, 42, Color(0.95, 0.95, 0.95))
+	image.fill_rect(Rect2i(50, 60, 46, 5), Color(0.42, 0.29, 0.18))
+	image.fill_rect(Rect2i(62, 46, 24, 14), Color(0.55, 0.2, 0.15))
+	_disc(image, Vector2i(69, 53), 4, Color(0.9, 0.85, 0.7))
+	image.fill_rect(Rect2i(84, 32, 1, 14), Color(0.8, 0.8, 0.8))
+	return ImageTexture.create_from_image(image)
+
+
+## A teacher holds a photo of a small boy before his face. A student stands at the door.
+static func sad_teacher() -> Texture2D:
+	var image := _paper(Color(0.2, 0.17, 0.22))
+	image.fill_rect(Rect2i(120, 14, 30, 70), Color(0.5, 0.42, 0.34))
+	_person(image, 135, 84, 42, Color(0.9, 0.9, 0.92))
+	_person(image, 52, 88, 58, Color(0.36, 0.37, 0.41))
+	image.fill_rect(Rect2i(38, 18, 30, 26), Color(0.92, 0.9, 0.82))
+	_disc(image, Vector2i(53, 27), 5, Color(0.62, 0.46, 0.36))
+	image.fill_rect(Rect2i(48, 32, 10, 11), Color(0.3, 0.5, 0.75))
+	return ImageTexture.create_from_image(image)
+
+
+## A classroom row. One chair more is empty each time.
+static func empty_chairs(empty: int) -> Texture2D:
+	var image := _paper(Color(0.5, 0.52, 0.5))
+	image.fill_rect(Rect2i(0, 74, 160, 16), Color(0.4, 0.34, 0.27))
+	for i in 4:
+		var x := 24 + i * 38
+		if i >= empty:
+			_person(image, x, 72, 36, Color(0.9, 0.9, 0.92))
+		image.fill_rect(Rect2i(x - 12, 56, 3, 26), Color(0.35, 0.22, 0.13))
+		image.fill_rect(Rect2i(x - 12, 66, 24, 4), Color(0.35, 0.22, 0.13))
+	return ImageTexture.create_from_image(image)
+
+
+## Four students sleep, joined to the machine by wires.
+static func sleeping_students() -> Texture2D:
+	var image := _paper(Color(0.06, 0.08, 0.13))
+	image.fill_rect(Rect2i(56, 6, 48, 36), Color(0.26, 0.29, 0.36))
+	for i in 4:
+		var x := 6 + i * 39
+		image.fill_rect(Rect2i(x, 70, 32, 6), Color(0.3, 0.33, 0.38))
+		image.fill_rect(Rect2i(x + 8, 63, 24, 7), Color(0.85, 0.86, 0.9))
+		_disc(image, Vector2i(x + 4, 66), 4, Color(0.62, 0.46, 0.36))
+		for k in 24:
+			image.set_pixel(int(lerpf(x + 4, 80, k / 24.0)), int(lerpf(62, 42, k / 24.0)), Color(0.9, 0.7, 0.3))
+	return ImageTexture.create_from_image(image)
+
+
+## Inside the machine: small lights. Every light is a stolen memory.
+static func stolen_lights() -> Texture2D:
+	var image := _paper(Color(0.03, 0.04, 0.08))
+	for i in 34:
+		_disc(image, Vector2i((i * 47 + 9) % 158, (i * 29 + 7) % 88), 1 + i % 3, Color(1.0, 0.86, 0.5).lerp(Color(0.6, 0.8, 1.0), (i % 5) / 5.0))
+	return ImageTexture.create_from_image(image)
+
+
+## The chair of the machine, and a teacher who does not stop.
+static func the_chair(sparks: bool) -> Texture2D:
+	var image := _paper(Color(0.05, 0.06, 0.1))
+	image.fill_rect(Rect2i(62, 30, 6, 52), Color(0.35, 0.37, 0.42))
+	image.fill_rect(Rect2i(62, 60, 34, 6), Color(0.35, 0.37, 0.42))
+	_person(image, 78, 66, 32, Color(0.9, 0.9, 0.92))
+	image.fill_rect(Rect2i(72, 24, 13, 5), Color(0.75, 0.75, 0.8))
+	if sparks:
+		for i in 4:
+			_disc(image, Vector2i(104 + i * 14, 34 - i * 8 + (i % 2) * 16), 3, Color(1.0, 0.88, 0.5))
+	else:
+		_person(image, 128, 86, 66, Color(0.3, 0.31, 0.35))
+		image.fill_rect(Rect2i(92, 40, 32, 4), Color(0.3, 0.31, 0.35))
+	return ImageTexture.create_from_image(image)
+
+
+## A second chair beside the first. The teacher sits in it with the same metal cap.
+static func second_chair() -> Texture2D:
+	var image := _paper(Color(0.04, 0.05, 0.08))
+	for i in 2:
+		var x := 50 + i * 56
+		image.fill_rect(Rect2i(x - 14, 26, 5, 58), Color(0.35, 0.37, 0.42))
+		image.fill_rect(Rect2i(x - 14, 62, 32, 5), Color(0.35, 0.37, 0.42))
+		_person(image, x, 68, 32 + i * 10, Color(0.9, 0.9, 0.92) if i == 0 else Color(0.3, 0.31, 0.35))
+		image.fill_rect(Rect2i(x - 7, 27 - i * 10, 14, 5), Color(0.75, 0.75, 0.8))
+	return ImageTexture.create_from_image(image)

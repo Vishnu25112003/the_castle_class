@@ -140,6 +140,36 @@ C7_LOCKER_SAM,SAM
 C7_S11_DRAWING,"Nila, your drawing is beautiful."
 C7_S11_NILA,Thank you. Sorry... who are you? And what is my name?
 C7_S11_ARAN,She forgot everything. Just like me. How many students did he take?
+CHAPTER_8,Chapter 8: The principal's tower
+HELP_LAMP,The torch button also opens and closes the lamp in your hands.
+C8_P32_CLUE,Silent feet first. Then listen to the watch.
+C8_P33_CLUE,Dark for the eye. Light for the shadows.
+C8_P34_CLUE,Ice does not wait. Everything else must be ready.
+C8_P36_CLUE,One hundred lines. But not all of them are the same.
+C8_P35_KAEL,"Give me your mind, Arjun. All your pain will end."
+C8_P35_ARAN,It is my pain. It is my life.
+C8_LINE,I will forget
+C8_LINE_A,I will forget All
+C8_LINE_R,I will not Remember
+C8_LINE_A2,I will never Ask
+C8_LINE_N,I will forget my Name
+C8_REMEMBER,I will remember.
+C8_RULE_1,DO NOT SPEAK.
+C8_RULE_2,DO NOT BE LATE.
+C8_RULE_3,DO NOT ASK.
+C8_RULE_4,DO NOT CRY.
+C8_S12_HANDS,You hate me. But this castle stands because of your hands.
+C8_S12_TRUE,"Even if it is true, I must know everything."
+C8_S13_TIME,A good engineer respects time.
+C8_S13_SAVE,It can save memories. Help me repair it. It is for a science competition.
+C8_S13_STEAL,"Sir, you said it saves memories. You are stealing them!"
+C8_S13_SON,"My son needs them. He needs memories of school, of friends, of rain. And he needs a mind to live in."
+C8_S13_PLEASE,"Sir, please. I will switch it off."
+C8_S13_BEST,Yours is the best mind I have ever seen.
+C8_S13_HIDE,I must not forget. I will hide them.
+C8_S13_COME,"I will come with you, Arjun. I will finish this myself."
+C8_S13_ME,The watch. The photo. The radio. Nobody left them here for me. It was me. I was helping myself the whole time.
+C8_S13_NAME,"My name is Aran. I have a sister called Tara. I have a home. He took my life, and I am going to take it back."
 TEST_CHAPTER,Test chapter
 TEST_CLUE,This is a test clue: pull the block onto the light square.
 TEST_LINE_1,This is a test line. I can walk while I speak.

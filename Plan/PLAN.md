@@ -591,54 +591,54 @@ It is not a demo release.
 **Goal:** join old ideas, first fight, full truth, about 50 minutes.
 **Skills:** `level-design`, `puzzle`, `game-feel`, `godot-gdscript-headless-testing`, `game-ai`, `godot-animation`
 
-- [ ] **Story check before:** read Chapter 8 completely
-- [ ] Build the rooms with plain blocks at giant size
-- [ ] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
-- [ ] Light test: 85% dark, one or two real lights in each room, as written in the chapter's "Light" part
-- [ ] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
-- [ ] Place the two Little Lights: behind the third mirror, under the wet cloth bucket
-- [ ] Add temporary sounds where a puzzle depends on hearing
+- [x] **Story check before:** read Chapter 8 completely
+- [x] Build the rooms with plain blocks at giant size
+- [x] Add a big checkpoint after every puzzle, a silent checkpoint before every attack, and the 5-minute clues
+- [x] Light test: 85% dark, one or two real lights in each room, as written in the chapter's "Light" part
+- [x] Add this chapter to the loading screen, story mode and chapter list, then test loading from the chapter before it
+- [x] Place the two Little Lights: behind the third mirror, under the wet cloth bucket
+- [x] Add temporary sounds where a puzzle depends on hearing
 
 **New parts to build**
 
-- [ ] Tower stairs with four floors
-- [ ] Lamp that opens and closes
-- [ ] Mr. Kael: noise waves, false copies, darkness
-- [ ] Waves that mirrors send back
-- [ ] Wall of one hundred lines that can be cleaned
+- [x] Tower stairs with four floors
+- [x] Lamp that opens and closes
+- [x] Mr. Kael: noise waves, false copies, darkness
+- [x] Waves that mirrors send back
+- [x] Wall of one hundred lines that can be cleaned
 
 **Puzzles**
 
-- [ ] Puzzle 32, The moving stairs: mats, bell and watch
-- [ ] Puzzle 33, Light and eye: dark for the eye, light for Shadows
-- [ ] Puzzle 34, The melting lift: ice last, 40 seconds
-- [ ] Puzzle 35, First fight with Mr. Kael: three mirrors
-- [ ] Puzzle 36, The wall of lines: All, Remember, Ask, Name
+- [x] Puzzle 32, The moving stairs: mats, bell and watch
+- [x] Puzzle 33, Light and eye: dark for the eye, light for Shadows
+- [x] Puzzle 34, The melting lift: ice last, 40 seconds
+- [x] Puzzle 35, First fight with Mr. Kael: three mirrors
+- [x] Puzzle 36, The wall of lines: All, Remember, Ask, Name
 
 **Horror attacks**
 
-- [ ] Attack 21, Scratcher, The Scratcher jumps two times: two jumps in a row
-- [ ] Attack 22, Spider, The spider and the lamp: there when the lamp opens
-- [ ] Attack 23, Stone Giant, The Stone Giant opens the lift: jump back out of the lift, which is crushed
-- [ ] Attack 24, Hands, The wall does not let go: more than twenty hands from the floor
+- [x] Attack 21, Scratcher, The Scratcher jumps two times: two jumps in a row
+- [x] Attack 22, Spider, The spider and the lamp: there when the lamp opens
+- [x] Attack 23, Stone Giant, The Stone Giant opens the lift: jump back out of the lift, which is crushed
+- [x] Attack 24, Hands, The wall does not let go: more than twenty hands from the floor
 
 **Small scare**
 
-- [ ] Lightning shows the beast on the window. The next flash shows nothing. It never hurts Aran
+- [x] Lightning shows the beast on the window. The next flash shows nothing. It never hurts Aran
 
 **Scenes**
 
-- [ ] Scene 12, You helped me: Memory 70%
-- [ ] Scene 13, The full memory: Memory 100%, seven parts in 5 minutes, including the hidden pieces and the second chair
+- [x] Scene 12, You helped me: Memory 70%
+- [x] Scene 13, The full memory: Memory 100%, seven parts in 5 minutes, including the hidden pieces and the second chair
 
 **Done when**
 
-- [ ] Everything happens in the order written in `STORY_MAP.md`
+- [x] Everything happens in the order written in `STORY_MAP.md`
 - [ ] Every attack can be escaped by a new player who notices the warning, and none feels like a repeat
 - [ ] **Horror check:** Mr. Kael himself: false copies, then a fight in darkness with only the watch to hear
-- [ ] The fight is won by thinking, with no weapon
+- [x] The fight is won by thinking, with no weapon
 - [ ] Scene 13 holds attention for 5 minutes, or parts of it are playable
-- [ ] The chapter can be finished three times in a row without a serious bug
+- [x] The chapter can be finished three times in a row without a serious bug
 - [ ] No puzzle can become impossible to finish
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md

@@ -1763,3 +1763,435 @@ func _bed_5() -> void:
 	var data: Dictionary = SaveStore.read(game.path)["data"]
 	check(7 in data["finished"] or 7.0 in data["finished"], "Chapter 7 is finished")
 	check(data["lights"].size() == 2, "both lights are kept", data["lights"])
+
+
+# --- Chapter 8 ------------------------------------------------------------------------------
+
+const C8 := ["c8_p32", "c8_p33", "c8_p34", "c8_p35", "c8_p36"]
+const A8 := ["c8_a21", "c8_a22", "c8_a23", "c8_a24"]
+const HALL := 32.0
+const TOP := 42.0
+
+
+func _chapter_8() -> void:
+	match part():
+		"a":
+			await open(8)
+			await free_to_move()
+			await _tower_1()
+			await _tower_2()
+			await _tower_3()
+			await _tower_4()
+			await _tower_5()
+		"b":
+			await open(8, {"place": [23.5, HALL + 0.05, 0.6], "solved": C8.slice(0, 1)})
+			await free_to_move()
+			await _tower_2()
+		"c":
+			await open(8, {"place": [80.0, HALL + 0.05, 0.6], "solved": C8.slice(0, 2), "attacks": A8.slice(0, 2)})
+			await free_to_move()
+			await _tower_3()
+		"d":
+			await open(8, {"place": [105.0, TOP + 0.05, 0.6], "solved": C8.slice(0, 3), "attacks": A8.slice(0, 3)})
+			await free_to_move()
+			await _tower_4()
+		"e":
+			await open(8, {"place": [136.0, TOP + 0.05, 0.6], "solved": C8.slice(0, 4), "attacks": A8.slice(0, 3),
+					"seen": ["c8_scene_12", "c8_scene_12_start", "c8_fight_start", "c8_fight_talk"]})
+			await free_to_move()
+			await _tower_5()
+		"lost":
+			await _tower_mistakes()
+
+
+## Steps from mat to mat, and listens at each one, until the right door ticks.
+func _mats_to_door(number: int) -> void:
+	var stairs: Puzzle = game.chapter.get_node("Stairs")
+	var doors: BellDoors = stairs.doors[number]
+	var boards: NoisyFloor = stairs.boards[number]
+	var height := p.global_position.y
+	await depth(0.9)
+	var back: Mat = stairs.mats[number][1]
+	var front: Mat = stairs.mats[number][0]
+	for i in 80:
+		if absf(p.global_position.y - height) > 2.0 or game.busy:
+			return
+		var goal: float = doors.places[doors.right].x
+		if absf(p.global_position.x - goal) < 1.0 and p.watch.is_ticking() and doors.left > 2.0:
+			await walk(goal)
+			await depth(-1.0)
+			await tap(&"grab")
+			await until(func(): return absf(p.global_position.y - height) > 2.0 or game.busy, 90)
+			if absf(p.global_position.y - height) > 2.0 or game.busy:
+				return
+			await depth(0.9)
+		var side := signf(goal - p.global_position.x)
+		if (front.global_position.x - back.global_position.x) * side < 0.0:  # The bell rang. Now back.
+			var other := back
+			back = front
+			front = other
+		# He stands on the front mat, takes the one behind, and puts it down ahead.
+		await walk(front.global_position.x - 0.5 * side)
+		await tap(&"grab")
+		await wait(5)
+		if p.carried != back:
+			check(p.carried == null, "takes the mat behind him", [number, p.global_position, back.global_position, front.global_position])
+			await walk(back.global_position.x + 0.8 * side)
+			continue
+		await walk(front.global_position.x + 0.5 * side)
+		await tap(&"grab")
+		await wait(40)
+		var old := back
+		back = front
+		front = old
+	check(false, "finds the ticking door on floor %d" % (number + 1), [p.global_position, boards.count])
+
+
+func _tower_1() -> void:
+	var stairs: Puzzle = game.chapter.get_node("Stairs")
+	for number in 3:
+		await _mats_to_door(number)
+		check(await until(func(): return p.is_on_floor() and stairs.floor_now() == number + 1, 200), "climbs to floor %d" % (number + 2), p.global_position)
+		await free_to_move()
+	# The last floor has one mat. He throws it ahead and jumps onto it.
+	var mat: Mat = stairs.mats[3][0]
+	await depth(0.9)
+	await walk(1.2)
+	await tap(&"grab")
+	await wait(4)
+	check(p.carried == mat, "takes the only mat", p.global_position)
+	await walk(2.4)
+	await wait(10)
+	await tap(&"throw")
+	await wait(90)
+	check(p.global_position.x < 3.0 and mat.global_position.x > 4.5, "throws the mat", mat.global_position)
+	await _run_jump(2.7, mat.global_position.x)
+	check(mat.is_under(p.global_position), "lands on the mat", [p.global_position, mat.global_position])
+	await _run_jump(mat.global_position.x + 0.35, 10.2)
+	check(p.global_position.x > 8.6 and p.global_position.y > 23.9, "jumps over the last boards", p.global_position)
+	await depth(0.6)
+	var last: BellDoors = stairs.doors[3]
+	await until(func(): return last.left > 20.0, 2400)
+	var found := await ticking_door(last)
+	check(found == last.right, "the watch ticks at the right door", found)
+	await open_door(last, found)
+	check(await until(func(): return game.is_marked("solved", "c8_p32"), 200), "Puzzle 32 solved", p.global_position)
+	await free_to_move()
+
+
+## Runs to this place, jumps, and stops above the goal.
+func _run_jump(from: float, to: float) -> void:
+	press(&"run", true)
+	press(&"move_right", true)
+	await until(func(): return p.global_position.x > from, 100)
+	press(&"jump", true)
+	await until(func(): return p.global_position.x > to - 0.35 or (p.is_on_floor() and p.global_position.x > from + 1.0), 80)
+	press(&"move_right", false)
+	await until(func(): return p.is_on_floor(), 80)
+	release()
+	await wait(8)
+
+
+func _tower_2() -> void:
+	var c: Chapter = game.chapter
+	press(&"move_right", true)
+	var beast: HorrorAttack = c.get_node("Attack21")
+	check(await until(func(): return beast.state == HorrorAttack.State.ATTACKING, 900), "Attack 21 comes")
+	release()
+	await wait(20)
+	await _jump()
+	check(beast.state == HorrorAttack.State.ATTACKING, "it turns and jumps again")
+	await until(func(): return p.can_jump_back(), 60)
+	await wait(6)
+	await _jump()
+	check(beast.state == HorrorAttack.State.LEAVING, "Attack 21 is escaped with a second jump", beast.state)
+	await wait(200)
+	var lamp: HandLamp = c.lamp
+	var eye: TowerEye = c.get_node("Eye")
+	await take(lamp)
+	check(p.carried == lamp, "takes the lamp", p.global_position)
+	await depth(0.7)
+	# In the first part he only closes the lamp. In the middle it stands behind a pillar.
+	var middle := false
+	for i in 40:
+		if p.global_position.x > 67.0 or game.busy:
+			break
+		if eye.state == TowerEye.State.AWAY:
+			check(lamp.is_open(), "the lamp is open")
+			await _walk_until(68.2, func(): return eye.state != TowerEye.State.AWAY)
+			continue
+		if eye._look == TowerEye.LONG:
+			middle = true
+			var near: float = eye.pillars[0]
+			for x in eye.pillars:
+				if absf(x - p.global_position.x) < absf(near - p.global_position.x):
+					near = x
+			await walk(near - 0.4 if near > p.global_position.x else near + 0.4, false, true)
+			await tap(&"grab")
+			await wait(10)
+			check(p.carried == null and eye.is_behind(lamp.global_position.x), "the lamp stands behind the pillar", lamp.global_position)
+			check(await until(func(): return eye.state == TowerEye.State.AWAY, 900) and not game.busy, "both dangers miss him", p.global_position)
+			await take(lamp)
+			check(p.carried == lamp, "takes the lamp again")
+			await depth(0.7)
+		else:
+			await tap(&"torch")
+			check(not lamp.is_open(), "closes the lamp")
+			check(await until(func(): return eye.state == TowerEye.State.AWAY, 500) and not game.busy, "the eye does not see him", p.global_position)
+			await tap(&"torch")
+	check(middle, "there was a long look in the middle")
+	await walk(68.2)
+	check(await until(func(): return game.is_marked("solved", "c8_p33"), 200), "Puzzle 33 solved", p.global_position)
+	await free_to_move()
+	var spider: HorrorAttack = c.get_node("Attack22")
+	press(&"move_right", true)
+	check(await until(func(): return spider.state == HorrorAttack.State.WARNING, 400), "a thread falls")
+	release()
+	await tap(&"torch")
+	check(not lamp.is_open(), "closes the lamp for the last time")
+	check(await until(func(): return eye.state == TowerEye.State.AWAY, 700) and not game.busy, "waits in the dark")
+	check(spider.state == HorrorAttack.State.READY, "the spider waits for the lamp", spider.state)
+	await tap(&"torch")
+	await escape("Attack22", 60)
+	await free_to_move()
+	await wait(160)
+	check(p.carried == null and c._back_lamp != null, "the lamp hangs on his back")
+	await walk(80.0)
+
+
+func _walk_until(x: float, stop: Callable) -> void:
+	press(&"move_right", true)
+	await until(func(): return stop.call() or p.global_position.x > x or game.busy, 900)
+	release()
+
+
+func _make_ice() -> void:
+	var lift: Puzzle = game.chapter.get_node("MeltingLift")
+	var box: PushBlock = lift.box
+	await depth(0.7)
+	await walk(box.global_position.x + 0.95)
+	await depth(-0.9)
+	var from_left := box.global_position.x < 86.0
+	check(await drag(&"move_right" if from_left else &"move_left",
+			func(): return absf(box.global_position.x - 87.0) < 0.3), "moves the box under the tap", [p.global_position, box.global_position])
+	await depth(0.7)
+	await walk(86.0)
+	await depth(-1.7)
+	await walk(86.2)
+	await tap(&"grab")
+	check(await until(func(): return lift.filled >= 1.0, 300), "the box is full of water", [p.global_position, lift.tap_on])
+	await depth(0.7)
+	await walk(box.global_position.x + 0.95)
+	await depth(-0.9)
+	check(await drag(&"move_left", func(): return box.global_position.x < 82.9), "pushes it to the cold window", [p.global_position, box.global_position])
+	check(await until(func(): return lift.frozen >= 1.0, 400), "the water freezes")
+
+
+func _tower_3() -> void:
+	var c: Chapter = game.chapter
+	var lift: Puzzle = c.get_node("MeltingLift")
+	for i in 2:
+		var book: Carryable = c.get_node("Big%d" % (i + 1))
+		await take(book)
+		check(p.carried == book, "takes big book %d" % (i + 1), p.global_position)
+		await depth(0.4)
+		await walk(97.0)
+		await tap(&"grab")
+		check(lift.on_plate.size() == i + 1, "the book is on the plate", p.global_position)
+	await depth(-1.0)
+	await walk(99.4)
+	await tap(&"grab")
+	check(lift.gate_open, "opens the gate", p.global_position)
+	await depth(0.7)
+	await _make_ice()
+	await depth(0.3)
+	await walk(82.7)
+	await depth(-0.1)
+	await tap(&"grab")
+	await wait(4)
+	check(p.carried == lift.ice and lift.ice != null, "takes the ice", p.global_position)
+	await depth(0.4)
+	await walk(97.0, false, true, 1200)
+	await tap(&"grab")
+	check(lift.on_plate.size() == 3, "the ice is the third thing", [lift.ice_left, p.global_position])
+	await walk(102.0, true, true)
+	check(await until(func(): return lift.lift == 2, 900), "the lift stops halfway", lift.height)
+	await wait(60)
+	check(lift.on_car(), "he is on the lift", p.global_position)
+	await tap(&"throw")
+	check(await until(func(): return game.is_marked("solved", "c8_p34"), 900), "Puzzle 34 solved", lift.height)
+	await until(func(): return not game.busy, 900)
+	await escape("Attack23", 900)
+	await free_to_move()
+	await wait(150)
+	check(p.global_position.y > TOP - 0.1 and p.global_position.x > 103.2, "out of the crushed lift", p.global_position)
+
+
+## Walks through the fight, and hides behind a pillar every time he lifts his hand.
+func _safe_walk(fight: KaelFight, x: float) -> void:
+	await depth(-0.1)
+	for i in 3000:
+		if game.busy or absf(p.global_position.x - x) < 0.12:
+			break
+		if fight.wave != KaelFight.Wave.NONE:
+			release()
+			if not fight.shelters(p.global_position.x):
+				await _behind_pillar()
+			await until(func(): return fight.wave == KaelFight.Wave.NONE, 300)
+			continue
+		press(&"run", absf(p.global_position.x - x) > 1.5)
+		press(&"move_right", x > p.global_position.x)
+		press(&"move_left", x < p.global_position.x)
+		await physics_frame
+	release()
+	await wait(8)
+
+
+func _behind_pillar() -> void:
+	await depth(-0.1)
+	var near: float = KaelFight.PILLARS[0]
+	for x: float in KaelFight.PILLARS:
+		if absf(x - p.global_position.x) < absf(near - p.global_position.x):
+			near = x
+	await walk(near, false, true)
+
+
+## Takes the nearest mirror and holds it before slot `slot()` until a wave comes back.
+func _mirror_to(fight: KaelFight, slot: Callable, hits: int) -> void:
+	for i in 60:
+		if fight.hits >= hits or game.busy:
+			return
+		var goal: float = KaelFight.SLOTS[slot.call()]
+		var mirror: PushBlock = null
+		for one in fight.mirrors:
+			if mirror == null or absf(one.global_position.x - goal) < absf(mirror.global_position.x - goal):
+				mirror = one
+		if absf(mirror.global_position.x - goal) < 0.5:
+			if absf(p.global_position.x - mirror.global_position.x) > 1.1:
+				await _safe_walk(fight, mirror.global_position.x - 0.95)
+			await wait(10)
+			continue
+		var right := goal > mirror.global_position.x
+		var side := -0.9 if right else 0.9
+		if absf(p.global_position.x - mirror.global_position.x - side) > 0.2:
+			await _safe_walk(fight, mirror.global_position.x + side)
+			await depth(1.3)
+		await drag(&"move_right" if right else &"move_left", func(): return fight.hits >= hits or not is_instance_valid(mirror) or absf(mirror.global_position.x - goal) < 0.3 or KaelFight.SLOTS[slot.call()] != goal, 700)
+	check(false, "the mirror sends a wave back", [fight.hits, p.global_position])
+
+
+func _tower_4() -> void:
+	var c: Chapter = game.chapter
+	var fight: KaelFight = c.get_node("Fight")
+	press(&"move_right", true)
+	check(await until(func(): return "Give me your mind" in hud.words(), 900), "Mr. Kael speaks", hud.words())
+	release()
+	check(await until(func(): return fight.state == Puzzle.State.ACTIVE, 1500), "the fight begins")
+	await free_to_move()
+	await depth(-0.1)
+	await _behind_pillar()
+	var from := fight._count
+	check(await until(func(): return fight._count != from, 900) and not game.busy, "a pillar stops a wave", p.global_position)
+	for i in 3:
+		await _mirror_to(fight, func(): return fight.place, i + 1)
+		check(fight.hits == i + 1, "mirror %d hits him" % (i + 1), fight.hits)
+		await wait(30)
+	check(await until(func(): return game.is_marked("solved", "c8_p35"), 900), "Puzzle 35 solved")
+	check(await until(func(): return hud.memory_text() == "Memory 70%", 2500), "Memory 70%", hud.memory_text())
+	await free_to_move()
+	await depth(0.9)
+	await walk(133.2)
+	await wait(10)
+	check(game.is_marked("lights", "c8_mirror"), "light behind the third mirror", p.global_position)
+	await wait(60)
+	await walk(136.0)
+
+
+func _tower_5() -> void:
+	var c: Chapter = game.chapter
+	var wall: LineWall = c.get_node("Wall")
+	await depth(0.0)
+	await walk(137.5)
+	await tap(&"grab")
+	await wait(5)
+	check(p.carried != null and p.carried.name == "Cloth", "takes the wet cloth", p.global_position)
+	await walk(141.5)
+	await depth(-0.6)
+	await tap(&"grab")
+	check(await until(func(): return wall._user != null, 30), "stands at the wall", p.global_position)
+	await wait(25)
+	await tap(&"grab")
+	await wait(30)
+	check(wall.count == 0, "a wrong line does not help", wall.count)
+	for line: Array in LineWall.SPECIAL:
+		await _choose(wall, Vector2i(line[1], line[0]))
+		await tap(&"grab")
+		await wait(12)
+	check(wall.open, "the four lines are gone", wall.count)
+	check(await until(func(): return game.is_marked("solved", "c8_p36"), 900), "Puzzle 36 solved")
+	await free_to_move()
+	press(&"move_right", true)
+	await escape("Attack24")
+	await free_to_move()
+	press(&"move_right", true)
+	check(await until(func(): return c.story.playing, 900), "Scene 13 begins", p.global_position)
+	release()
+	check(await until(func(): return hud.memory_text() == "Memory 100%", 20000), "Memory 100%", hud.memory_text())
+	check(await until(func(): return "Tara" in hud.words(), 3000), "he remembers his name", hud.words())
+	check(await until(func(): return loader.busy, 3000), "the chapter ends")
+	await until(func(): return not loader.busy, 900)
+	var data: Dictionary = SaveStore.read(game.path)["data"]
+	check(8 in data["finished"] or 8.0 in data["finished"], "Chapter 8 is finished")
+
+
+func _choose(wall: LineWall, goal: Vector2i) -> void:
+	for i in 60:
+		var gap := goal - wall.chosen
+		if gap == Vector2i.ZERO:
+			return
+		if gap.x != 0:
+			await tap(&"move_right" if gap.x > 0 else &"move_left")
+		else:
+			await tap(&"move_near" if gap.y > 0 else &"move_away")
+		await wait(4)
+
+
+## Mistakes must never make a puzzle impossible.
+func _tower_mistakes() -> void:
+	await open(8, {"place": [1.0, 24.05, 0.6]})
+	await free_to_move()
+	var stairs: Puzzle = game.chapter.get_node("Stairs")
+	var mat: Mat = stairs.mats[3][0]
+	await depth(0.9)
+	await walk(1.2)
+	await tap(&"grab")
+	await wait(4)
+	await tap(&"throw")
+	await wait(80)
+	press(&"move_right", true)
+	check(await until(func(): return p.global_position.x > 7.0 or not p.control, 300), "walks on the loud boards")
+	release()
+	check(await until(func(): return p.global_position.x < 1.5 and p.control, 300), "the stairs bring him back", p.global_position)
+	await wait(40)
+	check(mat.global_position.x < 3.0, "and the mat too", mat.global_position)
+	await open(8, {"place": [80.0, HALL + 0.05, 0.6], "solved": C8.slice(0, 2), "attacks": A8.slice(0, 2)})
+	await free_to_move()
+	var lift: Puzzle = game.chapter.get_node("MeltingLift")
+	for i in 2:
+		await take(game.chapter.get_node("Big%d" % (i + 1)))
+		await depth(0.4)
+		await walk(97.0)
+		await tap(&"grab")
+	check(lift.on_plate.size() == 2, "two books on the plate")
+	await _make_ice()
+	await depth(0.3)
+	await walk(82.7)
+	await depth(-0.1)
+	await tap(&"grab")
+	await depth(0.4)
+	await walk(97.0, false, true, 1200)
+	await tap(&"grab")
+	check(await until(func(): return lift.lift == 2, 900), "the lift goes up without him", lift.height)
+	check(await until(func(): return lift.ice == null and lift.lift == 0, 4500), "the ice melts, and it comes back", [lift.ice_left, lift.lift])
+	await _make_ice()
+	check(lift.frozen >= 1.0, "new ice can be made")
