@@ -147,3 +147,34 @@ static func near_shapes(parent: Node3D, from: float, to: float, floor_y := 0.0) 
 		shape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		x += [7.0, 4.6, 9.4][number % 3]
 		number += 1
+
+
+## A hanging lamp with a metal shade. Put it where a warm light is.
+static func hanging_lamp(parent: Node3D, place: Vector3, rope := 5.0) -> void:
+	round_bar(parent, place + Vector3(0, 0.3, 0), place + Vector3(0, rope, 0), 0.02, Color(0.05, 0.05, 0.05))
+	round_bar(parent, place + Vector3(0, 0.02, 0), place + Vector3(0, 0.34, 0), 0.42, Color(0.17, 0.2, 0.2), 0.08)
+	round_bar(parent, place + Vector3(0, -0.12, 0), place + Vector3(0, 0.05, 0), 0.09, Style.WARM, 0.12, 1.8)
+
+
+## A row of tall lockers with slits and handles, against the wall behind him.
+static func lockers(parent: Node3D, from: float, count: int, high: float, back: float, color := Color(0.17, 0.25, 0.26)) -> void:
+	var wide := high * 0.36
+	for i in count:
+		var x := from + (i + 0.5) * wide
+		GreyBox.mesh(parent, Vector3(wide - 0.05, high, 0.5), Vector3(x, high * 0.5, back + 0.25), color)
+		GreyBox.mesh(parent, Vector3(wide * 0.8, high * 0.94, 0.05), Vector3(x, high * 0.5, back + 0.51), color.lightened(0.05))
+		for k in 3:
+			GreyBox.mesh(parent, Vector3(wide * 0.45, 0.05, 0.03), Vector3(x, high * (0.84 - k * 0.035), back + 0.54), Color(0.02, 0.02, 0.025))
+		GreyBox.mesh(parent, Vector3(0.09, high * 0.07, 0.09), Vector3(x + wide * 0.3, high * 0.5, back + 0.57), Color(0.4, 0.41, 0.43))
+
+
+## A metal dustbin around a solid block. Its foot is at `place`.
+static func dustbin(parent: Node3D, place: Vector3, high: float, radius: float) -> void:
+	var metal := Color(0.24, 0.27, 0.27)
+	round_bar(parent, place, place + Vector3.UP * high, radius * 0.8, metal, radius)
+	for part: float in [0.3, 0.65, 0.98]:
+		var wide := radius * lerpf(0.82, 1.03, part)
+		round_bar(parent, place + Vector3.UP * (high * part - 0.05), place + Vector3.UP * (high * part + 0.03), wide, metal.lightened(0.08), wide)
+	for i in 3:  # Paper balls.
+		var ball := GreyBox.mesh(parent, Vector3.ONE * 0.36, place + Vector3(-0.3 + i * 0.3, high + 0.05, 0.1 * (i % 2)), PAPER)
+		ball.rotation = Vector3(i, i * 1.7, 0.6)

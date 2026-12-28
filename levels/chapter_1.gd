@@ -282,6 +282,7 @@ func _moon_puzzle() -> void:
 			add_child(one)
 	_desk(45.2, 51.0, 4.7, -1.2, 2.6)
 	add_lamp(Vector3(49.6, 6.6, -1.6), 1.5, 5.0)
+	SchoolThings.hanging_lamp(self, Vector3(50.4, 7.3, -1.6), 9.0)
 	add_zone(28.5, 52.0, 12.5, 3.4)
 
 	var puzzle := MoonPuzzle.new()
@@ -299,6 +300,8 @@ func _moon_puzzle() -> void:
 	puzzle.lock.name = "Lock"
 	puzzle.lock.position = Vector3(48.6, 6.85, -1.7)
 	GreyBox.mesh(self, Vector3(1.6, 1.6, 0.6), Vector3(48.6, 5.5, -1.9), Color(0.28, 0.21, 0.17))
+	for side: float in [-1.0, 1.0]:  # Iron bands around the box.
+		GreyBox.mesh(self, Vector3(0.14, 1.64, 0.66), Vector3(48.6 + side * 0.6, 5.5, -1.9), Color(0.14, 0.14, 0.16))
 	add_child(puzzle.lock)
 	puzzle.box_lid = GreyBox.mesh(self, Vector3(2.0, 0.12, 0.7), Vector3(48.6, 7.46, -1.7), Color(0.36, 0.4, 0.46))
 	puzzle.key = _make_key()
@@ -309,7 +312,8 @@ func _moon_puzzle() -> void:
 	puzzle.start()
 
 	add_light("c1_bin", Vector3(55.4, 0.8, -2.1))
-	GreyBox.solid(self, Vector3(1.3, 1.9, 1.0), Vector3(55.4, 1.9, -1.2), Color(0.24, 0.27, 0.27))
+	SchoolThings.hide_look(GreyBox.solid(self, Vector3(1.3, 1.9, 1.0), Vector3(55.4, 1.9, -1.2)))
+	SchoolThings.dustbin(self, Vector3(55.4, 0, -1.2), 1.85, 0.68)
 
 	# Small scare: chalk writes by itself.
 	var chalk := Label3D.new()
@@ -530,6 +534,10 @@ func _outside() -> void:
 	attack.visual = GreyMonsters.hands(5)
 	add_child(attack)
 
+	# Outside: the first lockers of the long corridor stand in the dark.
+	GreyBox.mesh(self, Vector3(18.0, 14.0, 0.3), Vector3(82.0, 7.0, -DEPTH * 0.5 - 0.6), Color(0.12, 0.17, 0.15))
+	SchoolThings.lockers(self, 77.2, 5, 5.2, -DEPTH * 0.5 - 0.42)
+	SchoolThings.hanging_lamp(self, Vector3(81.0, 3.6, -1.0), 9.0)
 	var watch := Node3D.new()
 	watch.position = Vector3(81.0, 0.08, 0.3)
 	GreyBox.mesh(watch, Vector3(0.24, 0.06, 0.24), Vector3.ZERO, Color(0.8, 0.7, 0.4), 0.5)
