@@ -45,6 +45,7 @@ func _ready() -> void:
 	camera.target = player
 	add_child(camera)
 	player.fell.connect(Game.caught)
+	Sounds.start_place(int(Game.now["chapter"]) if mood else Sounds.NOWHERE)
 	if DisplayServer.is_touchscreen_available() or OS.has_feature("mobile"):
 		var layer := CanvasLayer.new()
 		layer.layer = 10
@@ -62,7 +63,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
-	Sounds.stop_wind()
+	Sounds.stop_music()
 	if Game.chapter == self:
 		Game.chapter = null
 
@@ -70,6 +71,8 @@ func _exit_tree() -> void:
 ## Real life in the last part of the story is bright and clean.
 var mood := true
 var air := RoomAir.new()
+## Where the ground is sand, from x to x. Only for the sound of his steps.
+var sand: Array[Vector2] = []
 
 
 ## Far things sink into dark blue. Small lights shine softly. Dust floats in the light.

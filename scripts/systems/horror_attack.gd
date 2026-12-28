@@ -12,6 +12,11 @@ enum Ending { RUNS_AWAY, DISAPPEARS, BREAKS, RISES, FALLS }
 enum Jump { BACK, SIDE }
 enum State { WAITING, WARNING, READY, ATTACKING, LEAVING, DONE }
 
+## Who comes in each of the 30 attacks. Each one always has the same warning and scream.
+const WHO := {1: "beast", 2: "hands", 3: "zombie", 4: "spider", 5: "hands", 6: "spider", 7: "beast", 8: "doll", 9: "zombie",
+	10: "ghost", 11: "giant", 12: "ghost", 13: "beast", 14: "zombie", 15: "bone", 16: "ghost", 17: "doll", 18: "zombie", 19: "ghost",
+	20: "beast", 21: "beast", 22: "spider", 23: "giant", 24: "hands", 25: "doll", 26: "beast", 27: "doll", 28: "giant", 29: "bone", 30: "beast"}
+
 const MORE_TIME := 1.6
 const START_DISTANCE := 7.0
 const SLOW := 0.3
@@ -22,7 +27,6 @@ const SCREEN_SCALE := 1.4
 @export var chapter_number := 1
 @export var size := Vector3(1.0, 4.0, 4.0)
 @export var warning_seconds := 1.6
-@export var warning_sound: StringName = &"scratch"
 @export var from := From.FRONT
 @export var ending := Ending.RUNS_AWAY
 ## 1 or -1 when it always comes from one side, such as out of a hole. 0 follows his face.
@@ -39,6 +43,8 @@ const SCREEN_SCALE := 1.4
 var waits_for := Callable()
 
 var state := State.WAITING
+var warning_sound: StringName = &"scratch"
+var scream_sound: StringName = &"scream"
 ## The horror character. Hidden until it attacks. Tests use a plain block.
 var visual: Node3D
 
@@ -79,11 +85,19 @@ func _ready() -> void:
 	_natural_size = visual.scale
 	add_child(visual)
 	visual.top_level = true
+	_choose_sounds()
 	_warning.stream = Sounds.stream(warning_sound)
 	_warning.bus = &"Effects"
 	add_child(_warning)
 	if Game.is_marked("attacks", id):
 		state = State.DONE
+
+
+func _choose_sounds() -> void:
+	var who: String = WHO.get(id.get_slice("_a", 1).to_int(), "beast")
+	if who != "beast":
+		warning_sound = &"toy" if who == "doll" else StringName(who + "_warning")
+		scream_sound = StringName(who + "_scream")
 
 
 ## A plain dark block with a white face and no eyes.
@@ -140,7 +154,7 @@ func _enter(next: State) -> void:
 func _begin(player: Player) -> void:
 	_player = player
 	Game.silent_checkpoint()
-	Sounds.stop_music()
+	Sounds.start_silence()
 	_warning.play()
 	if thread:
 		_drop_thread()
@@ -190,7 +204,7 @@ func _attack() -> void:
 	if teaches:
 		Engine.time_scale = SLOW
 		Hud.show_prompt("JUMP_BACK")
-	Sounds.play(&"scream", -3.0)
+	Sounds.play(scream_sound, -3.0)
 	Game.chapter.camera.rush = 1.0
 	_enter(State.ATTACKING)
 	screamed.emit()
@@ -256,6 +270,7 @@ func _leave() -> void:
 			tween.tween_callback(_break_apart)
 	tween.tween_callback(func():
 		visual.visible = false
+		Sounds.end_silence()
 		_enter(State.DONE))
 
 
@@ -275,6 +290,8 @@ func _break_apart() -> void:
 
 
 func _exit_tree() -> void:
+	if state not in [State.WAITING, State.DONE]:
+		Sounds.end_silence()
 	if state == State.ATTACKING:
 		Engine.time_scale = 1.0
 		Hud.hide_prompt()

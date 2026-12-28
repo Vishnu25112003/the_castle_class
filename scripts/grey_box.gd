@@ -129,6 +129,7 @@ static func solid(parent: Node, size: Vector3, place: Vector3, color := FLOOR) -
 
 
 static func fill(body: Node3D, size: Vector3, color: Color) -> void:
+	body.set_meta(&"ground", surface_of(size, color))
 	var shape := BoxShape3D.new()
 	shape.size = size
 	var collider := CollisionShape3D.new()

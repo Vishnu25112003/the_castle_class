@@ -71,6 +71,7 @@ func _load() -> void:
 	var scene := _request[0]
 	progress = 0.0
 	_picture.begin(_request[1], _request[2])
+	Sounds.start_place(0)
 	await Hud.fade_to_dark(0.25)
 	# Phones need the old chapter's memory back before the next one loads.
 	if get_tree().current_scene:

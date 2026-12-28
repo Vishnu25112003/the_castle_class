@@ -113,7 +113,6 @@ func _still_student() -> void:
 	attack.size = Vector3(1, 6, 8)
 	attack.position.x = 49.2
 	attack.needs = "c4_p13"
-	attack.warning_sound = &"toy"
 	attack.warning_seconds = 2.2
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
 	attack.visual = Creatures.doll()
@@ -320,7 +319,6 @@ func _ring_and_zombies() -> void:
 	attack.from = HorrorAttack.From.BELOW
 	attack.fixed_side = 1.0
 	attack.warning_seconds = 3.0  # Very dark below. Nothing happens.
-	attack.warning_sound = &"breath"
 	attack.ending = HorrorAttack.Ending.BREAKS
 	attack.visual = Creatures.three_zombies()
 	add_child(attack)
@@ -748,7 +746,6 @@ func _windows() -> void:
 	attack.needs = "c4_p16"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.RUNS_AWAY
-	attack.warning_sound = &"breath"
 	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
 		breath.emitting = true

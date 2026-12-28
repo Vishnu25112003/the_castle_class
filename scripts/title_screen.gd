@@ -12,6 +12,7 @@ var _message := Label.new()
 
 func _ready() -> void:
 	theme = Style.theme()
+	Sounds.start_place(0)
 	var picture := CastlePicture.new()
 	add_child(picture)
 	move_child(picture, _logo.get_index())

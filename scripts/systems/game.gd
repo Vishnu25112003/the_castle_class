@@ -225,6 +225,8 @@ func finish_chapter() -> void:
 # --- Progress -------------------------------------------------------------------------
 
 func remember(value: float, stay := false) -> void:
+	if value > now["memory"]:
+		Sounds.remember()
 	now["memory"] = value
 	Hud.show_memory(value, stay)
 

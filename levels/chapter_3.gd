@@ -179,7 +179,6 @@ func _high_shelf() -> void:
 	attack.needs = "c3_p8"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
-	attack.warning_sound = &"page"
 	attack.visual = Creatures.hands(10)
 	attack.screamed.connect(row.burst)
 	add_child(attack)
@@ -452,7 +451,6 @@ func _spider_path() -> void:
 	attack.from = HorrorAttack.From.SIDE
 	attack.ending = HorrorAttack.Ending.BREAKS
 	attack.thread = true
-	attack.warning_sound = &"page"
 	attack.visual = Creatures.spider()
 	add_child(attack)
 

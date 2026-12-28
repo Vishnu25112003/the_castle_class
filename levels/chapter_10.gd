@@ -61,6 +61,10 @@ func _noise(x: float, closed := true) -> NoiseWall:
 
 ## The deep sound of the machine, like a heart.
 func _process(delta: float) -> void:
+	# The full tune plays through the final fight, and stops before the last attack.
+	if Game.is_finished("c10_a29") and not Game.is_finished("c10_p43"):
+		if not Sounds.silent and not Sounds.music_is_playing() and not Game.busy and not Loader.busy:
+			Sounds.play_music(Sounds.stream(&"song_fight"), -13.0)
 	_heart += delta
 	if _heart > 2.2 and not Game.busy and not Loader.busy and not Game.is_finished("c10_p43"):
 		_heart = 0.0
@@ -186,7 +190,6 @@ func _ten_skeletons() -> void:
 	var attack := HorrorAttack.new()
 	attack.from = HorrorAttack.From.BEHIND
 	attack.ending = HorrorAttack.Ending.BREAKS
-	attack.warning_sound = &"creak"
 	attack.warning_seconds = 2.6
 	attack.visual = Creatures.bone_man()
 	_attack(attack, 29, 14.0, "")

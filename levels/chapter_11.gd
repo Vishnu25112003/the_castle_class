@@ -90,6 +90,7 @@ func _process(delta: float) -> void:
 		environment.background_color = Color(0.2, 0.2, 0.2).lerp(Color(0.6, 0.57, 0.5), _ground(x) / 3.0 + 1.0).lerp(Color(0.95, 0.72, 0.55).lerp(Color(0.55, 0.78, 0.95), sqrt(part)), outside)
 		environment.ambient_light_color = Color(1.0, 0.95, 0.88)
 		environment.ambient_light_energy = lerpf(0.55, 0.45, outside)
+		Sounds.start_place(11 if outside > 0.5 else Sounds.NOWHERE)
 		_bird += delta
 		if outside > 0.5 and _bird > 2.6:
 			_bird = randf() * 1.4
@@ -687,7 +688,7 @@ func _watch_tv() -> void:
 		{"wait": 1.2},
 		{"do": func():
 			_show_on()
-			Sounds.play_music(Sounds.soft_music())
+			Sounds.play_music(Sounds.stream(&"song_home"))
 			model.feeling = &"happy"},
 		{"wait": 2.0},
 		{"do": func():

@@ -343,10 +343,28 @@ func _attacks() -> void:
 func _scenes() -> void:
 	var sounds := root.get_node("Sounds")
 	var before := sounds.get_child_count()
-	for sound: StringName in sounds._made:
+	for sound: StringName in sounds.EFFECTS:
 		sounds.play(sound, -80.0)
 	for player in sounds.get_children().slice(before):
-		check(player.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED, "a sound played once must end")
+		check(not player.stream.loop, "a sound played once must end")
+	for number in HorrorAttack.WHO:
+		var attack := HorrorAttack.new()
+		attack.id = "x_a%d" % number
+		attack._choose_sounds()
+		check(sounds.stream(attack.warning_sound).loop and not sounds.stream(attack.scream_sound).loop, "attack sounds", number)
+		attack.free()
+	for number in range(1, 12):
+		check(sounds.stream("place_%d" % number).loop, "every chapter has its surroundings", number)
+	sounds.start_silence()
+	sounds.remember()
+	check(not sounds.music_is_playing(), "no music in the silence before an attack")
+	sounds.end_silence()
+	sounds.remember()
+	check(sounds.music_is_playing(), "a memory brings a few notes")
+	sounds.stop_music()
+	settings.write("volume_music", 0.5)
+	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) + 6.0) < 0.1, "music has its own volume")
+	settings.write("volume_music", 1.0)
 	await _new_story()
 	var chapter: Chapter = game.chapter
 	var player := chapter.player

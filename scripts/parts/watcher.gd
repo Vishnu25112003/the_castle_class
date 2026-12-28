@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	_seen = _seen + delta if sees(Game.chapter.player) else 0.0
 	if _seen > SEEN_SECONDS:
 		_seen = 0.0
-		Sounds.play(&"thump", 4.0)
+		Sounds.play(&"watcher_breath", 2.0)
 		saw_him.emit()
 		Game.caught()
 

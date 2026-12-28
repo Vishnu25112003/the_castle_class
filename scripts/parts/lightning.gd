@@ -23,7 +23,7 @@ func flash() -> void:
 	_left = randf_range(7.0, 12.0)
 	strength = 1.0
 	flashed.emit()
-	get_tree().create_timer(0.7).timeout.connect(func(): Sounds.play(&"thump", -4.0))
+	get_tree().create_timer(0.7).timeout.connect(func(): Sounds.play(&"thunder", -5.0))
 
 
 func _physics_process(delta: float) -> void:

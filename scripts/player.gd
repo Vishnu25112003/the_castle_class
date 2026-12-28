@@ -168,8 +168,39 @@ func _physics_process(delta: float) -> void:
 	_carry_object()
 	_remember_safe_place()
 	model.pose(self, delta)
+	_hear_steps(delta)
 	torch.position = Vector3(0.2 * facing, 0.75, 0.25) if hands_busy() \
 			else Vector3(0.4 * facing, 0.6 if crouching else 1.05, 0.3)
+
+
+var _stride := 0.0
+var _falling := 0.0
+
+
+func _hear_steps(delta: float) -> void:
+	if state != State.NORMAL and state != State.PUSH:
+		return
+	if not is_on_floor():
+		_falling = maxf(_falling, -velocity.y)
+		return
+	if _falling > 3.0:
+		Sounds.foot(_ground(), -3.0)
+		_stride = 0.0
+	_falling = 0.0
+	var speed := Vector2(velocity.x, velocity.z).length()
+	_stride += speed * delta
+	if _stride > (1.05 if speed > WALK_SPEED + 0.3 else 0.72):
+		_stride = 0.0
+		Sounds.foot(_ground(), -24.0 if crouching else -9.0 if speed > WALK_SPEED + 0.3 else -14.0)
+
+
+func _ground() -> StringName:
+	if Game.chapter:
+		for part in Game.chapter.sand:
+			if global_position.x > part.x and global_position.x < part.y:
+				return &"sand"
+	var under := _ray(global_position + Vector3.UP * 0.2, global_position + Vector3.DOWN * 0.4)
+	return under["collider"].get_meta(&"ground", &"stone") if under else &"stone"
 
 
 # --- Walking, running, crouching and jumping ---------------------------------

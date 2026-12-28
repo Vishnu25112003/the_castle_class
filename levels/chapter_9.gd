@@ -41,7 +41,7 @@ func _end_wall(x: float, height := 7.0, color := NIGHT) -> StaticBody3D:
 
 
 func _attack(number_of: int, x: float, needs: String, from: HorrorAttack.From, ending: HorrorAttack.Ending,
-		sound: StringName, look: Node3D, seconds := 2.0) -> HorrorAttack:
+		look: Node3D, seconds := 2.0) -> HorrorAttack:
 	var attack := HorrorAttack.new()
 	attack.name = "Attack%d" % number_of
 	attack.id = "c9_a%d" % number_of
@@ -51,7 +51,6 @@ func _attack(number_of: int, x: float, needs: String, from: HorrorAttack.From, e
 	attack.needs = needs
 	attack.from = from
 	attack.ending = ending
-	attack.warning_sound = sound
 	attack.warning_seconds = seconds
 	attack.visual = look
 	add_child(attack)
@@ -131,10 +130,10 @@ class ToysPuzzle:
 
 	func _play() -> void:
 		if "".join(stack) == "WheelLargeWheelMiddleWheelSmall":
-			Sounds.play(&"toy", -2.0)
+			Sounds.play(&"song_box", -2.0)
 			solve()
 			return
-		Sounds.play(&"scratch", 0.0)  # The song plays backwards, and the toys move again.
+		Sounds.play(&"song_back", 0.0)  # The song plays backwards, and the toys move again.
 		Sounds.play(&"laugh", -6.0)
 		for i in 3:
 			wheels[stack[i]].let_go(box.global_position + Vector3(1.0 + i * 0.6, 1.0, 2.5), Vector3.ZERO)
@@ -302,7 +301,7 @@ func _scene_14() -> void:
 		{"do": func():
 			player.facing = -1.0
 			player.model.act = &"look"
-			Sounds.play(&"toy", -8.0)},
+			Sounds.play(&"song_box", -8.0)},
 		{"wait": 2.0},
 		{"tv": 0.6, "clarity": 0.95, "time": 5.0, "picture": Memories.happy_father()},
 		{"wait": 1.6},
@@ -322,7 +321,7 @@ func _scene_14() -> void:
 # --- Attack 25 ----------------------------------------------------------------------------------------
 
 func _doll_under_bed() -> void:
-	var attack := _attack(25, 14.4, "c9_p37", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, &"toy", Creatures.doll(), 3.2)
+	var attack := _attack(25, 14.4, "c9_p37", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, Creatures.doll(), 3.2)
 	var ball: Node3D = get_node("Ball")
 	attack.warned.connect(func():
 		var hand := GreyBox.mesh(self, Vector3(0.3, 0.12, 0.14), Vector3(16.0, 0.14, -2.4), Color(0.8, 0.78, 0.74), 0.4)
@@ -380,7 +379,7 @@ func _old_cupboard() -> void:
 		GreyBox.mesh(self, Vector3(0.12, 4.3, 1.0), Vector3(68.2 + side, 2.15, -2.0), WOOD)
 	var door := GreyBox.mesh(self, Vector3(1.0, 4.1, 0.1), Vector3(67.75, 2.1, -1.4), WOOD)
 	door.rotation.y = 0.35
-	var attack := _attack(26, 68.4, "c9_p38", HorrorAttack.From.BEHIND, HorrorAttack.Ending.RUNS_AWAY, &"scratch", Creatures.scratcher(), 2.4)
+	var attack := _attack(26, 68.4, "c9_p38", HorrorAttack.From.BEHIND, HorrorAttack.Ending.RUNS_AWAY, Creatures.scratcher(), 2.4)
 	attack.warned.connect(func():  # The door opens. Nothing is inside.
 		door.create_tween().tween_property(door, "rotation:y", 1.4, 1.2)
 		Sounds.play(&"creak"))
@@ -588,7 +587,7 @@ func _false_home() -> void:
 	add_trigger("c9_scene_15_start", 82.0, _scene_15).needs = "c9_a26"
 
 	# Attack 27: that is not Tara.
-	var attack := _attack(27, 97.4, "c9_p39", HorrorAttack.From.FRONT, HorrorAttack.Ending.BREAKS, &"toy", Creatures.doll(), 2.8)
+	var attack := _attack(27, 97.4, "c9_p39", HorrorAttack.From.FRONT, HorrorAttack.Ending.BREAKS, Creatures.doll(), 2.8)
 	attack.fixed_side = 1.0
 	attack.warned.connect(func():
 		var crack: Node3D = puzzle.tara.get_node("Crack")
@@ -712,7 +711,7 @@ class RoadPuzzle:
 			Hud.show_words(Speakers.label(&"tara", Game.now["known"]), line(now))
 			Sounds.speak(line(now))
 			if turn == 2 and now == doors.right:
-				Sounds.start_noise(-10.0)
+				Sounds.start_noise(-10.0, &"radio")
 			else:
 				Sounds.stop_noise()
 
@@ -811,7 +810,7 @@ func _giants_foot() -> void:
 	var pebbles: Array[Node3D] = []
 	for i in 9:
 		pebbles.append(GreyBox.mesh(self, Vector3.ONE * (0.12 + 0.04 * (i % 3)), Vector3(159.0 + i * 0.8, 0.08, -0.9 + (i % 4) * 0.6), Color(0.5, 0.49, 0.46), 0.1))
-	var attack := _attack(28, 162.0, "c9_p40", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RISES, &"creak", Creatures.stone_foot(), 2.8)
+	var attack := _attack(28, 162.0, "c9_p40", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RISES, Creatures.stone_foot(), 2.8)
 	attack.fixed_side = 1.0
 	attack.warned.connect(func():
 		moon.create_tween().tween_property(moon, "light_energy", 0.25, 2.4)

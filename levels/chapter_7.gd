@@ -76,7 +76,7 @@ func _bed(x: float, y := 0.0) -> GiantBed:
 
 
 func _attack(number_of: int, x: float, y: float, needs: String, from: HorrorAttack.From, ending: HorrorAttack.Ending,
-		sound: StringName, look: Node3D, seconds := 2.0) -> HorrorAttack:
+		look: Node3D, seconds := 2.0) -> HorrorAttack:
 	var attack := HorrorAttack.new()
 	attack.name = "Attack%d" % number_of
 	attack.id = "c7_a%d" % number_of
@@ -86,7 +86,6 @@ func _attack(number_of: int, x: float, y: float, needs: String, from: HorrorAtta
 	attack.needs = needs
 	attack.from = from
 	attack.ending = ending
-	attack.warning_sound = sound
 	attack.warning_seconds = seconds
 	attack.visual = look
 	add_child(attack)
@@ -156,6 +155,7 @@ class CountPuzzle:
 		if not angry and bed.is_full():
 			count += 1
 			warden.say(str(count))
+			Sounds.speak("C7_COUNT_%d" % count)
 			Sounds.play(&"tick", -6.0)
 			if count == 12:
 				Game.chapter.story.whisper("C7_TWELVE", &"warden")
@@ -362,7 +362,7 @@ func _sheet_rope() -> void:
 		thirteen._body.collision_layer = Layers.WORLD if here else 0
 	there.call()
 	thirteen.grabbed = func(_bed_there): return true
-	var attack := _attack(17, FIRST + 12 * PITCH - 0.6, 0, "c7_p27", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, &"toy", Creatures.doll(), 3.0)
+	var attack := _attack(17, FIRST + 12 * PITCH - 0.6, 0, "c7_p27", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, Creatures.doll(), 3.0)
 	attack.warned.connect(func():
 		thirteen._cover.create_tween().tween_property(thirteen._cover, "position:x", 1.6, 2.6))
 	attack.screamed.connect(func(): thirteen._child.visible = false)
@@ -547,7 +547,7 @@ func _clothes() -> void:
 	add_child(suit)
 	add_lamp(Vector3(66.0, DOWN + 4.5, -1.0), 1.1, 8.0, Color(0.55, 0.65, 1.0))
 	_zone(56.0, 74.0, DOWN, 9.0, 2.4)
-	var attack := _attack(18, 66.4, DOWN, "c7_p28", HorrorAttack.From.BEHIND, HorrorAttack.Ending.FALLS, &"hush", Creatures.zombie(), 2.6)
+	var attack := _attack(18, 66.4, DOWN, "c7_p28", HorrorAttack.From.BEHIND, HorrorAttack.Ending.FALLS, Creatures.zombie(), 2.6)
 	attack.warned.connect(func():  # Look at the uniform, not behind you.
 		suit.create_tween().tween_property(suit, "scale:y", 1.0, 1.7))
 	attack.escaped.connect(func():
@@ -682,7 +682,7 @@ func _washroom() -> void:
 	words.modulate = Color(0.95, 0.97, 1.0)
 	words.visible = false
 	add_child(words)
-	var attack := _attack(19, 95.0, DOWN, "c7_p29", HorrorAttack.From.AWAY, HorrorAttack.Ending.DISAPPEARS, &"breath", Creatures.ghost_girl(), 3.2)
+	var attack := _attack(19, 95.0, DOWN, "c7_p29", HorrorAttack.From.AWAY, HorrorAttack.Ending.DISAPPEARS, Creatures.ghost_girl(), 3.2)
 	attack.warned.connect(func():  # One letter after the other, and nobody writes them.
 		var all := tr("C7_BEHIND")
 		words.text = ""
@@ -1002,7 +1002,7 @@ class ShoePuzzle:
 func _shoes() -> void:
 	# The fifth locker has no name.
 	var fifth := GreyBox.mesh(self, Vector3(1.8, 3.5, 0.8), Vector3(136.6, DOWN + 1.75, -2.1), Color(0.13, 0.15, 0.16), 0.03)
-	var attack := _attack(20, 135.8, DOWN, "c7_p30", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, &"scratch", Creatures.scratcher(), 2.6)
+	var attack := _attack(20, 135.8, DOWN, "c7_p30", HorrorAttack.From.AWAY, HorrorAttack.Ending.RUNS_AWAY, Creatures.scratcher(), 2.6)
 	attack.warned.connect(func():  # Three soft knocks.
 		for i in 3:
 			await get_tree().create_timer(0.5).timeout

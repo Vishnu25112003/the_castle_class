@@ -896,29 +896,29 @@ It is not a demo release.
 **Skills:** `audio-design`, `godot-audio`
 
 - [ ] **Story check before:** read "Voices and music", the "Sounds" line of every chapter and all dialogue
-- [ ] Separate volume for music, effects, surroundings and voices
-- [ ] Quiet wind for loading and title screens, with no TV noise
-- [ ] Background sound for every chapter, from its "Sounds" line
-- [ ] Footsteps for each floor, and the Warden's shoes the same in Chapters 2 and 7
-- [ ] The watch, the bell and the Watcher's click: clear and never hidden by music
-- [ ] One TV noise, the same in the first second and in Scene 21
-- [ ] Radio noise, the same in Puzzles 21 and 40
-- [ ] One tune of about eight notes, Arjun's music box song: slow and wrong near the doll, piano for memories, full in the final fight, calm in Scene 20
-- [ ] Almost no music in dark places
-- [ ] All music stops before a horror attack
-- [ ] Use silence before danger, and let monsters be heard before they are seen
-- [ ] The music box song backwards, for Puzzle 37
+- [x] Separate volume for music, effects, surroundings and voices
+- [x] Quiet wind for loading and title screens, with no TV noise
+- [x] Background sound for every chapter, from its "Sounds" line
+- [x] Footsteps for each floor, and the Warden's shoes the same in Chapters 2 and 7
+- [x] The watch, the bell and the Watcher's click: clear and never hidden by music
+- [x] One TV noise, the same in the first second and in Scene 21
+- [x] Radio noise, the same in Puzzles 21 and 40
+- [x] One tune of about eight notes, Arjun's music box song: slow and wrong near the doll, piano for memories, full in the final fight, calm in Scene 20
+- [x] Almost no music in dark places
+- [x] All music stops before a horror attack
+- [x] Use silence before danger, and let monsters be heard before they are seen
+- [x] The music box song backwards, for Puzzle 37
 - [ ] **Voices are compulsory. The game is not released without them**
 - [ ] Owner approves the voice actors and their cost before anybody is hired
 - [ ] Real voices for Aran, Mr. Kael (enemy and kind), Tara, Nila, False Tara, Mother and the Teacher on TV. No flat computer voice
 - [ ] Aran sounds like a real 16-year-old, and becomes stronger during the game
 - [ ] Mr. Kael always soft, never shouting, with a low whisper under his enemy voice
 - [ ] Keep breathing, swallowing and pauses. Every word is clear
-- [ ] Echo in big halls, close sound in small places
+- [x] Echo in big halls, close sound in small places
 - [ ] Written permission from every voice actor to use the recordings in a sold game
-- [ ] One sound set for each of the 8 horror characters and 3 speaking or breathing monsters
-- [ ] One warning sound or sign for each horror character, always the same
-- [ ] Licences for every outside sound in `CREDITS.md`
+- [x] One sound set for each of the 8 horror characters and 3 speaking or breathing monsters
+- [x] One warning sound or sign for each horror character, always the same
+- [x] Licences for every outside sound in `CREDITS.md`
 
 **Done when**
 

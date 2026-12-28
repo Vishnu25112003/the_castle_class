@@ -9,6 +9,10 @@ const DEFAULTS := {
 	"less_motion": false,
 	"brightness": 1.0,
 	"volume": 0.8,
+	"volume_music": 1.0,
+	"volume_effects": 1.0,
+	"volume_surroundings": 1.0,
+	"volume_voices": 1.0,
 	"subtitles": true,
 	"more_time": false,
 }

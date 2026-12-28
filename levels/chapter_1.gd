@@ -21,7 +21,6 @@ func _build() -> void:
 	GreyBox.barrier(self, Vector3(20, 24, 0.5), Vector3(80, 20, -DEPTH * 0.5 - 0.25))
 	for x: float in [-4.5, 90.5]:
 		GreyBox.solid(self, Vector3(1, 15, DEPTH), Vector3(x, 15, 0), GreyBox.WALL)
-	Sounds.start_wind()
 	SchoolThings.near_shapes(self, -2.0, 70.0)
 	_first_corner()
 	_window_puzzle()
@@ -530,7 +529,6 @@ func _outside() -> void:
 	attack.position.x = 76.0
 	attack.needs = "c1_p3"
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
-	attack.warning_sound = &"whispers"
 	attack.visual = Creatures.hands(5)
 	add_child(attack)
 

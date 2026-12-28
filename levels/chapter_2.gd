@@ -167,7 +167,6 @@ func _lockers() -> void:
 	attack.needs = "c2_p4"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.BREAKS
-	attack.warning_sound = &"breath"
 	attack.visual = Creatures.zombie()
 	attack.screamed.connect(func():
 		var number := clampi(roundi((player.global_position.x + player.facing * 1.8 - FIRST_LOCKER) / LOCKER_STEP), 4, 8)
@@ -355,7 +354,6 @@ func _spider_path() -> void:
 	attack.from = HorrorAttack.From.ABOVE
 	attack.ending = HorrorAttack.Ending.RISES
 	attack.thread = true
-	attack.warning_sound = &"creak"
 	attack.visual = Creatures.spider()
 	add_child(attack)
 	add_trigger("c2_scene_3_start", 105.0, _scene_3).needs = "c2_a4"

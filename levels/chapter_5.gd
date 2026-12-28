@@ -30,7 +30,6 @@ func _build() -> void:
 		GreyBox.hole_edge(self, x, 0.0, 5.0)
 	for x: float in [-4.5, 182.5]:
 		GreyBox.solid(self, Vector3(1, 12, 5), Vector3(x, 12, 0), STONE)
-	Sounds.start_wind()
 	_sky()
 	_first_lamp()
 	_sand_box()
@@ -137,6 +136,7 @@ func _first_lamp() -> void:
 # --- Attack 11 and the small scare ------------------------------------------------------------
 
 func _sand_box() -> void:
+	sand = [Vector2(24.5, 35.5), Vector2(141.3, 145.9)]
 	GreyBox.mesh(self, Vector3(11.0, 0.04, 4.8), Vector3(30.0, 0.015, 0), SAND)
 	for x: float in [24.4, 35.6]:
 		GreyBox.mesh(self, Vector3(0.25, 0.25, 4.8), Vector3(x, 0.1, 0), Color(0.36, 0.26, 0.17))
@@ -158,7 +158,6 @@ func _sand_box() -> void:
 	attack.from = HorrorAttack.From.SIDE
 	attack.ending = HorrorAttack.Ending.RISES
 	attack.warning_seconds = 2.4
-	attack.warning_sound = &"step"
 	attack.visual = Creatures.stone_hand()
 	attack.warned.connect(func():
 		_shake_ground(0.09)
@@ -293,7 +292,6 @@ func _mirror_road() -> void:
 	attack.needs = "c5_p18"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
-	attack.warning_sound = &"breath"
 	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
 		await get_tree().create_timer(0.7).timeout
@@ -467,7 +465,6 @@ func _copy_game() -> void:
 	attack.needs = "c5_p20"
 	attack.from = HorrorAttack.From.BEHIND
 	attack.warning_seconds = 2.2
-	attack.warning_sound = &"scratch"
 	attack.visual = Creatures.scratcher()
 	attack.warned.connect(func():
 		friend.global_position = Vector3(player.global_position.x + 2.0 * player.facing, 0, -0.6)
@@ -641,7 +638,7 @@ func _scene_8() -> void:
 		{"close": 1.0},
 		{"do": func():
 			player.facing = 1.0
-			Sounds.start_noise(-18.0)},
+			Sounds.start_noise(-18.0, &"radio")},
 		{"wait": 1.8},
 		{"say": "C5_S8_BROTHER", "by": &"tara"},
 		{"do": func(): model.act = &"look"},  # Both hands on the radio.

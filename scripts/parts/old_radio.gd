@@ -49,7 +49,7 @@ func _ready() -> void:
 	collider.position = Vector3(0, 0.7, 0.8)
 	area.add_child(collider)
 	add_child(area)
-	_noise.stream = Sounds.stream(&"noise")
+	_noise.stream = Sounds.stream(&"radio")
 	_noise.bus = &"Effects"
 	_noise.volume_db = -14.0
 	add_child(_noise)

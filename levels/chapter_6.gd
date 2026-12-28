@@ -239,7 +239,6 @@ func _tanks() -> void:
 	attack.needs = "c6_p22"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.DISAPPEARS  # It melts.
-	attack.warning_sound = &"bubbles"
 	attack.warning_seconds = 2.0
 	attack.visual = Creatures.zombie()
 	attack.warned.connect(func():  # A hand touches the glass from inside.
@@ -483,7 +482,6 @@ func _glass_walk() -> void:
 	attack.needs = "c6_p23"
 	attack.from = HorrorAttack.From.AWAY
 	attack.ending = HorrorAttack.Ending.BREAKS
-	attack.warning_sound = &"chalk"
 	attack.visual = Creatures.bone_man()
 	attack.screamed.connect(func(): copy.visible = false)
 	add_child(attack)
@@ -871,7 +869,6 @@ func _dark_tv() -> void:
 	attack.needs = "c6_p25"
 	attack.from = HorrorAttack.From.BEHIND
 	attack.ending = HorrorAttack.Ending.DISAPPEARS
-	attack.warning_sound = &"breath"
 	attack.warning_seconds = 2.6
 	attack.visual = Creatures.ghost_girl()
 	attack.warned.connect(func():
