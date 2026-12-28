@@ -49,9 +49,18 @@ func _ready() -> void:
 		collider.position = Vector3(0, 1.5, deep * 0.5 - 0.2)
 		door.add_child(collider)
 		door.position = places[i]
-		GreyBox.mesh(door, Vector3(2.3, 4.6, 0.12), Vector3(0, 2.3, 0.0), Color(0.12, 0.14, 0.14))
+		GreyBox.mesh(door, Vector3(1.95, 4.3, 0.1), Vector3(0, 2.15, 0.0), Color(0.12, 0.14, 0.14))
+		for side: float in [-1.0, 1.0]:
+			GreyBox.mesh(door, Vector3(0.24, 4.6, 0.2), Vector3(side * 1.08, 2.3, 0.02), Color(0.2, 0.15, 0.12))
+		GreyBox.mesh(door, Vector3(2.6, 0.3, 0.26), Vector3(0, 4.55, 0.03), Color(0.2, 0.15, 0.12))
 		_panels.append(GreyBox.mesh(door, Vector3(1.9, 4.2, 0.12), Vector3(0, 2.1, 0.08), Color(0.3, 0.24, 0.19)))
-		GreyBox.mesh(door, Vector3(0.14, 0.14, 0.14), Vector3(0.7, 1.5, 0.2), Color(0.75, 0.6, 0.3), 0.2)
+		var panel: Node3D = _panels.back()
+		for place: Vector3 in [Vector3(-0.42, 0.95, 0.08), Vector3(0.42, 0.95, 0.08), Vector3(-0.42, -0.95, 0.08), Vector3(0.42, -0.95, 0.08)]:
+			GreyBox.mesh(panel, Vector3(0.64, 1.6, 0.05), place, Color(0.25, 0.19, 0.15))
+		for y: float in [-1.5, 0.0, 1.5]:
+			GreyBox.mesh(panel, Vector3(0.4, 0.1, 0.03), Vector3(-0.72, y, 0.075), Color(0.13, 0.13, 0.14))
+		GreyBox.mesh(door, Vector3(0.16, 0.4, 0.05), Vector3(0.7, 1.5, 0.17), Color(0.3, 0.24, 0.14))
+		Face.ball(door, Vector3(0.15, 0.15, 0.12), Vector3(0.7, 1.55, 0.24), Color(0.75, 0.6, 0.3), 0.2)
 		add_child(door)
 	right = randi() % maxi(places.size(), 1)
 

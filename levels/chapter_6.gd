@@ -97,6 +97,7 @@ func _thing(title: String, place: Vector3, size: Vector3, color: Color, glow := 
 		thing.set("axis_lock_angular_" + axis, true)
 	GreyBox.fill(thing, size, color)
 	(thing.get_child(1) as MeshInstance3D).material_override = GreyBox.material(color, glow)
+	SmallThings.dress(thing, title, size, color, glow)
 	thing.position = place
 	add_child(thing)
 	return thing
@@ -109,8 +110,7 @@ func _button(title: String, place: Vector3, size: Vector3, action: Callable, col
 	button.position = place
 	button.used.connect(action)
 	add_child(button)
-	GreyBox.mesh(button, Vector3(0.3, 1.0, 0.25), Vector3(0, 0.5, -0.5), METAL)
-	GreyBox.mesh(button, Vector3(0.26, 0.26, 0.3), Vector3(0, 1.1, -0.45), color, 1.2)
+	SmallThings.button(button, color, title)
 	return button
 
 

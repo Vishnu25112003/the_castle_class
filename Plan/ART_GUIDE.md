@@ -35,6 +35,7 @@ Chapter 1 is the example. Every other chapter follows these rules.
 
 ## Shared school objects
 
+`scripts/systems/scenery.gd` makes the background of each chapter. `scripts/parts/small_things.gd` has the things he carries.
 `scripts/parts/school_things.gd`: desk, chair back, book, blackboard, window, castle door, bag, cupboard and
 black shapes near the camera. Use these first. Add a new one there, not inside a chapter.
 

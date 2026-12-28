@@ -19,6 +19,12 @@ func _ready() -> void:
 	collider.shape = shape
 	add_child(collider)
 	GreyBox.mesh(self, Vector3(1.24, 0.84, 0.5), Vector3.ZERO, Color(0.3, 0.2, 0.14), 0.05)
+	var brass := Color(0.6, 0.5, 0.3)
+	for side: float in [-1.0, 1.0]:
+		GreyBox.mesh(self, Vector3(0.05, 0.8, 0.05), Vector3(side * 0.585, 0, 0.25), Color(0.16, 0.11, 0.08))
+		GreyBox.mesh(self, Vector3(1.2, 0.05, 0.05), Vector3(0, side * 0.385, 0.25), Color(0.16, 0.11, 0.08))
+		SchoolThings.round_bar(self, Vector3(0, 0.42, 0), Vector3(side * 0.34, 0.82, 0), 0.012, Color(0.6, 0.62, 0.65), 0.008)
+		Face.ball(self, Vector3(0.055, 0.055, 0.05), Vector3(0.4 + side * 0.06, -0.385, 0.28), brass, 0.1)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.1, 0.7)
 	_screen.mesh = quad

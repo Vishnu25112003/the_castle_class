@@ -30,12 +30,17 @@ func _ready() -> void:
 	_body = GreyBox.solid(self, Vector3(WIDTH, 0.3, 1.9), Vector3(0, TOP, -1.45), Color(0.5, 0.5, 0.52))
 	for x: float in [-1.12, 1.12]:
 		for z: float in [-2.3, -0.6]:
-			GreyBox.mesh(_body, Vector3(0.13, TOP, 0.13), Vector3(x, -TOP * 0.5 + 0.15, z + 1.45), wood, 0.05)
-	GreyBox.mesh(_body, Vector3(0.12, 1.0, 1.9), Vector3(-1.17, 0.5, 0), wood, 0.05)
+			SchoolThings.round_bar(_body, Vector3(x, 0.15 - TOP, z + 1.45), Vector3(x, 1.15 if x < 0.0 else 0.4, z + 1.45), 0.075, wood, 0.06, 0.05)
+			Face.ball(_body, Vector3.ONE * 0.2, Vector3(x, 1.2 if x < 0.0 else 0.44, z + 1.45), wood, 0.05)
+	GreyBox.mesh(_body, Vector3(0.1, 0.62, 1.7), Vector3(-1.13, 0.62, 0), wood, 0.05)
+	GreyBox.mesh(_body, Vector3(2.2, 0.16, 0.08), Vector3(0, -0.2, 0.86), wood, 0.05)
+	for side: float in [-0.5, 0.42]:
+		Face.ball(_body, Vector3(0.62, 0.28, 0.8), Vector3(-0.78, 0.2, side), Color(0.7, 0.71, 0.74), 0.05)
 	_child.position = Vector3(0, 0.15, 0)
 	_body.add_child(_child)
-	GreyBox.mesh(_child, Vector3(0.42, 0.42, 0.42), Vector3(-0.8, 0.24, 0), Color(0.6, 0.52, 0.47), 0.08)  # No face.
-	GreyBox.mesh(_child, Vector3(1.3, 0.34, 0.6), Vector3(0.1, 0.17, 0), Color(0.62, 0.64, 0.7), 0.04)
+	Face.ball(_child, Vector3(0.44, 0.44, 0.42), Vector3(-0.8, 0.3, 0), Color(0.6, 0.52, 0.47), 0.08)  # No face.
+	Face.ball(_child, Vector3(0.36, 0.42, 0.44), Vector3(-0.93, 0.33, -0.04), Color(0.09, 0.07, 0.06), 0.03)
+	Face.ball(_child, Vector3(1.5, 0.42, 0.66), Vector3(0.1, 0.2, 0), Color(0.62, 0.64, 0.7), 0.04)
 	_cover = GreyBox.mesh(_body, Vector3(1.75, 0.5, 1.85), Vector3(0.28, 0.4, 0.02), Color(0.4, 0.44, 0.55), 0.06)
 	var area := Area3D.new()
 	area.collision_layer = Layers.TRIGGER

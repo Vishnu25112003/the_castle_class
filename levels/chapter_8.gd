@@ -99,6 +99,7 @@ func _thing(title: String, place: Vector3, size: Vector3, color: Color, heavy :=
 		thing.set("axis_lock_angular_" + axis, true)
 	GreyBox.fill(thing, size, color)
 	(thing.get_child(1) as MeshInstance3D).material_override = GreyBox.material(color, glow)
+	SmallThings.dress(thing, title, size, color, glow)
 	thing.position = place
 	add_child(thing)
 	return thing

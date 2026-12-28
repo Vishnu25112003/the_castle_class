@@ -17,6 +17,12 @@ func _ready() -> void:
 	super()
 	weight = 1.2
 	GreyBox.fill(self, Vector3(1.0, 2.6, 1.3), Color(0.24, 0.2, 0.16))
+	var gold := Color(0.42, 0.33, 0.18)
+	for side: float in [-1.0, 1.0]:
+		SchoolThings.round_bar(self, Vector3(side * 0.46, -1.2, 0.66), Vector3(side * 0.46, 1.22, 0.66), 0.045, gold)
+		SchoolThings.round_bar(self, Vector3(-0.48, side * 1.2, 0.66), Vector3(0.48, side * 1.2, 0.66), 0.045, gold)
+		for z: float in [-0.5, 0.5]:
+			Face.ball(self, Vector3(0.2, 0.2, 0.08), Vector3(side * 0.38, -1.24, z * 1.3), Color(0.07, 0.07, 0.08))
 	_glass = GreyBox.mesh(self, Vector3(0.84, 2.3, 0.04), Vector3(0, 0, 0.66), Color(0.5, 0.6, 0.72), 0.25)
 
 

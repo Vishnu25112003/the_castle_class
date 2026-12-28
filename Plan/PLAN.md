@@ -866,15 +866,15 @@ It is not a demo release.
 
 - [ ] **Story check before:** re-read each chapter just before starting it
 - [ ] For each chapter: reuse shared objects first, make only what is missing, keep the approved layout, then test on the phone
-- [ ] Chapter 2: green walls, lockers, scratched photos, huge clock
-- [ ] Chapter 3: tower-high shelves, falling paper, ladder
-- [ ] Chapter 4: rows of desks, teacher's stage, ink, chalk
-- [ ] Chapter 5: giant swings, slide, moon, lamps, mirrors
-- [ ] Chapter 6: two labs, bottles, pipes, magnets, TVs
-- [ ] Chapter 7: twelve beds, washroom, lockers, laundry hole
-- [ ] Chapter 8: tower stairs, painted rules, lightning, round room, wall of lines
-- [ ] Chapter 9: Arjun's bedroom, broken classroom, false home, dark road
-- [ ] Chapter 10: stadium-size room, machine, hundreds of jars
+- [x] Chapter 2: green walls, lockers, scratched photos, huge clock
+- [x] Chapter 3: tower-high shelves, falling paper, ladder
+- [x] Chapter 4: rows of desks, teacher's stage, ink, chalk
+- [x] Chapter 5: giant swings, slide, moon, lamps, mirrors
+- [x] Chapter 6: two labs, bottles, pipes, magnets, TVs
+- [x] Chapter 7: twelve beds, washroom, lockers, laundry hole
+- [x] Chapter 8: tower stairs, painted rules, lightning, round room, wall of lines
+- [x] Chapter 9: Arjun's bedroom, broken classroom, false home, dark road
+- [x] Chapter 10: stadium-size room, machine, hundreds of jars
 - [ ] Ending: normal-size school, Aran's home, his bedroom
 - [ ] Memory pictures: each one clearer than the last
 - [ ] For each scene: two people act it for a phone camera first, then copy their faces, pauses and hands

@@ -22,9 +22,13 @@ func _ready() -> void:
 	add_child(collider)
 	var wood := Color(0.36, 0.27, 0.2)
 	GreyBox.mesh(self, Vector3(1.1, 0.1, 0.9), Vector3(0, 0.75, 0), wood)
-	GreyBox.mesh(self, Vector3(1.1, 1.5, 0.1), Vector3(0, 1.5, -0.45), wood)
+	GreyBox.mesh(self, Vector3(1.0, 0.75, 0.08), Vector3(0, 1.75, -0.45), wood)
+	GreyBox.mesh(self, Vector3(1.0, 0.16, 0.08), Vector3(0, 1.1, -0.45), wood)
+	for side: float in [-0.5, 0.5]:
+		SchoolThings.round_bar(self, Vector3(side, 0.05, -0.42), Vector3(side, 2.25, -0.47), 0.055, wood)
 	for x: float in [-0.48, 0.48]:
-		GreyBox.mesh(self, Vector3(0.09, 0.75, 0.09), Vector3(x, 0.37, 0.36), wood)
+		SchoolThings.round_bar(self, Vector3(x, 0, 0.36), Vector3(x, 0.72, 0.36), 0.045, wood, 0.06)
+		SchoolThings.round_bar(self, Vector3(x, 0.3, -0.42), Vector3(x, 0.3, 0.36), 0.025, wood)
 	var label := Label3D.new()
 	label.text = str(number)
 	label.font_size = 130

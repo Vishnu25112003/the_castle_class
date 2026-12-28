@@ -25,6 +25,12 @@ var _noise := AudioStreamPlayer3D.new()
 func _ready() -> void:
 	GreyBox.mesh(self, Vector3(1.9, 1.1, 0.7), Vector3(0, 0.55, 0), Color(0.42, 0.27, 0.16), 0.06)
 	GreyBox.mesh(self, Vector3(0.8, 0.7, 0.05), Vector3(-0.4, 0.55, 0.36), Color(0.2, 0.17, 0.14))
+	for i in 7:  # Cloth and thin wooden lines over the speaker.
+		GreyBox.mesh(self, Vector3(0.03, 0.66, 0.03), Vector3(-0.7 + i * 0.1, 0.55, 0.39), Color(0.36, 0.23, 0.14))
+	GreyBox.mesh(self, Vector3(0.72, 0.16, 0.02), Vector3(0.5, 0.6, 0.36), Color(0.75, 0.65, 0.4), 0.3)
+	for side: float in [0.28, 0.72]:
+		SchoolThings.round_bar(self, Vector3(side, 0.3, 0.35), Vector3(side, 0.3, 0.44), 0.1, Color(0.16, 0.1, 0.07))
+	GreyBox.mesh(self, Vector3(2.0, 0.08, 0.78), Vector3(0, 1.1, 0), Color(0.34, 0.21, 0.12))
 	for i in 4:
 		_lamps.append(GreyBox.mesh(self, Vector3(0.12, 0.12, 0.05), Vector3(0.25 + 0.18 * i, 0.85, 0.36), Color(0.12, 0.12, 0.12)))
 	_antenna.position = Vector3(0.6, 1.1, 0)

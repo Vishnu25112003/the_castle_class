@@ -14,6 +14,8 @@ func _ready() -> void:
 	for axis: String in ["x", "y", "z"]:
 		set("axis_lock_angular_" + axis, true)
 	GreyBox.fill(self, Vector3(0.34, 0.46, 0.34), Color(0.3, 0.22, 0.12))
+	get_child(1).scale = Vector3(0.72, 0.68, 0.72)
+	SmallThings.lantern_frame(self, Vector3(0.36, 0.48, 0.36))
 	light.lantern = true
 	light.radius = 3.6
 	light.on = true

@@ -384,6 +384,7 @@ func _small_book(title: String, place: Vector3, color: Color, size := Vector3(0.
 	book.axis_lock_angular_z = true
 	GreyBox.fill(book, size, color)
 	(book.get_child(1) as MeshInstance3D).material_override = GreyBox.material(color, 0.08)
+	SmallThings.dress(book, title, size, color)
 	add_child(book)
 	return book
 

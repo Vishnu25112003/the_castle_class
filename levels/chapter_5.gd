@@ -61,6 +61,7 @@ func _sky() -> void:
 	_moon.mesh = ball
 	_moon.material_override = GreyBox.material(Color(0.72, 0.8, 0.95))
 	(_moon.material_override as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	(_moon.material_override as StandardMaterial3D).disable_fog = true
 	_moon.top_level = true
 	add_child(_moon)
 	var light := DirectionalLight3D.new()
@@ -72,7 +73,7 @@ func _sky() -> void:
 
 ## Children laughing far away, and chains moving.
 func _process(delta: float) -> void:
-	_moon.global_position = Vector3(player.global_position.x + 11.0, 17.0, -48.0)
+	_moon.global_position = Vector3(player.global_position.x + 11.0, 14.6, -48.0)
 	if story.playing or Game.busy:
 		return
 	_far_sound -= delta
@@ -375,7 +376,7 @@ func _lantern(title: String, place: Vector3) -> Carryable:
 	for axis: String in ["x", "y", "z"]:
 		lantern.set("axis_lock_angular_" + axis, true)
 	GreyBox.fill(lantern, Vector3(0.28, 0.4, 0.28), Color(1.0, 0.75, 0.35))
-	(lantern.get_child(1) as MeshInstance3D).material_override = GreyBox.material(Color(1.0, 0.75, 0.35), 1.8)
+	SmallThings.dress(lantern, "Lantern", Vector3(0.28, 0.4, 0.28), Color(1.0, 0.75, 0.35))
 	lantern.position = place
 	lantern.add_to_group(&"lanterns")
 	var light := SafeLight.new()
@@ -532,8 +533,9 @@ func _radio_puzzle() -> void:
 	puzzle.lantern.on = false
 	add_child(puzzle.lantern)
 	for x: float in FIRES:
-		GreyBox.mesh(self, Vector3(0.9, 0.6, 0.7), Vector3(x + (1.9 if x == RADIO_X else 0.0), 0.3, -1.9), IRON)
-		GreyBox.mesh(self, Vector3(0.6, 0.5, 0.45), Vector3(x + (1.9 if x == RADIO_X else 0.0), 0.8, -1.9), Color(1.0, 0.5, 0.12), 2.2)
+		var fire := Fire.new()
+		fire.position = Vector3(x + (1.9 if x == RADIO_X else 0.0), 0, -1.9)
+		add_child(fire)
 		add_lamp(Vector3(x + (1.9 if x == RADIO_X else 0.0), 1.5, -1.3), 1.5, 4.6, Color(1.0, 0.6, 0.25))
 
 	# The slide. The battery is under it, and a Little Light is at its top.
@@ -605,7 +607,7 @@ func _part(title: String, place: Vector3, size: Vector3, color: Color) -> void:
 	for axis: String in ["x", "y", "z"]:
 		part.set("axis_lock_angular_" + axis, true)
 	GreyBox.fill(part, size, color)
-	(part.get_child(1) as MeshInstance3D).material_override = GreyBox.material(color, 0.35)
+	SmallThings.dress(part, title, size, color, 0.35)
 	part.position = place
 	add_child(part)
 

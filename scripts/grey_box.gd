@@ -30,7 +30,8 @@ static func material(color: Color, glow := 0.0) -> StandardMaterial3D:
 static func surface_of(size: Vector3, color: Color) -> StringName:
 	if color.h > 0.02 and color.h < 0.14 and color.s > 0.22 and color.v < 0.75:
 		return &"wood"
-	return &"stone" if not clean and color.s < 0.45 and maxf(size.x, maxf(size.y, size.z)) > 2.6 else &"paint"
+	return &"stone" if not clean and color.s < 0.45 and maxf(size.x, maxf(size.y, size.z)) > 2.6 \
+			and minf(size.x, minf(size.y, size.z)) > 0.15 else &"paint"
 
 
 ## Gives a material its surface. The size decides which way the wood lines go.

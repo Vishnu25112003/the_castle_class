@@ -38,6 +38,7 @@ func _ready() -> void:
 	Game.chapter = self
 	_make_dark()
 	_build()
+	Scenery.dress(self)
 	add_child(story)
 	player.position = _start_place()
 	add_child(player)

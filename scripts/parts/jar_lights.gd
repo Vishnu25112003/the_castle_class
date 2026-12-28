@@ -25,10 +25,17 @@ func _ready() -> void:
 	dice.seed = 41  # The same stars every time.
 	for i in COUNT:
 		_places.append(Vector3(dice.randf_range(from_x, to_x), 0.9 + 1.15 * dice.randi_range(0, 9), -5.5 - 1.6 * dice.randi_range(0, 3)))
-	var ball := BoxMesh.new()
-	ball.size = Vector3(0.12, 0.15, 0.12)
-	var jar := BoxMesh.new()
-	jar.size = Vector3(0.42, 0.6, 0.42)
+	var ball := SphereMesh.new()
+	ball.radius = 0.075
+	ball.height = 0.16
+	ball.radial_segments = 8
+	ball.rings = 4
+	var jar := CylinderMesh.new()
+	jar.bottom_radius = 0.22
+	jar.top_radius = 0.17
+	jar.height = 0.6
+	jar.radial_segments = 8
+	jar.rings = 0
 	var glass := GreyBox.material(Color(0.45, 0.55, 0.75, 0.13))
 	glass.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
