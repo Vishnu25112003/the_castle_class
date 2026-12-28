@@ -105,6 +105,10 @@ func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color) -> Node3
 	return pivot
 
 
+func _ready() -> void:
+	Joiner.join(self)
+
+
 func walk_to(x: float) -> void:
 	act = &""
 	_goal = x

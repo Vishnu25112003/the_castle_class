@@ -974,15 +974,15 @@ It is not a demo release.
 
 - [ ] **Story check before:** list the heaviest places: Puzzles 12, 16 and 26, Attacks 24 and 29, and Chapter 10
 - [ ] Target: 60 frames per second on PC, and at least a steady 30 on the test phone
-- [ ] Measure first, then fix the slowest thing
-- [ ] Reduce lights, shadows, see-through effects and draw calls
-- [ ] Load each horror character before its attack, so the attack never stutters
+- [x] Measure first, then fix the slowest thing
+- [x] Reduce lights, shadows, see-through effects and draw calls
+- [x] Load each horror character before its attack, so the attack never stutters
 - [ ] Simpler distant models
-- [ ] Compress textures and sounds
-- [ ] Prepare shaders early, to avoid the first-time stutter
+- [x] Compress textures and sounds
+- [x] Prepare shaders early, to avoid the first-time stutter
 - [ ] Measure app start and chapter loading against the targets in `APP_START.md`
-- [ ] Low, medium and high quality
-- [ ] Check the app size against the current Google Play limits
+- [x] Low, medium and high quality
+- [x] Check the app size against the current Google Play limits
 - [ ] Play for 30 minutes, and check memory, heat and battery
 
 **Done when**

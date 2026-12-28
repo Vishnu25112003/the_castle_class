@@ -68,6 +68,7 @@ func _ready() -> void:
 		_arms.append(_limb(_upper, Vector3(0.0, 0.46, side * 0.15), Vector3(0.09, 0.48, 0.09), SHIRT, 0.03))
 	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		part.layers = LAYER
+	Joiner.join(self)
 
 
 func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color, glow: float) -> Node3D:

@@ -57,8 +57,26 @@ func _ready() -> void:
 	for i in Game.now["lights"].size() if lights_follow else 0:
 		LittleLight.follow(self, player, i)
 	camera.jump_to_target()
+	_draw_monsters_once()
 	if fresh:
 		_begin.call_deferred()
+
+
+## The first picture of a shape can take a moment. So every monster of the attacks is
+## drawn small and once while the screen is still dark, and never waits later.
+func _draw_monsters_once() -> void:
+	var shown: Array[HorrorAttack] = []
+	for attack: HorrorAttack in find_children("*", "HorrorAttack", true, false):
+		if attack.state == HorrorAttack.State.WAITING:
+			shown.append(attack)
+			attack.visual.visible = true
+			attack.visual.global_position = camera.global_position - camera.global_basis.z * 3.0
+			attack.visual.scale = Vector3.ONE * 0.01
+	for i in 2:
+		await get_tree().process_frame
+	for attack in shown:
+		if is_instance_valid(attack) and attack.state == HorrorAttack.State.WAITING:
+			attack.visual.visible = false
 
 
 func _exit_tree() -> void:
