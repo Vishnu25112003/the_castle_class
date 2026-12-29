@@ -6,7 +6,7 @@ What is ready, and what only the owner can do. The tasks are in [PLAN.md](PLAN.m
 
 | What | Why only the owner | Suggestion |
 |---|---|---|
-| Voice actors and their cost | Money, and a written permission from each actor. The game may not be released without voices | Start with Aran and Mr. Kael. The lines are in [VOICE_LINES.md](VOICE_LINES.md) |
+| Voice actors and their cost | Money, and a written permission from each actor. The game may not be released without voices | Start with Aran and Mr. Kael. Everything for this is in [VOICE_ACTORS.md](VOICE_ACTORS.md) |
 | Price | Money | Free first chapter, then one price for the whole game |
 | Shops | Accounts in the owner's name | itch.io first, because it is quick. Then Google Play, then Steam |
 | Android name of the app, now `com.example.thecastleschool` | It can never change after the first release | `com.<studio name>.thecastleschool` |

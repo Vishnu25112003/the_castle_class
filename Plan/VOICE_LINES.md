@@ -185,11 +185,11 @@ A normal, busy, loving mother. No horror at all.
 
 ## The Teacher on TV (1 lines)
 
-A woman or man reading the news of a school. Calm and official.
+This is Mr. Kael in an old memory, so the same actor speaks it, with the warm and kind voice.
 
 | File | Line | Note |
 |---|---|---|
-| `c6_s9_best.ogg` | Very good, Aran. You are the best student I have ever had. |  |
+| `c6_s9_best.ogg` | Very good, Aran. You are the best student I have ever had. | The kind voice |
 
 ## The Librarian (1 lines)
 
