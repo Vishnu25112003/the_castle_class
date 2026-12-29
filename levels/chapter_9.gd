@@ -596,6 +596,7 @@ func _false_home() -> void:
 	attack.screamed.connect(func():
 		puzzle.tara.visible = false
 		Hud.show_words(tr("NAME_FALSE_TARA"), "C9_SCREAM")
+		Sounds.speak("C9_SCREAM")
 		get_tree().create_timer(1.6, false).timeout.connect(Hud.hide_words))
 	add_lamp(Vector3(101.6, 3.2, 1.0), 0.8, 4.0, Color(0.6, 0.7, 1.0))
 	if Game.is_finished("c9_a27"):

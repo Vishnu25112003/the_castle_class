@@ -9,6 +9,7 @@ const PAGES := [
 	[["END_THE_END", 64]],
 	[["CREDITS_TITLE", 72]],
 	[["CREDITS_ENGINE", 46], ["CREDITS_ENGINE_BY", 30]],
+	[["CREDITS_VOICES", 46], ["CREDITS_VOICES_BY", 30]],
 	[["CREDITS_THANKS", 46]],
 ]
 const SHOWN := 3.4

@@ -19,6 +19,7 @@ var playing := false
 var skipped := false
 
 var _step_done := false
+var _whispers := 0
 
 
 func _ready() -> void:
@@ -63,9 +64,11 @@ func whisper(line: String, by: StringName = &"aran") -> void:
 	if playing:
 		return
 	Hud.show_words(Speakers.label(by, Game.now["known"]), line)
+	_whispers += 1
+	var mine := _whispers
 	var seconds := _length(line)
 	await get_tree().create_timer(seconds, false).timeout
-	if is_inside_tree() and not playing:
+	if is_inside_tree() and not playing and mine == _whispers:  # A newer line stays.
 		Hud.hide_words()
 
 

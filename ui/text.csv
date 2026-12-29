@@ -230,6 +230,8 @@ END_THE_END,The end.
 CREDITS_TITLE,The Castle School
 CREDITS_ENGINE,Made with Godot Engine
 CREDITS_ENGINE_BY,"Godot Engine contributors, MIT licence"
+CREDITS_VOICES,Computer voices made with Qwen3-TTS
+CREDITS_VOICES_BY,"Alibaba Qwen team, Apache 2.0 licence"
 CREDITS_THANKS,Thank you for playing.
 CHAPTERS,Chapters
 CHAPTERS_HELP,A finished chapter can be played again. Your story stays where it is.

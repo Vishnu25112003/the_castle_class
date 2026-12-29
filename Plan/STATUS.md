@@ -5,8 +5,8 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 | | |
 |---|---|
 | Last updated | 2026-12-28 |
-| Current phase | Phase 22: Full testing by people. Everything a computer can build and test alone is done. Phases 1 to 21 are not closed: they wait for people, a phone and the voices |
-| Next task | Play the game on PC and phone with [PLAYTEST.md](PLAYTEST.md). Choose the voice actors. Decide the points in [RELEASE.md](RELEASE.md) |
+| Current phase | Phase 22: Full testing by people. Everything a computer can build and test alone is done. Phases 1 to 21 are not closed: they wait for people and a phone |
+| Next task | The owner listens to the voices, and says which ones to change. Play the game on PC with [PLAYTEST.md](PLAYTEST.md), and later on a phone with [PHONE_TEST.md](PHONE_TEST.md). Decide the points in [RELEASE.md](RELEASE.md) |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
 | Test phone | Team member chooses it at the start of Phase 2 |
 | Release date | No fixed date. As soon as possible |
@@ -92,7 +92,7 @@ One row each time a phase is closed.
 
 | What | Why | Who can fix it | Since |
 |---|---|---|---|
-| Phone tests in Phases 2, 3 and 4 | No test phone is chosen or connected | Team member | 2026-12-26 |
+| All phone tests, collected in [PHONE_TEST.md](PHONE_TEST.md) | There is no test phone now | Team member | 2026-12-26 |
 | Mobile renderer on the building PC | `vulkan-intel` is not installed, so Godot uses OpenGL instead | Team member, needs the password | 2026-12-26 |
 
 ## Decisions
@@ -107,6 +107,8 @@ One row each time a phase is closed.
 | Puzzles 6, 8, 25 and 36: gaps filled, see "Owner's additions" in STORY_MAP.md | 2026-12-26 |
 | Build the complete game, not a demo | 2026-12-26 |
 | The title is The Castle School. The project folder stays `class hunter` | 2026-12-26 |
+| There are no voice actors. A free and realistic computer voice is used for now. This changes "real voice actors" in the story's recording rules; the other voice rules stay. Real actors can replace any line later | 2026-12-29 |
+| There is no phone now. Phone tests are done later, with [PHONE_TEST.md](PHONE_TEST.md) | 2026-12-29 |
 | Real voices are compulsory before release, in English. Subtitles are optional. Text is used only while building in grey | 2026-12-26 |
 | Torch clips to the belt. "More time" setting, off by default. Attack 12 breaks a different small lamp | 2026-12-26 |
 | New story version added: 30 horror attacks, 8 horror characters, torch, darkness, checkpoints, acting and voices. It replaces the old story | 2026-12-26 |
@@ -132,6 +134,7 @@ Newest first.
 
 | Date | What was done | Tested on | Next |
 |---|---|---|---|
+| 2026-12-29 | Phase 19, voices: all 147 lines are spoken in the game. 146 with Qwen3-TTS on our own PC (three tries for each line, the best one chosen), and the "Shhh" made from sound. One designed voice for each person, in 18 moods; False Tara and the kind Mr. Kael use the same voices as the real ones; radio noise, a second whisper under Mr. Kael, a deeper Warden. The first 105 lines were made with the large model, the others with the small one, because the PC had too little memory. Fixed: False Tara's scream and "I will remember" had no voice, "Twelve" was cut, and the words of a short line could disappear too early. New page [PHONE_TEST.md](PHONE_TEST.md) | A second program heard the right words in all 146 lines, with small differences in 4 of them ("100", "I'm coming", and "Aran" as "Iran" two times). All 53 test groups passed with the voices; after the last small fixes Chapters 7, 8, 9 and the menus passed again. No person has judged the feeling of the voices yet | The owner listens |
 | 2026-12-29 | Phases 20 and 21, checks. Fixed: controller buttons A and B did nothing in the menus, so nobody could start the game with only a controller; with keys or a controller, the choice could move to hidden buttons behind the settings; back did not leave the credits. New test groups `buttons` (real keys, controller, mouse and touch on every page) and `layout` (five shapes of screen) | All 53 test groups pass. All 11 chapters also pass at 30 and at 20 pictures a second. All menu text was read: nothing tells the ending. No real controller or phone was used | People try a real controller and a phone |
 | 2026-12-29 | Phase 19, preparation for the voices: `Plan/VOICE_ACTORS.md` (six people for all lines, message to actors, first draft of the permission), one PDF for each actor with directions (`art_source/make_voice_parts.py`), and a tool that checks recordings and puts them into the game (`art_source/add_voices.py`). Corrected: the Teacher on TV is Mr. Kael with his kind voice, not a news reader | All 147 lines are given to one actor, each one time. The tool was tried with made-up sounds, and the game played one of them. **No voice is recorded, and nobody was contacted or paid** | The owner checks and sends the message |
 | 2026-12-28 | Phases 17 and 18, leftovers. The 27 memory pictures are new: small stages with the people of the game (`art_source/make_memories.gd` makes them), and each memory has less grey than the one before. Aran writes with his hand (exam, wall of lines, his name in Chapter 10). Broken monsters leave the right things: bones, broken china or grey dust. Real shapes for jars, levers, the main switch, bucket, ink and pen, exam tables and bags | The robot played the whole game in one run: 650 checks, none failed. All 51 test groups pass. Looked at in pictures of the running game. No person has seen them yet | People play with PLAYTEST.md |

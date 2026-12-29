@@ -6,7 +6,8 @@ What is ready, and what only the owner can do. The tasks are in [PLAN.md](PLAN.m
 
 | What | Why only the owner | Suggestion |
 |---|---|---|
-| Voice actors and their cost | Money, and a written permission from each actor. The game may not be released without voices | Start with Aran and Mr. Kael. Everything for this is in [VOICE_ACTORS.md](VOICE_ACTORS.md) |
+| Yes to the computer voices, after listening to them | Only a person can hear if a voice has real feeling. The game may not be released without voices | Listen to every line. Weak lines are made again. Real actors can still replace any line, see [VOICE_ACTORS.md](VOICE_ACTORS.md) |
+| Telling the shops about computer-made voices | Some shops ask about it in their forms, and the answer must be true | Say: "The voices are made with a text-to-speech program." Read the rules of each shop just before the release |
 | Price | Money | Free first chapter, then one price for the whole game |
 | Shops | Accounts in the owner's name | itch.io first, because it is quick. Then Google Play, then Steam |
 | Android name of the app, now `com.example.thecastleschool` | It can never change after the first release | `com.<studio name>.thecastleschool` |

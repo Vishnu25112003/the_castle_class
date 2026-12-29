@@ -155,7 +155,8 @@ class CountPuzzle:
 		if not angry and bed.is_full():
 			count += 1
 			warden.say(str(count))
-			Sounds.speak("C7_COUNT_%d" % count)
+			if count < 12:  # The last one is in "Twelve. Good."
+				Sounds.speak("C7_COUNT_%d" % count)
 			Sounds.play(&"tick", -6.0)
 			if count == 12:
 				Game.chapter.story.whisper("C7_TWELVE", &"warden")

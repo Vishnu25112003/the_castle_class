@@ -1,3 +1,17 @@
+# Voices
+
+**Decision of the owner, 2026-12-29:** there are no voice actors, so all lines are spoken by a free computer voice,
+Qwen3-TTS (Apache 2.0, allowed in a sold game). It runs on our own PC, so the story is not sent to anybody.
+The websites were not used: the free plan of ElevenLabs, for example, forbids use in anything that is sold.
+
+- `art_source/voice_moods.py`: how each person sounds, and in which moods. To change a voice, change the words there.
+- `art_source/make_ai_voices.py`: makes the lines. Its first lines explain the steps.
+- To make one line again: delete its tries in `~/.local/share/castle-voice-tools/takes`, then `speak`, `choose`, `finish`.
+- `python3 art_source/add_voices.py FOLDER` puts finished lines into the game.
+
+The rest of this page is for later, if real actors speak some of the lines. A recording with the same name
+replaces the computer voice.
+
 # Finding the voice actors
 
 **Nothing is sent or paid until the owner says yes to each actor and each price.**

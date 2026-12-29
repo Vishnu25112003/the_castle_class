@@ -904,6 +904,7 @@ func _hundred_lines() -> void:
 	add_child(words)
 	puzzle.door = words
 	puzzle.wall.finished.connect(puzzle.write)
+	puzzle.wall.finished.connect(Sounds.speak.bind("C8_REMEMBER"))
 	add_child(puzzle)
 	puzzle.start()
 	# The bucket with the wet cloth. Something is under it.
