@@ -41,6 +41,12 @@ func _ready() -> void:
 	for action in InputMap.get_actions():
 		if not action.begins_with("ui_"):
 			_first_events[action] = InputMap.action_get_events(action)
+	# The engine gives menus no controller buttons for yes and back.
+	for each: Array in [[&"ui_accept", JOY_BUTTON_A], [&"ui_cancel", JOY_BUTTON_B]]:
+		var press := InputEventJoypadButton.new()
+		press.button_index = each[1]
+		press.device = -1
+		InputMap.action_add_event(each[0], press)
 	load_file()
 
 

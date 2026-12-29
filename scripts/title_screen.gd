@@ -87,6 +87,7 @@ func _settings_page() -> Control:
 func _credits_page() -> Control:
 	var page := CreditsPage.new()
 	page.page = 0  # The first page belongs to the story.
+	page.can_leave = true
 	return page
 
 
@@ -96,9 +97,11 @@ func _open_page(make: Callable, from: String) -> void:
 		return
 	_page = make.call()
 	add_child(_page)
+	_buttons.visible = false  # So nobody can choose a button behind the page.
 	_page.closed.connect(func():
 		_page.queue_free()
 		_page = null
+		_buttons.visible = true
 		(_buttons.get_node(from) as Button).grab_focus())
 
 

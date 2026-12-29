@@ -1,7 +1,7 @@
 extends Node
 ## Tests saving, checkpoints, attacks, scenes, loading and the title buttons.
 ##   godot --headless --fixed-fps 60 --path . -s tests/test_story.gd
-## Add "-- attacks" (or saves, checkpoints, scenes, menus) to run one group.
+## Add "-- attacks" (or saves, checkpoints, scenes, menus, buttons, layout) to run one group.
 ## The attack group must also pass with --fixed-fps 30.
 
 var _failed := 0
@@ -29,7 +29,7 @@ func _run() -> void:
 	settings = root.get_node("Settings")
 	game.chapters = {1: {"scene": "res://levels/test_chapter.tscn", "title": "TEST_CHAPTER", "help": "HELP_CROUCH"}}
 	var groups := {"saves": _saves, "checkpoints": _checkpoints, "attacks": _attacks,
-			"scenes": _scenes, "menus": _menus}
+			"scenes": _scenes, "menus": _menus, "buttons": _buttons_only, "layout": _layout}
 	var chosen := OS.get_cmdline_user_args()
 	for group: String in groups:
 		if chosen.is_empty() or group in chosen:
@@ -598,3 +598,232 @@ func _press(action: StringName) -> void:
 		event.pressed = down
 		Input.parse_input_event(event)
 		await wait(3)
+
+
+# --- Every menu with only a keyboard, only a controller, only a mouse or only touch ------------------------
+
+const WAYS := {
+	"keyboard": {"up": KEY_UP, "down": KEY_DOWN, "left": KEY_LEFT, "right": KEY_RIGHT, "yes": KEY_ENTER, "back": KEY_ESCAPE},
+	"controller": {"up": JOY_BUTTON_DPAD_UP, "down": JOY_BUTTON_DPAD_DOWN, "left": JOY_BUTTON_DPAD_LEFT, "right": JOY_BUTTON_DPAD_RIGHT,
+			"yes": JOY_BUTTON_A, "back": JOY_BUTTON_B},
+}
+
+
+## Presses a real key or controller button, not an action.
+func _send(way: String, what: String) -> void:
+	for down: bool in [true, false]:
+		var event: InputEvent
+		if way == "keyboard":
+			event = InputEventKey.new()
+			event.keycode = WAYS[way][what]
+			event.physical_keycode = WAYS[way][what]
+		else:
+			event = InputEventJoypadButton.new()
+			event.button_index = WAYS[way][what]
+		event.pressed = down
+		Input.parse_input_event(event)
+		await wait(1)
+
+
+func _parts(page: Node) -> Array[Control]:
+	var result: Array[Control] = []
+	for part: Control in page.find_children("*", "Control", true, false):
+		if part.is_visible_in_tree() and ((part is BaseButton and not part.disabled) or part is Slider) and part.focus_mode == Control.FOCUS_ALL:
+			result.append(part)
+	return result
+
+
+## Every button of the page can be chosen with the four directions, and nothing behind the page.
+func _reach(page: Node, what: String, way: String) -> void:
+	var first := root.gui_get_focus_owner()
+	check(first != null and page.is_ancestor_of(first), "%s, %s: a button is chosen at the start" % [what, way], first)
+	if first == null:
+		return
+	var found: Array[Control] = [first]
+	var next := 0
+	while next < found.size():
+		var from := found[next]
+		next += 1
+		for direction: String in ["up", "down", "left", "right"]:
+			from.grab_focus()
+			await _send(way, direction)
+			var now := root.gui_get_focus_owner()
+			if now and now not in found:
+				check(page.is_ancestor_of(now), "%s, %s: stays on the page" % [what, way], now)
+				if page.is_ancestor_of(now):
+					found.append(now)
+	var lost := _parts(page).filter(func(each): return each not in found).map(func(each): return each.name)
+	check(lost.is_empty(), "%s, %s: every button can be chosen" % [what, way], lost)
+	first.grab_focus()
+
+
+func _middle(part: Control) -> Vector2:
+	return root.get_final_transform() * part.get_global_transform_with_canvas() * (part.size * 0.5)
+
+
+## Nothing lies over a button, so a mouse or a finger can press it.
+func _point(page: Node, what: String) -> void:
+	for part in _parts(page):
+		part.grab_focus()  # A long list moves to it.
+		await wait(2)
+		var move := InputEventMouseMotion.new()
+		move.position = _middle(part)
+		move.global_position = move.position
+		Input.parse_input_event(move)
+		await wait(2)
+		check(root.gui_get_hovered_control() == part, "%s, mouse: %s is free" % [what, part.name], root.gui_get_hovered_control())
+
+
+func _tap(part: Control, touch: bool) -> void:
+	for down: bool in [true, false]:
+		var event: InputEvent
+		if touch:
+			event = InputEventScreenTouch.new()
+		else:
+			event = InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.global_position = _middle(part)
+		event.position = _middle(part)
+		event.pressed = down
+		Input.parse_input_event(event)
+		await wait(2)
+
+
+func _open_story() -> void:
+	game.chapters = {1: {"scene": "res://levels/test_chapter.tscn", "title": "TEST_CHAPTER", "help": "HELP_CROUCH"}}
+	var data: Dictionary = game.EMPTY.duplicate(true)
+	data["finished"] = [1]
+	SaveStore.write(game.path, data)
+
+
+## Calls `look` on every page of the menus: look.call(page, name).
+func _every_page(look: Callable) -> void:
+	SaveStore.erase(game.path)
+	loader.go("res://scenes/first_time.tscn")
+	await until(func(): return not loader.busy)
+	await wait(5)
+	await look.call(current_scene, "first page")
+	_open_story()
+	var all: Dictionary = game.CHAPTERS
+	game.chapters = all
+	var data: Dictionary = SaveStore.read(game.path)["data"]
+	data["chapter"] = 10
+	data["finished"] = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+	SaveStore.write(game.path, data)
+	await _title()
+	await look.call(current_scene, "title")
+	_shown("NewStory").pressed.emit()
+	await wait(3)
+	await look.call(current_scene, "new story question")
+	_shown("KeepStory").pressed.emit()
+	await wait(3)
+	_shown("Chapters").pressed.emit()
+	await wait(5)
+	await look.call(current_scene._page, "chapters")
+	current_scene._page.close()
+	await wait(3)
+	_shown("Settings").pressed.emit()
+	await wait(3)
+	var page: SettingsPage = current_scene._page
+	for group: String in SettingsPage.GROUPS:
+		page._open(group)
+		(page._groups.get_child(0) as Button).grab_focus()
+		await wait(3)
+		await look.call(page, "settings " + group)
+	page._done()
+	await wait(3)
+	_open_story()
+	game.continue_story()
+	await until(_ready_to_play)
+	await wait(10)
+	await _press(&"pause")
+	await look.call(game.chapter.find_children("*", "PauseMenu", true, false)[0], "pause")
+	game.chapter.find_children("*", "PauseMenu", true, false)[0].close()
+	await wait(3)
+	loader.go("res://levels/missing.tscn", "TEST_CHAPTER")
+	await until(loader.has_failed, 200)
+	await wait(5)
+	await look.call(loader, "loading failed")
+	loader._again([loader.TITLE, "", ""] as Array[String])
+	await until(func(): return not loader.busy, 200)
+
+
+func _buttons_only() -> void:
+	await _every_page(func(page: Node, what: String):
+		for way: String in WAYS:
+			await _reach(page, what, way)
+		await _point(page, what))
+	_open_story()
+	await _title()
+	for way: String in WAYS:
+		_shown("Settings").grab_focus()
+		await _send(way, "yes")
+		await wait(3)
+		check(is_instance_valid(current_scene._page), way + ": yes opens the settings")
+		current_scene._page._open("SET_SOUND")
+		var slider: Slider = current_scene._page._list.find_children("*", "HSlider", true, false)[0]
+		slider.grab_focus()
+		var before := slider.value
+		await _send(way, "left")
+		check(slider.value < before, way + ": a slider moves", slider.value)
+		await _send(way, "back")
+		await wait(3)
+		check(not is_instance_valid(current_scene._page) and root.gui_get_focus_owner() == _shown("Settings"), way + ": back closes the settings")
+	for touch: bool in [false, true]:
+		var name_of_way := "touch" if touch else "mouse"
+		await _tap(_shown("Settings"), touch)
+		await wait(3)
+		check(is_instance_valid(current_scene._page), name_of_way + ": opens the settings")
+		if is_instance_valid(current_scene._page):
+			await _tap(current_scene._page.find_child("BackButton", true, false), touch)
+			await wait(3)
+			check(not is_instance_valid(current_scene._page), name_of_way + ": Back closes the settings")
+	for way: String in WAYS:  # The credits go on with yes, and end.
+		_shown("Credits").grab_focus()
+		await _send(way, "yes")
+		for i in 6:
+			await wait(110)
+			if is_instance_valid(current_scene._page):
+				await _send(way, "yes")
+		await wait(5)
+		check(not is_instance_valid(current_scene._page), way + ": the credits can be ended")
+		_shown("Credits").grab_focus()
+		await _send(way, "yes")
+		await wait(10)
+		await _send(way, "back")
+		await wait(5)
+		check(not is_instance_valid(current_scene._page), way + ": back closes the credits")
+
+
+## No button or text leaves the screen or lies on another one, on every shape of screen.
+func _layout() -> void:
+	settings.write("subtitle_size", 1.6)
+	for size: Vector2i in [Vector2i(1024, 768), Vector2i(1280, 720), Vector2i(1280, 800), Vector2i(2400, 1080), Vector2i(2560, 1080)]:
+		root.size = size
+		await wait(3)
+		await _every_page(func(page: Node, what: String):
+			var view := root.get_visible_rect()
+			var places := {}
+			for part: Control in page.find_children("*", "Control", true, false):
+				if not part.is_visible_in_tree() or not (part is BaseButton or part is Label or part is Slider) or part.size.x < 1.0:
+					continue
+				var inside: ScrollContainer = null
+				var above := part.get_parent()
+				while above is Control:
+					if above is ScrollContainer:
+						inside = above
+					above = above.get_parent()
+				var rect := part.get_global_rect()
+				if inside and not inside.get_global_rect().intersects(rect):
+					continue  # The list must move first.
+				var seen := rect if inside == null else rect.intersection(inside.get_global_rect())
+				var title := "%s %s: %s" % [size, what, part.name if part is BaseButton else part.get("text")]
+				var limit := view if inside == null else Rect2(inside.get_global_rect().position.x, -99999, inside.size.x, 999999)
+				check(limit.grow(1.0).encloses(rect), title + " is on the screen", rect)
+				if part is Button:
+					var needed := part.get_theme_font("font").get_string_size(tr(part.text), HORIZONTAL_ALIGNMENT_LEFT, -1, part.get_theme_font_size("font_size")).x
+					check(needed <= rect.size.x + 1.0, title + " has room for its words", [needed, rect.size.x])
+				for other: Control in places:
+					if not part.is_ancestor_of(other) and not other.is_ancestor_of(part):
+						check(not places[other].grow(-1.0).intersects(seen.grow(-1.0)), title + " lies on nothing", other.name)
+				places[part] = seen)

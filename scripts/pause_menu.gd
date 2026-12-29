@@ -70,8 +70,11 @@ func _button(words: String, action: Callable) -> void:
 func _settings() -> void:
 	_page = SettingsPage.new()
 	_page.full = true
-	_page.closed.connect(func(): (_list.get_node("Settings") as Button).grab_focus())
+	_page.closed.connect(func():
+		_list.visible = true
+		(_list.get_node("Settings") as Button).grab_focus())
 	add_child(_page)
+	_list.visible = false  # So nobody can choose a button behind the page.
 
 
 func close() -> void:

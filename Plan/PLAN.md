@@ -960,8 +960,8 @@ It is not a demo release.
 
 **Done when**
 
-- [ ] Every menu works with touch, mouse, keyboard and controller
-- [ ] No menu text reveals the ending
+- [x] Every menu works with touch, mouse, keyboard and controller
+- [x] No menu text reveals the ending
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md
 
@@ -989,7 +989,7 @@ It is not a demo release.
 
 - [ ] Every chapter reaches its target on the test phone
 - [ ] No frame drop during any of the 30 attacks
-- [ ] Puzzles and attack timing behave the same at 30 and 60 frames per second
+- [x] Puzzles and attack timing behave the same at 30 and 60 frames per second
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md
 

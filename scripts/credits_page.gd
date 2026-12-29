@@ -15,6 +15,8 @@ const SHOWN := 3.4
 const FADE := 0.9
 
 var page := -1
+## From the main menu, back leaves at once. After the story it does not.
+var can_leave := false
 
 var _list := VBoxContainer.new()
 var _tween: Tween
@@ -66,10 +68,26 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if can_leave and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		get_viewport().set_input_as_handled()
+		_leave()
+		return
 	for action: StringName in [&"jump", &"grab", &"ui_accept", &"skip"]:
 		if event.is_action_pressed(action):
 			_press()
 			return
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and can_leave:
+		_leave()
+
+
+func _leave() -> void:
+	if page < PAGES.size():
+		page = PAGES.size()
+		_tween.kill()
+		closed.emit()
 
 
 ## A press that began in the last scene must not jump over "The end."
