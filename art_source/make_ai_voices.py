@@ -113,16 +113,18 @@ def speak(tries, only):
     os.makedirs(TAKES, exist_ok=True)
     main = {}
     prompts = {}
+    first = int(os.environ.get("VOICE_FIRST", 0))  # Number of the first try, to add tries to a line.
     for key, (person, words, _) in lines().items():
         if only and key.lower() not in only and person not in only:
             continue
-        names = [os.path.join(TAKES, f"{key.lower()}__{take}.wav") for take in range(tries)]
+        names = [os.path.join(TAKES, f"{key.lower()}__{take}.wav") for take in range(first, first + tries)]
         names = [name for name in names if not os.path.exists(name)]
         if not names:
             continue
         if free_memory() < 0.8:
             sys.exit("Stopped: other programs need the memory. Start it again later, finished lines are kept.")
         voice, mood = voice_and_mood(key, person)
+        mood = os.environ.get("VOICE_MOOD", mood)  # Another mood, for a test.
 
         def sample(which):
             return model.create_voice_clone_prompt(ref_audio=os.path.join(TOOLS, "samples", samples[f"{voice}__{which}"]), ref_text=VOICES[voice][2][which][0])[0]
