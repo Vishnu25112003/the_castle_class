@@ -78,7 +78,7 @@ The shop decides the real rating. It is a horror game, so do not list it as made
 
 1. All boxes of Phases 1 to 22 are ticked by people, not only by the test robot.
 2. New number in `project.godot` and in `export_presets.cfg`.
-3. `sh tests/run_all.sh` passes, and `sh tests/run_build.sh` passes for the Linux and the Windows file.
+3. `sh tests/run_all.sh` and `sh tests/run_long.sh` (about 10 minutes) pass, and `sh tests/run_build.sh` passes for the Linux and the Windows file.
 4. Release builds for Android, Windows and Linux. Check that no plan, story or test file is inside.
 5. Install from the test page of each shop, and finish Chapter 1.
 6. The owner says yes. Publish. Mark the version in Git.

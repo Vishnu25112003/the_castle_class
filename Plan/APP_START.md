@@ -115,3 +115,4 @@ Fill this while building.
 | Date | Phase | What was built or changed | Phone and PC used | Start time | Chapter load time | Bugs found and fixed |
 |---|---|---|---|---|---|---|
 | 2026-12-26 | 4 | Splash, first-time page, title, story mode, loading and failure page, with plain art and a test chapter | PC only, automatic tests. No phone yet | not measured on a phone | not measured on a phone | A damaged save with extra bytes was accepted. Fixed |
+| 2026-12-30 | 22 | New test: leaving and returning during loading. The automatic tests also cover first and second start, New Story, replay, loading failure, damaged save, fast taps, ten loads and five screen shapes | PC only, automatic tests. No phone yet | not measured on a phone | not measured on a phone | None |
