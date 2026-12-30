@@ -17,8 +17,11 @@ var close := 0.0
 var rush := 0.0
 ## Story scenes: degrees to walk slowly around Aran, as if somebody is there.
 var around := 0.0
+## Story scenes: 1 is very close to his eyes, also when he lies on the floor.
+var eye := 0.0
 
 var _near := 0.0
+var _eye := 0.0
 var _zones: Array[CameraZone] = []
 var _focus := Vector3.ZERO
 var _distance := 9.0
@@ -45,6 +48,7 @@ func jump_to_target() -> void:
 	_distance = distance
 	_height = height
 	_near = close
+	_eye = eye
 	if target:
 		_focus = target.global_position
 		_place()
@@ -76,14 +80,32 @@ func _physics_process(delta: float) -> void:
 		_near = lerpf(_near, (0.3 if Settings.read("less_motion") else 0.62) * rush, 1.0 - exp(-14.0 * delta))
 	else:
 		_near = lerpf(_near, close, 1.0 - exp(-1.6 * delta))
+	_eye = lerpf(_eye, eye, 1.0 - exp(-1.6 * delta))
 	_place()
 	_open_walls()
+
+
+## Story scenes near him look at his real face. 0 is not at all.
+func face_part() -> float:
+	if rush > 0.0 or Game.chapter == null or not Game.chapter.story.playing:
+		return 0.0
+	return smoothstep(0.55, 0.97, _near)
 
 
 func _place() -> void:
 	var look := _focus + Vector3.UP * 1.3
 	var offset := Vector3(0.0, lerpf(_height - 1.3, 0.1, _near), lerpf(_distance, 2.6, _near)).rotated(Vector3.UP, _yaw + deg_to_rad(around))
+	var part := face_part()
+	if part > 0.0 and target.model.face.is_inside_tree():
+		var face := target.model.face.global_position
+		look = look.lerp(face + Vector3(0.0, -0.12, 0.0), part)
+		offset = offset.lerp(offset.normalized() * 1.5, part)
+		if _eye > 0.001:  # In front of his eyes, and a little on our side.
+			look = look.lerp(face, _eye)
+			offset = offset.lerp((target.model.face.global_basis.x.normalized() + Vector3(0, 0, 0.75)).normalized() * 0.62, _eye)
 	global_position = look + offset
+	if part > 0.0:  # He may lie on the floor. Never look from under it.
+		global_position.y = maxf(global_position.y, lerpf(global_position.y, target.global_position.y + 0.3, part))
 	look_at(look)
 
 

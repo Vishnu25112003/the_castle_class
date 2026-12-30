@@ -817,8 +817,10 @@ func _fight() -> void:
 func _scene_12(gate: Node3D) -> void:
 	await story.play("c8_scene_12", [
 		{"close": 0.85},
+		{"feel": &"happy"},
 		{"wait": 2.2},
 		{"say": "C8_S12_HANDS", "by": &"kael"},
+		{"feel": &"surprise"},
 		{"do": func(): player.model.act = &"sit"},
 		{"wait": 2.4},
 		{"memory": 70.0},
@@ -827,7 +829,11 @@ func _scene_12(gate: Node3D) -> void:
 			player.model.act = &"look"
 			player.shake()
 			lightning.flash()},
-		{"wait": 10.0},
+		{"feel": &"sad", "tears": true},
+		{"wait": 8.6},
+		{"feel": &"asleep"},
+		{"wait": 1.4},  # He closes his eyes, breathes once and lifts his head.
+		{"feel": &"brave"},
 		{"do": func(): player.model.act = &"sit"},
 		{"say": "C8_S12_TRUE", "by": &"aran"},
 		{"wait": 1.2},
@@ -987,17 +993,21 @@ func _scene_13() -> void:
 		{"wait": 2.0},
 	]
 	# The good days.
+	steps.append({"feel": &"happy"})
 	steps.append_array(_see(Memories.radio_lesson(), 9.0))
 	steps.append_array(_see(Memories.watch_gift(), 5.0))
 	steps.append({"say": "C8_S13_TIME", "by": &"kael", "pause": 0.4})
 	# The sad teacher.
+	steps.append({"feel": &"sad"})
 	steps.append_array(_see(Memories.sad_teacher(), 11.0))
 	# The secret room.
+	steps.append({"feel": &"hopeful"})
 	steps.append_array(_see(Memories.stairs_down(), 6.0))
 	steps.append({"say": "C8_S13_SAVE", "by": &"kael", "pause": 0.4})
 	steps.append_array(_see(Memories.machine(false), 5.0))
 	steps.append_array(_see(Memories.machine(true), 5.0))
 	# The truth.
+	steps.append({"feel": &"fear"})
 	steps.append_array(_see(Memories.nila(), 5.0))
 	for i in 4:
 		steps.append_array(_see(Memories.empty_chairs(i + 1), 3.6))
@@ -1005,8 +1015,10 @@ func _scene_13() -> void:
 	steps.append_array(_see(Memories.stolen_lights(), 6.0))
 	steps.append_array([
 		{"close": 0.95},
+		{"feel": &"angry", "tears": true},
 		{"say": "C8_S13_STEAL", "by": &"aran"},
 		{"say": "C8_S13_SON", "by": &"kael"},
+		{"feel": &"sad", "tears": true},
 		{"say": "C8_S13_PLEASE", "by": &"aran"},
 		{"say": "C8_S13_BEST", "by": &"kael", "pause": 1.8},
 	])
@@ -1014,18 +1026,22 @@ func _scene_13() -> void:
 	steps.append({"do": func(): Sounds.play(&"thump")})
 	steps.append_array(_see(Memories.the_chair(false), 9.0))
 	steps.append({"do": func(): player.model.act = &"kneel"})
+	steps.append({"feel": &"pain", "tears": true})
 	steps.append_array(_see(Memories.shouting_girl(), 4.0))
 	# The hidden pieces.
 	steps.append({"say": "C8_S13_HIDE", "by": &"aran"})
 	steps.append_array(_see(Memories.the_chair(true), 9.0))
-	# The second chair.
+	# The second chair. His face is empty now.
+	steps.append({"feel": &"asleep"})
 	steps.append_array(_see(Memories.second_chair(), 9.0))
 	steps.append({"say": "C8_S13_COME", "by": &"kael"})
 	steps.append_array([
+		{"feel": &"calm", "tears": true},  # The same face slowly fills again.
 		{"wait": 3.0},
 		{"memory": 100.0},
 		{"wait": 2.0},
 		{"do": func(): player.model.act = &""},
+		{"feel": &"brave", "tears": true},
 		{"wait": 4.0},
 		{"say": "C8_S13_ME", "by": &"aran", "pause": 1.6},
 		{"learn": &"tara"},

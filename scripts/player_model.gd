@@ -13,6 +13,7 @@ const SCARF := Color(0.8, 0.07, 0.08)
 var _upper := Node3D.new()
 var _legs: Array[Node3D] = []
 var _arms: Array[Node3D] = []
+var _elbows: Array[Node3D] = []
 var _scarf := Node3D.new()
 var _walk := 0.0
 var _tilt := 0.0
@@ -20,7 +21,8 @@ var _breath := 0.0
 var _in_dark := false
 var _look_time := 3.0
 var _back := 0.0
-## For story scenes: &"lie", &"kneel" (holding his head), &"look" (at his hands), &"write", or empty.
+## For story scenes: &"lie", &"kneel" (holding his head), &"care" (kneeling, something small in his hands),
+## &"look" (at his hands), &"face" (touches his own face), &"bed" (touches the bed), &"write", or empty.
 var act := &""
 var face: Face
 ## Story scenes can choose his feeling. Empty: his face follows what happens.
@@ -77,13 +79,27 @@ func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color, glow: fl
 	parent.add_child(pivot)
 	var foot := parent == self
 	var thick := size.x * 0.5
-	SchoolThings.round_bar(pivot, Vector3(0, -size.y + 0.05, 0), Vector3.ZERO, thick * (0.78 if foot else 0.7), color, thick * 1.05, glow)
+	if not foot:
+		_elbows.append(arm(pivot, size.y, thick, color, SKIN, glow))
+		return pivot
+	SchoolThings.round_bar(pivot, Vector3(0, -size.y + 0.05, 0), Vector3.ZERO, thick * 0.78, color, thick * 1.05, glow)
 	Face.ball(pivot, Vector3.ONE * thick * 2.1, Vector3.ZERO, color, glow)
-	if foot:
-		Face.ball(pivot, Vector3(0.2, 0.09, 0.1), Vector3(0.035, -size.y + 0.045, 0), Color(0.06, 0.05, 0.05), glow)
-	else:
-		Face.ball(pivot, Vector3(0.075, 0.1, 0.055), Vector3(0, -size.y + 0.02, 0), SKIN)
+	Face.ball(pivot, Vector3(0.2, 0.09, 0.1), Vector3(0.035, -size.y + 0.045, 0), Color(0.06, 0.05, 0.05), glow)
 	return pivot
+
+
+## An arm that can bend. Returns the elbow. Plus bends the hand forward and up.
+static func arm(shoulder: Node3D, length: float, thick: float, sleeve: Color, skin: Color, light := 0.0) -> Node3D:
+	var half := length * 0.5
+	Face.ball(shoulder, Vector3.ONE * thick * 2.1, Vector3.ZERO, sleeve, light)
+	SchoolThings.round_bar(shoulder, Vector3(0, -half, 0), Vector3.ZERO, thick * 0.86, sleeve, thick * 1.05, light)
+	var elbow := Node3D.new()
+	elbow.position.y = -half
+	shoulder.add_child(elbow)
+	Face.ball(elbow, Vector3.ONE * thick * 1.72, Vector3.ZERO, sleeve, light)
+	SchoolThings.round_bar(elbow, Vector3(0, -half + 0.05, 0), Vector3.ZERO, thick * 0.7, sleeve, thick * 0.86, light)
+	Face.ball(elbow, Vector3(0.075, 0.1, 0.055), Vector3(0, -half + 0.02, 0), skin)
+	return elbow
 
 
 func pose(player: Player, delta: float) -> void:
@@ -98,8 +114,11 @@ func pose(player: Player, delta: float) -> void:
 		turn = -0.42 if player.facing > 0.0 else PI + 0.42
 	if act == &"write":  # To the wall, but we still see a part of his face.
 		turn = PI * 0.5 - 0.6
-	turn = lerp_angle(turn, -PI * 0.5, to_us)
-	rotation.y = lerp_angle(rotation.y, turn, 1.0 - exp((-16.0 if to_us == 0.0 else -5.0) * delta))
+	var shown := 0.0  # Near scenes show his face, and not only one ear.
+	if Game.chapter and not act in [&"sleep", &"lie", &"write"]:
+		shown = 0.5 * Game.chapter.camera.face_part()
+	turn = lerp_angle(turn, -PI * 0.5, maxf(to_us, shown))
+	rotation.y = lerp_angle(rotation.y, turn, 1.0 - exp((-16.0 if to_us == 0.0 and shown == 0.0 else -5.0) * delta))
 
 	speed = maxf(speed, pretend)
 	_walk += speed * delta * 3.4
@@ -109,6 +128,7 @@ func pose(player: Player, delta: float) -> void:
 	var brave := clampf(float(Game.now.get("memory", 0.0)) / 100.0, 0.0, 1.0)
 	var lean := -0.17 + 0.15 * brave - 0.16 * stride
 	var arms := Vector2(-swing, swing)
+	var bend := Vector2.ONE * (0.12 + 0.9 * stride)
 	var legs := Vector2(swing, -swing)
 	var hop := 0.0
 	var squash := 1.0
@@ -141,6 +161,8 @@ func pose(player: Player, delta: float) -> void:
 				arms = Vector2(0.9, 0.5)
 			elif player.carried:
 				arms = Vector2(1.3, 1.3)
+	if player.state in [Player.State.LEDGE, Player.State.CLIMB, Player.State.SWING, Player.State.HELD, Player.State.PUSH] or player.carried:
+		bend = Vector2.ZERO
 	if player.crouching:
 		squash = Player.CROUCH_HEIGHT / Player.STAND_HEIGHT
 		lean -= 0.25
@@ -159,6 +181,7 @@ func pose(player: Player, delta: float) -> void:
 		&"remote":
 			legs = Vector2(1.5, 1.5)
 			arms = Vector2(0.9, 1.5)
+			bend = Vector2(0.4, 0.1)
 			lean = 0.12
 			hop = seat - 0.75
 		&"sun":  # His face to the sky.
@@ -166,12 +189,15 @@ func pose(player: Player, delta: float) -> void:
 			lean = 0.2
 		&"write":  # His hand makes the letters.
 			var now := Time.get_ticks_msec() * 0.001
+			bend = Vector2(0.1, 0.0)
 			arms = Vector2(0.1, 1.75 + 0.2 * sin(now * 13.0) + 0.12 * sin(now * 4.3))
 			lean = -0.12
 		&"reach":
 			arms = Vector2(0.1, 1.6)
+			bend = Vector2(0.1, 0.0)
 		&"no":  # Hands in his hair. He shakes his head.
-			arms = Vector2(2.7, 2.7)
+			arms = Vector2(2.35, 2.35)
+			bend = Vector2(1.5, 1.5)
 			lean = -0.2
 			no = 0.4 * sin(Time.get_ticks_msec() * 0.011)
 		&"lie":
@@ -180,17 +206,33 @@ func pose(player: Player, delta: float) -> void:
 		&"kneel":
 			squash = 0.62
 			lean = -0.5
-			arms = Vector2(2.5, 2.5)
+			arms = Vector2(2.3, 2.3)
+			bend = Vector2(1.5, 1.5)
+		&"care":
+			squash = 0.62
+			lean = -0.4
+			arms = Vector2(0.75, 0.7)
+			bend = Vector2(1.6, 1.5 + 0.2 * sin(Time.get_ticks_msec() * 0.004))
+		&"face":  # As if it is new to him.
+			arms = Vector2(1.6, 1.6 + 0.08 * sin(Time.get_ticks_msec() * 0.003))
+			bend = Vector2(2.1, 2.1)
+			lean = -0.1
+		&"bed":
+			arms = Vector2(-0.5, 0.35 + 0.2 * sin(Time.get_ticks_msec() * 0.004))
+			bend = Vector2(0.1, 0.1)
 		&"stand":  # Standing in a boat, with no hands up.
 			arms = Vector2(0.5, 0.3)
 		&"sit":
 			squash = 0.8
 			arms = Vector2(0.7, 0.7)
+			bend = Vector2(0.6, 0.6)
 		&"hush":  # Both hands over his mouth.
-			arms = Vector2(2.15, 2.15)
+			arms = Vector2(1.25, 1.25)
+			bend = Vector2(2.15, 2.15)
 			lean = 0.12
 		&"look":
-			arms = Vector2(1.5, 1.3)
+			arms = Vector2(0.8, 0.7)
+			bend = Vector2(1.75, 1.65)
 			lean = -0.3
 	if seated:
 		legs = Vector2(1.5, 1.5)
@@ -213,6 +255,7 @@ func pose(player: Player, delta: float) -> void:
 	_upper.rotation.y = no
 	for i in 2:
 		_arms[i].rotation.z = lerpf(_arms[i].rotation.z, arms[i], ease_in)
+		_elbows[i].rotation.z = lerpf(_elbows[i].rotation.z, bend[i], ease_in)
 		_legs[i].rotation.z = lerpf(_legs[i].rotation.z, legs[i], ease_in)
 
 

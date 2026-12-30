@@ -119,7 +119,7 @@ func _floor(from: float, to: float, y := 0.0, color := TILE, wall: Variant = WAL
 		var x := from + (i + 0.5) * length
 		GreyBox.solid(self, Vector3(length, 1, 5), Vector3(x, y, 0), color)
 		if wall is Color:
-			GreyBox.solid(self, Vector3(length, high, 0.3), Vector3(x, y + high, BACK - 0.15), wall)
+			GreyBox.solid(self, Vector3(length + 0.1, high + 0.5, 0.3), Vector3(x, y + high, BACK - 0.13), wall)
 	GreyBox.barrier(self, Vector3(to - from, 9, 0.5), Vector3((from + to) * 0.5, y + 9, 2.75))
 	if not wall is Color:
 		GreyBox.barrier(self, Vector3(to - from, 9, 0.5), Vector3((from + to) * 0.5, y + 9, BACK - 0.25))
@@ -194,6 +194,11 @@ func _two_men() -> void:
 	GreyBox.mesh(_radio, Vector3(0.12, 0.26, 0.4), Vector3.ZERO, Color(0.55, 0.2, 0.15))
 	GreyBox.mesh(_radio, Vector3(0.02, 0.14, 0.16), Vector3(-0.07, 0, -0.08), Color(0.9, 0.85, 0.7))
 	GreyBox.mesh(_radio, Vector3(0.02, 0.36, 0.02), Vector3(0, 0.3, 0.16), Color(0.8, 0.8, 0.82))
+	# It looks out of her bag.
+	GreyBox.mesh(_radio, Vector3(0.2, 0.26, 0.52), Vector3(0, -0.14, 0), Color(0.24, 0.3, 0.4))
+	GreyBox.mesh(_radio, Vector3(0.21, 0.03, 0.53), Vector3(0, -0.02, 0), Color(0.34, 0.4, 0.5))
+	for side: float in [-0.2, 0.2]:
+		GreyBox.mesh(_radio, Vector3(0.02, 0.42, 0.04), Vector3(-0.11, -0.06, side), Color(0.16, 0.2, 0.27))
 	_radio.position = Vector3(0.5, 1.12, 0.2)
 	_radio.visible = false
 	tara.add_child(_radio)
@@ -230,6 +235,8 @@ func _everyone_awake() -> void:
 	tara.head.tears = false
 	tara.head.feeling = &"happy"
 	player.model.feeling = &""
+	if students[0].act == &"hands":
+		students[0].act = &"sit"
 	tara.friend = player
 
 
@@ -277,13 +284,21 @@ func _scene_18() -> void:
 			tara.act = &""
 			camera.close = 0.0
 			_pan(-4.6)
-			_wake(0)},
+			_wake(0)
+			students[0].act = &"hands"
+			students[0].head.feeling = &"confused"},  # Nila looks at her hands.
 		{"wait": 2.2},
 		{"do": func(): _wake(1)},
 		{"say": "END_S18_NILA_1", "by": &"nila", "pause": 0.4},
-		{"do": func(): _wake(2)},
+		{"do": func():
+			_wake(2)
+			students[0].head.feeling = &"happy"},
 		{"say": "END_S18_NILA_2", "by": &"nila", "pause": 0.3},
-		{"do": func(): _wake(3)},
+		{"do": func():
+			_wake(3)
+			students[0].act = &"sit"
+			students[0].head.feeling = &"laugh"
+			students[0].head.tears = true},
 		{"say": "END_S18_NILA_2", "by": &"nila", "pause": 0.2},
 		{"do": _pan.bind(5.4, 2.4)},
 		{"wait": 2.6},
@@ -810,9 +825,9 @@ var _mother := Person.mother()
 
 
 func _bedroom() -> void:
-	_floor(BED, BED + 12.0, 0.0, Color(0.66, 0.5, 0.36), Color(0.72, 0.84, 0.88), 3.4)
+	_floor(BED, BED + 12.0, 0.0, Color(0.66, 0.5, 0.36), Color(0.72, 0.84, 0.88), 6.4)
 	for x: float in [BED - 0.2, BED + 12.2]:
-		GreyBox.solid(self, Vector3(0.4, 3.4, 5), Vector3(x, 3.4, 0), Color(0.66, 0.78, 0.83))
+		GreyBox.solid(self, Vector3(0.5, 6.9, 5.7), Vector3(x, 6.4, 0), Color(0.66, 0.78, 0.83))
 	var zone := CameraZone.new()
 	zone.size = Vector3(14, 8, 8)
 	zone.position = Vector3(BED + 6.0, 3, 0)
@@ -926,10 +941,10 @@ func _good_morning() -> void:
 	environment.ambient_light_color = Color(1.0, 0.97, 0.9)
 	environment.ambient_light_energy = 0.6
 	_mother.visible = true
+	model.face.sweat = true
 	model.act = &"sleep"
 	camera.close = 1.0
-	camera.h_offset = -1.45
-	camera.v_offset = -0.62
+	camera.eye = 1.0
 	camera.jump_to_target()
 	await get_tree().create_timer(1.2, false).timeout
 	if not is_inside_tree():
@@ -939,9 +954,13 @@ func _good_morning() -> void:
 		{"do": func():
 			Hud.fade_from_dark(0.5)
 			Sounds.play(&"bird", -12.0)},
-		{"wait": 1.8},
+		{"wait": 1.4},
+		{"do": func(): model.feeling = &"surprise"},  # His eyes open, as in the first scene.
+		{"wait": 1.0},
+		{"do": func(): model.feeling = &"fear"},
 		{"do": func(): Game.learn_name(&"mother")},
 		{"do": func():
+			camera.eye = 0.0
 			camera.close = 0.25
 			_offset(0.6, 0.0)},
 		{"say": "END_S22_UP", "by": &"mother", "pause": 0.4},
@@ -952,7 +971,14 @@ func _good_morning() -> void:
 		{"do": func():
 			model.seated = true
 			model.act = &"look"},
-		{"wait": 2.2},
+		{"do": func(): model.feeling = &"confused"},
+		{"wait": 2.0},
+		{"close": 0.8},
+		{"do": func(): model.act = &"bed"},  # Is it real?
+		{"wait": 1.6},
+		{"do": func(): model.act = &"face"},
+		{"wait": 1.6},
+		{"close": 0.25},
 		{"do": _offset.bind(3.4, 0.0)},  # He looks at the old TV in the corner. It is off.
 		{"wait": 3.0},
 		{"do": func():
@@ -960,9 +986,13 @@ func _good_morning() -> void:
 			model.act = &"chair"},
 		{"say": "END_S22_WAS", "by": &"aran", "pause": 1.2},
 		{"say": "END_S22_WHAT", "by": &"mother", "pause": 0.5},
+		{"do": func(): _mother.head.feeling = &"happy"},  # Her eyes are kind.
 		{"wait": 0.8},
 		{"say": "END_S22_HURRY", "by": &"tara", "pause": 0.4},
-		{"wait": 0.8},
+		{"do": func(): model.feeling = &"surprise"},
+		{"wait": 1.0},
+		{"do": func(): model.feeling = &"happy"},
+		{"wait": 1.0},
 		{"do": _look_at_table},
 		{"wait": 11.6},
 		{"do": func():

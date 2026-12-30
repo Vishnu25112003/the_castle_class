@@ -641,10 +641,16 @@ func _scene_8() -> void:
 			Sounds.start_noise(-18.0, &"radio")},
 		{"wait": 1.8},
 		{"say": "C5_S8_BROTHER", "by": &"tara"},
+		{"feel": &"surprise"},
 		{"do": func(): model.act = &"look"},  # Both hands on the radio.
+		{"feel": &"hopeful", "tears": true},
 		{"say": "C5_S8_RADIO", "by": &"tara"},
 		{"tv": 0.7, "clarity": 0.65, "time": 4.5, "picture": Memories.running_in_rain()},
+		{"feel": &"happy", "tears": true},
 		{"say": "C5_S8_SISTER", "by": &"aran"},
+		{"feel": &"laugh", "tears": true},
+		{"wait": 1.0},  # He laughs once, and the laugh becomes crying.
+		{"feel": &"sad", "tears": true},
 		{"say": "C5_S8_NEVER", "by": &"tara"},
 		{"do": func():
 			Sounds.stop_noise()
@@ -652,8 +658,12 @@ func _scene_8() -> void:
 			radio.burn_out()},
 		{"wait": 3.0},
 		{"do": func(): model.act = &"kneel"},  # His forehead is on it.
+		{"feel": &"sad", "tears": true},
 		{"wait": 2.4},
+		{"do": func(): model.act = &"face"},  # He wipes his face.
+		{"wait": 1.4},
 		{"do": func(): model.act = &""},
+		{"feel": &"brave"},
 		{"say": "C5_S8_ME_TOO", "by": &"aran"},
 		{"memory": 25.0},
 		{"wait": 2.6},

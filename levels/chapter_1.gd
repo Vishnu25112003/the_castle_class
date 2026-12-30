@@ -66,20 +66,30 @@ func _begin() -> void:
 		{"do": func():
 			Hud.set_dark(true)
 			Sounds.start_noise(-10.0)
-			model.act = &"lie"
+			model.act = &"sleep"
 			camera.close = 1.0
+			camera.eye = 1.0
 			camera.jump_to_target()},
 		{"wait": 2.2},
 		{"do": func():
 			Sounds.stop_noise()
 			Hud.fade_from_dark(1.6)},
-		{"wait": 2.4},
+		{"wait": 1.2},
+		{"feel": &"surprise"},
+		{"wait": 1.2},
+		{"feel": &"confused"},
 		{"say": "C1_S1_HELLO", "by": &"aran"},
 		{"wait": 1.2},
+		{"eye": 0.0},
 		{"do": func(): model.act = &"look"},
-		{"wait": 1.4},
+		{"wait": 1.8},
+		{"do": func(): model.act = &"face"},
+		{"wait": 1.8},
+		{"do": func(): model.act = &"look"},
 		{"say": "C1_S1_WHO", "by": &"aran"},
-		{"wait": 1.5},
+		{"wait": 0.8},
+		{"feel": &"fear"},
+		{"wait": 1.4},
 		{"do": func(): model.act = &""},
 	])
 
@@ -88,8 +98,10 @@ func _scene_1b() -> void:
 	var model := player.model
 	await story.play("c1_scene_1b", [
 		{"close": 1.0},
+		{"feel": &"confused"},
 		{"wait": 1.2},
 		{"do": func(): model.act = &"kneel"},
+		{"feel": &"pain", "tears": true},
 		{"tv": 0.95, "clarity": 0.0, "time": 3.0},
 		{"say": "C1_S1_STOP", "by": &"aran"},
 		{"wait": 1.0},
@@ -98,7 +110,9 @@ func _scene_1b() -> void:
 			_found_torch.visible = false
 			player.set_ability(&"torch", true)
 			player.torch.is_on = true},
+		{"feel": &"confused"},
 		{"wait": 0.8},
+		{"feel": &"hopeful"},
 		{"say": "C1_S1_TORCH", "by": &"aran"},
 		{"do": func(): model.act = &""},
 	])
@@ -550,10 +564,15 @@ func _scene_2(watch: Node3D) -> void:
 	var model := player.model
 	await story.play("c1_scene_2", [
 		{"close": 1.0},
-		{"do": func(): model.act = &"kneel"},
-		{"wait": 1.6},
+		{"do": func(): model.act = &"care"},  # He cleans the glass with his thumb.
+		{"feel": &"calm"},
+		{"wait": 2.6},
+		{"feel": &"pain"},
 		{"tv": 0.9, "clarity": 0.12, "time": 1.0, "picture": Memories.watch_gift()},
+		{"feel": &"surprise"},
 		{"memory": 0.5},
+		{"wait": 0.7},
+		{"feel": &"hopeful"},
 		{"do": func(): model.act = &"look"},
 		{"say": "C1_S2_MINE", "by": &"aran"},
 		{"do": func(): watch.visible = false},

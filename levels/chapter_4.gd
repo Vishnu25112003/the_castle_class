@@ -446,16 +446,20 @@ func _scene_7() -> void:
 	await story.play("c4_scene_7", [
 		{"close": 0.9},
 		{"do": func(): model.act = &"look"},
+		{"feel": &"sad"},
 		{"say": "C4_S7_FAILED", "by": &"kael", "pause": 1.4},
 		{"do": func(): model.act = &""},
+		{"feel": &"angry", "tears": true},
 		{"say": "C4_S7_CALL", "by": &"aran", "pause": 0.3},
 		{"do": func(): player.facing = -player.facing},
 		{"say": "C4_S7_CARES", "by": &"kael"},
 		{"do": func(): player.facing = -player.facing},
 		{"say": "C4_S7_HIDING", "by": &"aran", "pause": 0.5},
 		{"do": func(): player.shake()},
+		{"feel": &"surprise"},
 		{"wait": 2.6},
 		{"say": "C4_S7_SHOULD", "by": &"kael", "pause": 1.0},
+		{"feel": &"fear"},
 		{"do": func(): Sounds.play(&"thump", 4.0)},
 		{"do": func():
 			var tween := create_tween()

@@ -1040,12 +1040,18 @@ func _scene_9() -> void:
 	teacher.visible = false
 	add_child(teacher)
 	await story.play("c6_scene_9", [
-		{"close": 0.7},
-		{"do": func(): player.facing = 1.0},
+		{"close": 0.75},
+		{"do": func():
+			player.facing = 1.0
+			for face: Face in teacher.find_children("*", "Face", true, false):
+				face.blinks = false},
+		{"feel": &"confused"},
 		{"tv": 0.45, "clarity": 0.8, "time": 2.4, "picture": Memories.clapping()},
 		{"say": "C6_S9_BEST", "by": &"teacher_tv"},
 		{"do": func(): model.act = &"look"},  # He touches the screen.
 		{"learn": &"aran"},
+		{"close": 1.0},
+		{"feel": &"happy", "tears": true},
 		{"say": "C6_S9_NAME", "by": &"aran"},
 		{"memory": 50.0},
 		{"wait": 2.2},
@@ -1054,14 +1060,25 @@ func _scene_9() -> void:
 			teacher.visible = true
 			Sounds.play(&"breath", -6.0)},
 		{"close": 0.35},
-		{"wait": 2.6},
+		{"wait": 1.3},  # The smile disappears slowly.
+		{"feel": &"calm", "tears": true},
+		{"wait": 1.3},
 		{"learn": &"kael"},
+		{"close": 0.85},
+		{"feel": &"sad", "tears": true},
 		{"say": "C6_S9_KAEL", "by": &"aran"},
+		{"close": 0.4},
 		{"say": "C6_S9_SLEPT", "by": &"kael", "pause": 1.4},
+		{"feel": &"angry", "tears": true},
+		{"close": 0.95},
 		{"say": "C6_S9_WHY", "by": &"aran"},
 		{"say": "C6_S9_ASK", "by": &"kael", "pause": 1.4},
 		{"tv": 0.45, "clarity": 0.9, "time": 3.4, "picture": Memories.machine(true)},
-		{"do": func(): teacher.visible = false},
+		{"do": func():
+			teacher.visible = false
+			model.act = &"look"},  # At his own hands.
+		{"feel": &"surprise"},
+		{"close": 1.0},
 		{"wait": 2.6},
 	])
 	if is_inside_tree():

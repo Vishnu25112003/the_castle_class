@@ -370,6 +370,7 @@ func _scene_3() -> void:
 		{"do": func(): Sounds.play(&"scratch")},
 		{"wait": 1.6},
 		{"say": "C2_S3_AWAKE", "by": &"kael"},
+		{"feel": &"fear"},
 		{"do": func():
 			player.shake()
 			create_tween().tween_property(camera, "around", 34.0, 9.0)
@@ -378,12 +379,16 @@ func _scene_3() -> void:
 		{"say": "C2_S3_WHO", "by": &"aran"},
 		{"say": "C2_S3_SLEEP", "by": &"kael", "pause": 1.6},
 		{"do": func(): model.act = &"kneel"},
+		{"feel": &"pain"},
 		{"tv": 0.9, "clarity": 0.18, "time": 2.6, "picture": Memories.tall_shape()},
+		{"feel": &"fear"},
 		{"wait": 1.0},
 		{"do": func():
 			player.shaking = 0.0
 			model.act = &""},
+		{"feel": &"angry"},
 		{"say": "C2_S3_ENEMY", "by": &"aran", "pause": 1.6},
+		{"feel": &"brave"},
 		{"wait": 2.4},
 		{"say": "C2_S3_FIND", "by": &"aran"},
 		{"do": func(): create_tween().tween_property(camera, "around", 0.0, 1.2)},
@@ -501,18 +506,22 @@ func _scene_4() -> void:
 		{"do": func():
 			model.act = &"lie"
 			player.shake()},
+		{"feel": &"fear"},
 		{"wait": 2.6},
+		{"feel": &"calm"},
 		{"do": func():
 			player.shaking = 0.0
 			warm.create_tween().tween_property(warm, "light_energy", 2.6, 1.2)},
 		{"tv": 0.55, "clarity": 0.35, "time": 3.2, "picture": Memories.sunny_day()},
+		{"feel": &"happy"},
 		{"memory": 2.0},
 		{"do": func(): model.act = &""},
 		{"wait": 1.0},
 		{"do": func():
 			warm.create_tween().tween_property(warm, "light_energy", 0.0, 1.6)
-			model.act = &"look"},  # He reaches out to the empty dark.
-		{"wait": 1.2},
+			model.act = &"reach"},  # He reaches out to the empty dark.
+		{"wait": 1.0},  # The smile stays for one second.
+		{"feel": &"sad"},
 		{"say": "C2_S4_SUN", "by": &"aran"},
 		{"do": func():
 			model.act = &""

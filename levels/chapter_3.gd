@@ -237,7 +237,9 @@ func _scene_5() -> void:
 			tall.rotation.y = 0.0
 			first.create_tween().tween_property(first, "position:x", 45.0, 5.5)},
 		{"wait": 3.0},
-		{"do": func(): model.act = &"kneel"},
+		{"do": func(): model.act = &"sit"},  # He slides down, and breathes out at last.
+		{"feel": &"asleep"},
+		{"do": Sounds.play.bind(&"breath", -12.0)},
 		{"wait": 2.2},
 		{"do": func(): model.act = &""},
 	])
@@ -713,11 +715,14 @@ func _scene_6(photo: Node3D) -> void:
 	await story.play("c3_scene_6", [
 		{"close": 1.0},
 		{"do": func(): model.act = &"look"},
+		{"feel": &"confused"},
 		{"wait": 2.0},
+		{"feel": &"pain"},
 		{"do": func(): model.act = &"kneel"},
 		{"tv": 0.85, "clarity": 0.45, "time": 4.5, "picture": Memories.shouting_girl()},
 		{"memory": 10.0},
-		{"do": func(): model.act = &"look"},
+		{"do": func(): model.act = &"care"},
+		{"feel": &"sad", "tears": true},
 		{"say": "C3_S6_HEAR", "by": &"aran", "pause": 1.6},
 		{"wait": 1.2},
 		{"do": func(): photo.visible = false},  # He folds it slowly, and keeps it.

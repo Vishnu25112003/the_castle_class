@@ -21,6 +21,8 @@ const FEELINGS := {
 
 var feeling := &"calm"
 var tears := false
+## Wet from a bad dream.
+var sweat := false
 ## Where the eyes look: x is up, and y is to his left.
 var gaze := Vector2.ZERO
 var blinks := true
@@ -34,6 +36,7 @@ var _pupils: Array[MeshInstance3D] = []
 var _brows: Array[MeshInstance3D] = []
 var _mouth: Array[MeshInstance3D] = []
 var _drops: Array[MeshInstance3D] = []
+var _sweat: Array[MeshInstance3D] = []
 var _now: Array = FEELINGS[&"calm"].duplicate()
 var _blink := randf() * 4.0
 var _glance := 0.0
@@ -115,6 +118,10 @@ func _build(skin: Color, hair: StringName, hair_color: Color) -> void:
 		var drop := ball(self, Vector3(0.012, 0.03, 0.012), Vector3(0.115, -0.04, side * 0.055), Color(0.75, 0.88, 1.0), 0.5)
 		drop.visible = false
 		_drops.append(drop)
+	for place: Vector3 in [Vector3(0.121, 0.078, 0.03), Vector3(0.123, 0.084, -0.022), Vector3(0.098, 0.0, 0.092), Vector3(0.1, -0.03, -0.09)]:
+		var wet := ball(self, Vector3(0.01, 0.017, 0.01), place, Color(0.8, 0.9, 1.0), 0.4)
+		wet.visible = false
+		_sweat.append(wet)
 	for i in 3:
 		_mouth.append(GreyBox.mesh(self, Vector3(0.012, 0.01, 0.024), Vector3(0.112, -0.085, (i - 1) * 0.02), Color(0.32, 0.12, 0.11)))
 	if hair == &"none":
@@ -156,6 +163,8 @@ func _process(delta: float) -> void:
 		_drops[i].visible = tears
 		if tears:
 			_drops[i].position.y = -0.02 - 0.1 * fmod(Time.get_ticks_msec() * 0.0006 + i * 0.45, 1.0)
+	for i in _sweat.size():
+		_sweat[i].visible = sweat
 	var wide: float = _now[4]
 	_talking -= delta
 	_shaking -= delta

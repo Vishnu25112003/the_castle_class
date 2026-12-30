@@ -115,8 +115,11 @@ func _scene_16() -> void:
 	player.facing = 1.0
 	await story.play("c10_scene_16", [
 		{"close": 0.55},
+		{"feel": &"sad"},
 		{"do": _look_at.bind(1.0)},
 		{"say": "C10_S16_DIES", "by": &"kael", "pause": 1.6},
+		{"do": func(): get_tree().call_group(&"face_kael", &"tremble", 1.8)},  # His lips shake.
+		{"wait": 1.0},
 		{"do": _look_at.bind(0.0)},
 		{"say": "C10_S16_ALIVE", "by": &"aran", "pause": 1.4},
 		{"do": _look_at.bind(1.0)},
@@ -124,7 +127,11 @@ func _scene_16() -> void:
 		{"do": _look_at.bind(0.0)},
 		{"say": "C10_S16_DELETE", "by": &"aran", "pause": 1.4},
 		{"do": _look_at.bind(1.0)},
-		{"wait": 3.2},
+		{"wait": 1.0},
+		{"feel": &"sad", "of": &"kael"},  # An old, tired man, for two seconds.
+		{"wait": 2.2},
+		{"feel": &"calm", "of": &"kael"},
+		{"wait": 0.6},
 		{"do": func():
 			_tv_eyes()
 			Sounds.play(&"buzz")},
@@ -1044,15 +1051,19 @@ func _scene_17() -> void:
 	add_child(layer)
 	await story.play("c10_scene_17", [
 		{"close": 0.6},
+		{"feel": &"sad"},
 		{"wait": 2.0},
-		{"do": move.bind(Vector3(239.9, 1.5, 0.75), 2.6)},
+		{"do": move.bind(Vector3(239.75, 0.95, 0.75), 2.6)},
 		{"wait": 3.0},
+		{"feel": &"pain", "of": &"kael", "tears": true},  # He cries like a child.
 		{"say": "C10_S17_ARJUN", "by": &"kael", "pause": 1.2},
-		{"do": func(): player.model.act = &"look"},
+		{"do": func(): player.model.act = &"care"},
 		{"say": "C10_S17_REST", "by": &"aran", "pause": 1.6},
 		{"wait": 1.6},
 		{"do": move.bind(Vector3(239.9, 9.0, 0.2), 4.0)},
-		{"wait": 4.0},
+		{"wait": 2.0},
+		{"feel": &"happy", "of": &"kael", "tears": true},  # At last his face becomes peaceful.
+		{"wait": 2.0},
 		{"close": 0.0},
 		{"do": func():
 			player.model.act = &""

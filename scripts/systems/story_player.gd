@@ -8,9 +8,12 @@ extends Node
 ##   {"wait": 2.0}
 ##   {"walk": true}                                     the player can or cannot walk
 ##   {"close": 1.0}                                     camera: 0 far, 1 near the face
+##   {"eye": 1.0}                                       camera: very close to his eyes
 ##   {"tv": 0.8, "clarity": 0.1, "time": 2.0, "picture": texture}
 ##   {"memory": 0.5}
 ##   {"learn": &"aran"}
+##   {"feel": &"sad", "tears": true}                    his face, until the next one or the end of the scene
+##   {"feel": &"sad", "of": &"kael"}                    the face of somebody else
 ##   {"do": Callable}                                   always runs, also when skipped
 
 signal finished(skipped: bool)
@@ -20,6 +23,7 @@ var skipped := false
 
 var _step_done := false
 var _whispers := 0
+var _felt := {}
 
 
 func _ready() -> void:
@@ -52,7 +56,11 @@ func play(id: String, steps: Array) -> void:
 	Hud.hide_tv()
 	Hud.allow_skip(false)
 	Sounds.stop_speaking()
+	for who: StringName in _felt.keys():
+		_feel(chapter, who, &"" if who == &"aran" else &"calm", false)
+	_felt.clear()
 	chapter.camera.close = 0.0
+	chapter.camera.eye = 0.0
 	chapter.player.control = true
 	Game.mark("seen", id)
 	playing = false
@@ -77,10 +85,14 @@ func _do(step: Dictionary, chapter: Chapter) -> void:
 		chapter.player.control = step["walk"]
 	elif step.has("close"):
 		chapter.camera.close = step["close"]
+	elif step.has("eye"):
+		chapter.camera.eye = step["eye"]
 	elif step.has("memory"):
 		Game.remember(step["memory"], step.get("stay", false))
 	elif step.has("learn"):
 		Game.learn_name(step["learn"])
+	elif step.has("feel"):
+		_feel(chapter, step.get("of", &"aran"), step["feel"], step.get("tears", false))
 	elif step.has("do"):
 		await step["do"].call()
 	elif skipped:
@@ -102,6 +114,17 @@ func _do(step: Dictionary, chapter: Chapter) -> void:
 		Hud.hide_tv()
 	elif step.has("wait"):
 		await _wait(step["wait"])
+
+
+func _feel(chapter: Chapter, who: StringName, what: StringName, tears: bool) -> void:
+	_felt[who] = true
+	if who == &"aran":
+		chapter.player.model.feeling = what
+		chapter.player.model.face.tears = tears
+		return
+	for face: Face in get_tree().get_nodes_in_group("face_" + who):
+		face.feeling = what
+		face.tears = tears
 
 
 ## The recorded voice decides the time. Without one, there is time to read slowly.

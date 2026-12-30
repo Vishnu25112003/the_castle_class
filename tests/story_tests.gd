@@ -486,6 +486,17 @@ func _menus() -> void:
 	loader._again([loader.TITLE, "", ""] as Array[String])
 	check(await until(func(): return not loader.busy, 200) and current_scene.name == "TitleScreen", "Main menu works")
 
+	# A call or another app while the game loads.
+	before = FileAccess.get_file_as_string(game.path)
+	check(game.continue_story() and loader.busy, "starts loading before the call")
+	for what: int in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED,
+			NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN]:
+		root.propagate_notification(what)
+		await wait(2)
+	check(await until(_ready_to_play), "loading finishes after returning")
+	check(not get_tree().paused and not loader.has_failed(), "and the game goes on")
+	check(FileAccess.get_file_as_string(game.path) == before, "leaving during loading keeps the save")
+
 	# Ten loads must not keep more and more memory.
 	var start := 0.0
 	for i in 10:

@@ -298,14 +298,17 @@ func _arjuns_room() -> void:
 func _scene_14() -> void:
 	await story.play("c9_scene_14", [
 		{"close": 0.7},
+		{"feel": &"angry"},
 		{"do": func():
 			player.facing = -1.0
 			player.model.act = &"look"
 			Sounds.play(&"song_box", -8.0)},
 		{"wait": 2.0},
 		{"tv": 0.6, "clarity": 1.0, "time": 5.0, "picture": Memories.happy_father()},
+		{"feel": &"surprise"},
 		{"wait": 1.6},
 		{"tv": 0.55, "clarity": 1.0, "time": 5.0, "picture": Memories.empty_bed()},
+		{"feel": &"sad"},
 		{"wait": 2.4},
 		{"say": "C9_S14", "by": &"aran"},
 		{"wait": 1.4},
@@ -625,6 +628,7 @@ func _look_at(title: String, x: float, action: Callable) -> Usable:
 func _scene_15() -> void:
 	await story.play("c9_scene_15", [
 		{"close": 0.55},
+		{"feel": &"happy"},
 		{"do": func():
 			player.facing = 1.0
 			player.model.act = &"stand"

@@ -1077,14 +1077,18 @@ func _scene_11() -> void:
 			bird.create_tween().tween_property(bird, "position:y", player.global_position.y + 1.05, 2.4).set_trans(Tween.TRANS_SINE)},
 		{"wait": 2.6},
 		{"do": func(): player.model.act = &"look"},  # The bird is in two hands.
+		{"feel": &"happy"},
 		{"tv": 0.55, "clarity": 0.85, "time": 2.6, "picture": Memories.nila()},
 		{"say": "C7_S11_DRAWING", "by": &"aran"},
 		{"tv": 0.45, "clarity": 0.9, "time": 2.0, "picture": Memories.nila()},
 		{"say": "C7_S11_NILA", "by": &"nila", "pause": 0.6},
+		{"feel": &"fear"},
 		{"wait": 1.6},
 		{"memory": 60.0},
+		{"feel": &"sad", "tears": true},
 		{"wait": 2.0},
 		{"say": "C7_S11_ARAN", "by": &"aran"},
+		{"feel": &"angry"},
 		{"wait": 1.8},
 	])
 	if is_inside_tree():

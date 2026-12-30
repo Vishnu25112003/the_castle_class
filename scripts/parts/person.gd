@@ -6,7 +6,8 @@ extends Node3D
 const SKIN := Color(0.66, 0.48, 0.36)
 const DARK := Color(0.07, 0.06, 0.06)
 
-## &"sit", &"lie" (on the back), &"hold" (both hands to a face), &"hips", &"tap" or empty.
+## &"sit", &"lie" (on the back), &"hold" (both hands to a face), &"hips", &"tap",
+## &"hands" (sits and looks at both hands) or empty.
 var act := &""
 ## Degrees: 0 looks right, 180 looks left, -90 looks at us.
 var look := 0.0
@@ -21,6 +22,7 @@ var tall := 1.0
 
 var _body := Node3D.new()
 var _arms: Array[Node3D] = []
+var _elbows: Array[Node3D] = []
 var _legs: Array[Node3D] = []
 var _goal := INF
 var _walk := 0.0
@@ -96,12 +98,12 @@ func _limb(parent: Node3D, joint: Vector3, size: Vector3, color: Color) -> Node3
 	pivot.position = joint
 	parent.add_child(pivot)
 	var thick := size.x * 0.5
+	if parent != self:
+		_elbows.append(PlayerModel.arm(pivot, size.y, thick, color, SKIN))
+		return pivot
 	SchoolThings.round_bar(pivot, Vector3(0, -size.y + 0.05, 0), Vector3.ZERO, thick * 0.78, color, thick * 1.05)
 	Face.ball(pivot, Vector3.ONE * thick * 2.1, Vector3.ZERO, color)
-	if parent == self:
-		Face.ball(pivot, Vector3(0.2, 0.09, 0.11), Vector3(0.035, -size.y + 0.045, 0), Color(0.08, 0.06, 0.05))
-	else:
-		Face.ball(pivot, Vector3(0.075, 0.1, 0.055), Vector3(0, -size.y + 0.02, 0), SKIN)
+	Face.ball(pivot, Vector3(0.2, 0.09, 0.11), Vector3(0.035, -size.y + 0.045, 0), Color(0.08, 0.06, 0.05))
 	return pivot
 
 
@@ -158,21 +160,33 @@ func _pose(pace: float, delta: float) -> void:
 	var tilt := 0.0
 	var drop := 0.0
 	var out := 0.0
+	var nod := 0.0
+	var bend := 0.12
+	var fold := 0.0
 	match act:
 		&"sit":
 			legs = Vector2(1.5, 1.5)
 			arms = Vector2(0.8, 0.8)
+			bend = 0.5
 			drop = -0.32
+		&"hands":
+			legs = Vector2(1.5, 1.5)
+			arms = Vector2(0.8, 0.7)
+			bend = 1.7
+			drop = -0.32
+			nod = -0.4
 		&"lie":
 			tilt = PI * 0.5
 			drop = 0.14
 		&"hold":
+			bend = 0.0
 			arms = Vector2(1.9, 1.9)  # On her knees beside him.
 			legs = Vector2(-1.45, -1.45)
 			drop = -0.4
 		&"hips":
-			arms = Vector2(-0.35, -0.35)
-			out = 0.75
+			arms = Vector2(-0.1, -0.1)
+			out = 0.8
+			fold = -1.75
 		&"tap":
 			arms = Vector2(0.0, 1.5)
 	if act == &"lie":
@@ -182,9 +196,12 @@ func _pose(pace: float, delta: float) -> void:
 	var soft := 1.0 - exp(-7.0 * delta)
 	rotation.y = lerp_angle(rotation.y, deg_to_rad(look), soft)
 	rotation.z = lerpf(rotation.z, tilt, soft)
+	head.rotation.z = lerpf(head.rotation.z, nod, soft)
 	for i in 2:
 		_arms[i].rotation.z = lerpf(_arms[i].rotation.z, arms[i], soft)
 		_arms[i].rotation.x = lerpf(_arms[i].rotation.x, (out if i == 0 else -out), soft)
+		_elbows[i].rotation.z = lerpf(_elbows[i].rotation.z, bend, soft)
+		_elbows[i].rotation.x = lerpf(_elbows[i].rotation.x, (fold if i == 0 else -fold), soft)
 		_legs[i].rotation.z = lerpf(_legs[i].rotation.z, legs[i], soft)
 		_legs[i].position.y = lerpf(_legs[i].position.y, 0.75 + drop, soft)
 	_body.position.y = lerpf(_body.position.y, 0.75 + drop, soft)
