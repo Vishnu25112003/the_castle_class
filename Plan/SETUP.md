@@ -30,6 +30,12 @@ sudo pacman -S git-lfs krita audacity
 git lfs install
 ```
 
+## Opening the backup copy
+
+Run `git lfs install` **before** `git clone`. Without it the copy has only small placeholder files, with no
+sounds and no pictures. If that happened: `git lfs install`, `git lfs pull`, then `git checkout .` and
+delete the `.godot` folder. Only then open the copy in Godot.
+
 ## Android and PC builds
 
 | Part | Owner's computer |
