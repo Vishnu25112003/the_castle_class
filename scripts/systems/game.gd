@@ -155,7 +155,7 @@ func silent_checkpoint() -> void:
 ## After every puzzle: slow fade, 2 to 3 seconds of dark, one heartbeat, next place.
 ## `prepare` runs in the dark, to load or change the next place.
 func big_checkpoint(place: Vector3, prepare := Callable()) -> void:
-	if busy or chapter == null:
+	if busy or Loader.busy or chapter == null:
 		return
 	busy = true
 	var here := chapter

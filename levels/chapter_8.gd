@@ -339,11 +339,12 @@ func _spider_and_lamp() -> void:
 	var attack := _attack(22, 71.5, HALL, "c8_p33", HorrorAttack.From.ABOVE, HorrorAttack.Ending.RISES, Creatures.spider(), 2.6)
 	attack.thread = true
 	var eye: TowerEye = get_node("Eye")
-	var dark := {"for": 0.0}
+	var dark := {"for": 0.0, "open": 0.0}
 	attack.warned.connect(func():
 		eye.active = true
 		eye.look(3.4))
 	# It is there when the lamp opens. After a long wait it comes in the dark.
+	# If the player leaves the lamp open, Aran closes it himself. Without this it would never come.
 	attack.waits_for = func() -> bool:
 		if not is_instance_valid(lamp):
 			return false
@@ -351,7 +352,11 @@ func _spider_and_lamp() -> void:
 		var step := get_physics_process_delta_time()
 		if closed:
 			dark["for"] += step
+			dark["open"] = 0.0
 			return dark["for"] < 11.0
+		dark["open"] += step
+		if dark["open"] > 6.0 and dark["for"] < 0.6:
+			lamp.set_open(false)
 		return dark["for"] < 0.6
 	attack.screamed.connect(func():
 		eye.active = false

@@ -123,6 +123,7 @@ func _ride(player: Player, delta: float) -> void:
 		set_physics_process(false)
 		_beast.visible = false
 		if slow:
+			_top_floor()
 			player.let_go()
 			reached_top.emit()
 		else:
@@ -130,7 +131,17 @@ func _ride(player: Player, delta: float) -> void:
 			too_fast.emit()
 
 
+## Now he can stand in the basket. Before this he would fall through it.
+func _top_floor() -> void:
+	GreyBox.barrier(self, Vector3(1.7, 0.1, 1.7), Vector3(0, rise + 0.02, 0))
+
+
 func show_done() -> void:
 	set_physics_process(false)
+	if not climber:  # It stays at the top.
+		_a.position.y = rise
+		_b.position.y = -rise
+		_top_floor()
+		return
 	_a.position.y = -6.0  # The basket fell with the beast.
 	_b.position.y = 14.0
