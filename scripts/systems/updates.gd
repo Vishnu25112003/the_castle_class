@@ -5,7 +5,7 @@ extends HTTPRequest
 
 signal found(version: int)
 
-const PLACE := "https://github.com/Vishnu25112003/the_castle_class/releases/latest/download/"
+const PLACE := "https://github.com/Vishnu25112003/the_castle_class/releases/"
 const FILE := "version.json"
 const APK := "the_castle_school.apk"
 
@@ -24,8 +24,13 @@ static func number(text: String) -> int:
 
 
 ## The browser of the phone downloads the app, and Android asks to install it.
-static func open() -> void:
-	OS.shell_open(place + APK)
+static func open(version: int) -> void:
+	OS.shell_open(apk(version))
+
+
+## The link of exactly this version. For a minute after a new release, "latest" can still give the old file.
+static func apk(version: int) -> String:
+	return place + "download/v%d/" % version + APK
 
 
 ## Without internet nothing happens, and the game goes on.
@@ -36,4 +41,4 @@ func look(than: int) -> void:
 		var newest := number(body.get_string_from_utf8()) if result == RESULT_SUCCESS and code == 200 else 0
 		if newest > than:
 			found.emit(newest))
-	request(place + FILE)
+	request(place + "latest/download/" + FILE)

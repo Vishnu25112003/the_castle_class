@@ -1,6 +1,6 @@
-# The Castle School: phone test (for later)
+# The Castle School: phone test
 
-**Status on 2026-12-29: not started. There is no test phone now.** Nothing on this page may be ticked before it was
+**Status on 2026-12-31: only a first look on phone 1. It is too slow, see [HANDOFF.md](../HANDOFF.md).** Nothing on this page may be ticked before it was
 tried on a real phone. The robot tests on the PC do not count here.
 The game may not be released on Android before this page is finished.
 
@@ -12,9 +12,9 @@ The game may not be released on Android before this page is finished.
 
 | | Phone 1 | Phone 2 | Phone 3 |
 |---|---|---|---|
-| Name | | | |
-| Android version | | | |
-| Memory | | | |
+| Name | vivo V2355 | | |
+| Android version | 16 | | |
+| Memory | 8 GB | | |
 
 ## Put the game on the phone
 

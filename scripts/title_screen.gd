@@ -63,7 +63,7 @@ func look_for_update(than: int) -> void:
 
 ## Asks once for each new version. After that, the button stays in the list.
 func _offer_update(version: int) -> void:
-	_button(_buttons, "UPDATE", Updates.open)
+	_button(_buttons, "UPDATE", Updates.open.bind(version))
 	if Settings.read("update_answered") == version or not _buttons.visible:
 		return
 	_words(_update, "UPDATE_QUESTION")
@@ -72,7 +72,7 @@ func _offer_update(version: int) -> void:
 		_update.visible = false
 		_ask(false)
 		if yes:
-			Updates.open()
+			Updates.open(version)
 	_button(_update, "UPDATE_NOW", answer.bind(true))
 	_button(_update, "UPDATE_LATER", answer.bind(false))
 	_buttons.visible = false

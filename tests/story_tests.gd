@@ -444,6 +444,7 @@ func _updates() -> void:
 	check(Updates.mine() == 0, "only the Android app looks for updates")
 	for bad: String in ["", "<html>", "[]", "{}", "{\"versionCode\": \"9\"}"]:
 		check(Updates.number(bad) == 0, "a wrong answer is no update", bad)
+	check(Updates.apk(9) == Updates.PLACE + "download/v9/the_castle_school.apk", "opens exactly the offered version", Updates.apk(9))
 	var server := TCPServer.new()
 	check(server.listen(0, "127.0.0.1") == OK, "the small server starts")
 	Updates.place = "http://127.0.0.1:%d/" % server.get_local_port()

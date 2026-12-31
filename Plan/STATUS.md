@@ -4,11 +4,11 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 
 | | |
 |---|---|
-| Last updated | 2026-12-30 |
+| Last updated | 2026-12-31 |
 | Current phase | Phase 22: Full testing by people. Everything a computer can build and test alone is done. Phases 1 to 21 are not closed: they wait for people and a phone |
-| Next task | The owner listens to the voices, and says which ones to change. Play the game on PC with [PLAYTEST.md](PLAYTEST.md), and later on a phone with [PHONE_TEST.md](PHONE_TEST.md). Decide the points in [RELEASE.md](RELEASE.md) |
+| Next task | Make the game fast enough on a phone: 14 pictures a second now, at least 30 needed. Everything else is in [HANDOFF.md](../HANDOFF.md) |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
-| Test phone | Team member chooses it at the start of Phase 2 |
+| Test phone | vivo V2355, Android 16, 8 GB |
 | Release date | No fixed date. As soon as possible |
 
 ## Phases
