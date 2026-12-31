@@ -1,11 +1,11 @@
 #!/bin/sh
 # Builds the Android test app with a new number. Phones that have the app then offer the new version.
 #   sh publish_apk.sh           builds build/android/the_castle_school.apk and version.json, and sends nothing
-#   sh publish_apk.sh --send    also puts both on the public page that the game reads (scripts/systems/updates.gd)
+#   sh publish_apk.sh --send    also puts both on the GitHub page that the game reads, which must be public (scripts/systems/updates.gd)
 # Always build on the same computer: Android takes an update only when it has the same key (~/.android/debug.keystore).
 set -e
 cd "$(dirname "$0")"
-page=Vishnu25112003/the-castle-school-app
+page=Vishnu25112003/the_castle_class
 apk=build/android/the_castle_school.apk
 number=$(($(date +%s) / 60))
 mkdir -p build/android

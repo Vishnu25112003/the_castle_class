@@ -5,7 +5,7 @@ extends HTTPRequest
 
 signal found(version: int)
 
-const PLACE := "https://github.com/Vishnu25112003/the-castle-school-app/releases/latest/download/"
+const PLACE := "https://github.com/Vishnu25112003/the_castle_class/releases/latest/download/"
 const FILE := "version.json"
 const APK := "the_castle_school.apk"
 

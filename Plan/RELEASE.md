@@ -79,7 +79,7 @@ The shop decides the real rating. It is a horror game, so do not list it as made
 The Android test app asks GitHub for a newer version when the title screen opens, like Notespace.
 
 - `sh publish_apk.sh` builds the APK with a new number. `sh publish_apk.sh --send` also puts it on the public page
-  `Vishnu25112003/the-castle-school-app`. The game's own repository stays private.
+  `Vishnu25112003/the_castle_class`, under Releases. Phones can read it only while that page is public.
 - Always build on the same computer, with the same key. Android refuses an update with another key.
 - **Take it out before a shop release.** Google Play does not allow an app that updates itself, and the privacy text
   above says that the game does not use the internet. In `export_presets.cfg`, remove `github_updates` and
