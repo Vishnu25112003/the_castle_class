@@ -25,8 +25,7 @@ func _ready() -> void:
 	theme = Style.theme()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var back := ColorRect.new()
-	back.color = Color(0.006, 0.009, 0.018)
+	var back := Style.backdrop()
 	add_child(back)
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if full:
@@ -111,12 +110,12 @@ func _open(group: String) -> void:
 			_slider("SUBTITLE_SIZE", "subtitle_size", 0.8, 1.6)
 			_switch("SUBTITLE_BACK", "subtitle_back")
 			_switch("SOUND_WORDS", "sound_words")
-			_label(_list, "SOUND_WORDS_HELP", 30)
+			_label(_list, "SOUND_WORDS_HELP", Style.SMALL)
 		"SET_COMFORT":
 			_switch("LESS_FLASHING", "less_flashing")
 			_switch("LESS_MOTION", "less_motion")
 			_switch("MORE_TIME", "more_time")
-			_label(_list, "MORE_TIME_HELP", 30)
+			_label(_list, "MORE_TIME_HELP", Style.SMALL)
 		"SET_KEYS":
 			for action in Settings.ACTIONS:
 				_key_row(action)
@@ -214,7 +213,7 @@ func _slider(words: String, key: String, low: float, high: float, step := 0.05) 
 ## A dark shape that can only just be seen at the right brightness.
 func _brightness() -> void:
 	_slider("BRIGHTNESS", "brightness", 0.6, 2.0)
-	_label(_list, "BRIGHTNESS_HELP", 30)
+	_label(_list, "BRIGHTNESS_HELP", Style.SMALL)
 	var dark := ColorRect.new()
 	dark.color = Color.BLACK
 	dark.custom_minimum_size = Vector2(300, 110)

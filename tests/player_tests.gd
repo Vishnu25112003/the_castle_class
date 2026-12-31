@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	var tests: Array[Callable] = [_moves, _jumps, _jump_back, _jump_back_edge, _crouch, _steps, _ledge,
+	var tests: Array[Callable] = [_moves, _jumps, _jump_back, _jump_back_edge, _crouch, _feet, _steps, _ledge,
 			_push, _pull_edge, _carry, _heavy, _climb, _swing, _abilities, _torch, _fall, _walls,
 			_touch, _room_book_to_desk, _room_gaps, _room_swing]
 	var part := 0
@@ -187,6 +187,43 @@ func _jump_back_edge() -> void:
 		await hold("jump_back", 40)
 		check(_player.is_on_floor() and _player.position.y > -0.05,
 				"never jumps over an edge from %s" % start, _player.position)
+
+
+## A shoe on the floor stays in its place, and no shoe goes into the floor.
+func _feet() -> void:
+	for keys: Array in [["move_right"], ["move_right", "run"], ["move_right", "crouch"], ["jump"]]:
+		await _world()
+		for key: String in keys:
+			Input.action_press(key)
+		if keys != ["jump"]:
+			await wait(36)
+		var low := INF
+		var slide := 0.0
+		var way := 0.0
+		var touches := 0
+		var before: Array[Vector3] = []
+		for i in 60:
+			await physics_frame
+			await get_tree().process_frame
+			var now: Array[Vector3] = []
+			for foot in _player.model._feet:
+				for x: float in [-0.08, 0.21]:  # Heel and toe.
+					now.append(foot.to_global(Vector3(x, -PlayerModel.ANKLE, 0)))
+			if _player.is_on_floor():
+				for k in 4:
+					low = minf(low, now[k].y - _player.global_position.y)
+					if before and maxf(now[k].y, before[k].y) - _player.global_position.y < 0.002:
+						touches += 1
+						slide += absf(now[k].x - before[k].x)
+						way += absf(_player.velocity.x) / 60.0
+			before = now
+		for key: String in keys:
+			Input.action_release(key)
+		print("  feet %s: lowest %.3f m, slides %.3f m while he goes %.3f m, %d touches" % [keys, low, slide, way, touches])
+		check(low > -0.015, "no shoe goes into the floor: %s" % [keys])
+		if keys == ["jump"]:  # He pulls his feet together when he lands.
+			continue
+		check(touches > 5 and slide < way * 0.1, "a shoe on the floor does not slide: %s" % [keys])
 
 
 func _crouch() -> void:

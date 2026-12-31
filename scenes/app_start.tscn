@@ -1,7 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/app_start.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/door_light_logo.gd" id="2"]
+[ext_resource type="Texture2D" path="res://ui/logo.png" id="2"]
+[ext_resource type="Shader" path="res://shaders/soft_edges.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="soft"]
+shader = ExtResource("3")
 
 [node name="AppStart" type="Control"]
 layout_mode = 3
@@ -18,9 +22,13 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Logo" type="Control" parent="."]
+[node name="Logo" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("2")
+mouse_filter = 2
+material = SubResource("soft")
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5

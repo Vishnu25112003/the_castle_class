@@ -13,8 +13,7 @@ const LAST := 10  ## What comes after has no name, so it is not in the list.
 func _ready() -> void:
 	theme = Style.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var back := ColorRect.new()
-	back.color = Color(0.006, 0.009, 0.018)
+	var back := Style.backdrop()
 	add_child(back)
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var column := VBoxContainer.new()
@@ -26,7 +25,7 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 14)
 	var help := Label.new()
 	help.text = "CHAPTERS_HELP"
-	help.add_theme_font_size_override("font_size", 30)
+	help.add_theme_font_size_override("font_size", Style.SMALL)
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.modulate.a = 0.7

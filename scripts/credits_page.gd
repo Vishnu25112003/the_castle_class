@@ -8,8 +8,9 @@ signal closed
 const PAGES := [
 	[["END_THE_END", 64]],
 	[["CREDITS_TITLE", 72]],
-	[["CREDITS_ENGINE", 46], ["CREDITS_ENGINE_BY", 30]],
-	[["CREDITS_VOICES", 46], ["CREDITS_VOICES_BY", 30]],
+	[["CREDITS_ENGINE", 46], ["CREDITS_ENGINE_BY", Style.SMALL]],
+	[["CREDITS_VOICES", 46], ["CREDITS_VOICES_BY", Style.SMALL]],
+	[["CREDITS_FONT", 46], ["CREDITS_FONT_BY", Style.SMALL]],
 	[["CREDITS_THANKS", 46]],
 ]
 const SHOWN := 3.4
@@ -30,6 +31,10 @@ func _ready() -> void:
 	black.color = Color.BLACK
 	add_child(black)
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if can_leave:  # After the story it stays black.
+		var back := Style.backdrop()
+		add_child(back)
+		back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_list)
 	_list.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_list.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -3,8 +3,6 @@ extends Control
 
 const TEST_ROOM := "res://levels/test_room.tscn"
 
-@onready var _logo: Control = $Logo
-
 var _buttons := VBoxContainer.new()
 var _question := VBoxContainer.new()
 var _message := Label.new()
@@ -16,19 +14,16 @@ func _ready() -> void:
 	Sounds.start_place(0)
 	var picture := CastlePicture.new()
 	add_child(picture)
-	move_child(picture, _logo.get_index())
-	_logo.anchor_bottom = 0.62
-	_logo.offset_bottom = 0.0
 	for list: VBoxContainer in [_buttons, _question]:
 		add_child(list)
-		list.anchor_left = 0.3
-		list.anchor_right = 0.7
-		list.anchor_top = 0.42
-		list.anchor_bottom = 0.97
+		list.anchor_left = 0.54  # Between the name and the door in the picture.
+		list.anchor_right = 0.8
+		list.anchor_top = 0.14
+		list.anchor_bottom = 0.9
 		list.alignment = BoxContainer.ALIGNMENT_CENTER
 		list.add_theme_constant_override("separation", 4)
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_message.add_theme_font_size_override("font_size", 32)
+	_message.add_theme_font_size_override("font_size", Style.SMALL)
 	add_child(_message)
 	_message.anchor_right = 1.0
 	_message.anchor_top = 0.05
@@ -52,6 +47,7 @@ func _ready() -> void:
 	var words := Label.new()
 	words.text = "NEW_STORY_QUESTION"
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_question.add_child(words)
 	_button(_question, "KEEP_STORY", _ask.bind(false))
 	_button(_question, "START_AGAIN", Game.new_story)

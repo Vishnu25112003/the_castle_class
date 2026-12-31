@@ -42,7 +42,7 @@ func _ready() -> void:
 	_list.add_child(title)
 	var place := Label.new()
 	place.text = Game.chapters[int(Game.now["chapter"])]["title"]
-	place.add_theme_font_size_override("font_size", 28)
+	place.add_theme_font_size_override("font_size", Style.SMALL)
 	place.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	place.modulate.a = 0.6
 	_list.add_child(place)
