@@ -1,5 +1,6 @@
 .godot/
 /build/
+/version.json
 *.keystore
 *.jks
 export_credentials.cfg

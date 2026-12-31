@@ -515,6 +515,7 @@ func _door_puzzle() -> void:
 	puzzle.handle = SwingRope.new()
 	puzzle.handle.name = "KeyHandle"
 	puzzle.handle.length = 1.3
+	puzzle.handle.tail = 0.0
 	puzzle.handle.position = Vector3(71.7, 40.0, -1.0)  # Out of reach until the key is in.
 	puzzle.handle.visible = false
 	add_child(puzzle.handle)

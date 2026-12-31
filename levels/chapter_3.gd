@@ -276,6 +276,9 @@ func _drop_and_run() -> void:
 	var ladder := Climbable.new()
 	ladder.name = "Ladder"
 	ladder.height = 4.5
+	ladder.depth = 0.09
+	ladder.first_bar = 0.4
+	ladder.bar_space = 0.45
 	ladder.top_exit = Vector3(0, 3.6, -0.9)
 	ladder.position = Vector3(36.3, F, 0.25)
 	add_child(ladder)

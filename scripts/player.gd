@@ -183,6 +183,9 @@ func is_waking() -> bool:
 	return _waking > 0.0
 
 
+## Where the side and the top of the block are that he pushes, seen from his feet.
+var block_face := 0.4
+var block_top := 1.0
 var _stride := 0.0
 var _falling := 0.0
 
@@ -524,6 +527,12 @@ func _use_grab() -> bool:
 		add_collision_exception_with(block)
 		block.add_collision_exception_with(self)
 		velocity = Vector3.ZERO
+		var chest := global_position + Vector3.UP * 0.4
+		var side := _ray(chest, Vector3(block.global_position.x, chest.y, chest.z))
+		block_face = absf(side.position.x - chest.x) if side else 0.4
+		var above := global_position + Vector3((block_face + 0.05) * facing, 1.6, 0.0)
+		var top := _ray(above, above + Vector3.DOWN * 1.6)
+		block_top = top.position.y - global_position.y if top else 0.5
 		_enter(State.PUSH)
 		return true
 	return false
@@ -567,7 +576,7 @@ func _stop_pushing() -> void:
 
 func _carry_object() -> void:
 	if carried:
-		carried.global_position = global_position + Vector3(0.38 * facing, 0.6 if crouching else 0.95, 0.0)
+		carried.global_position = global_position + Vector3(maxf(0.42, carried.reach + 0.2) * facing, 0.6 if crouching else 0.85, 0.0)
 		carried.global_rotation = Vector3.ZERO
 
 
@@ -595,6 +604,19 @@ func _enter(next: State) -> void:
 
 func state_time() -> float:
 	return _state_time
+
+
+## What he holds on to: a ladder, a rope or a block. Only for his arms and legs.
+func held_thing() -> Node3D:
+	return _climb if _climb else _swing if _swing else _block
+
+
+func ledge() -> Vector3:
+	return _ledge_to
+
+
+func ledge_part() -> float:
+	return clampf(_state_time / _ledge_time, 0.0, 1.0)
 
 
 func _remember_safe_place() -> void:

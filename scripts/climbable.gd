@@ -5,6 +5,10 @@ extends Area3D
 @export var height := 4.0
 ## Where Aran steps off at the top, measured from the origin.
 @export var top_exit := Vector3(0.0, 4.0, -0.8)
+## For his hands and feet: how far the bars are behind the origin, the height of the first bar, and the space between bars.
+@export var depth := 0.0
+@export var first_bar := 0.35
+@export var bar_space := 0.4
 
 
 func _ready() -> void:

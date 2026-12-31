@@ -10,6 +10,8 @@ const PUMP := 2.6
 const MAX_ANGLE := 1.15
 
 @export var length := 4.0
+## The rope goes on below his hands.
+@export var tail := 0.6
 
 var angle := 0.0
 var angular_speed := 0.0
@@ -31,11 +33,11 @@ func _ready() -> void:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = 0.05
 	mesh.bottom_radius = 0.05
-	mesh.height = length
+	mesh.height = length + tail
 	var visual := MeshInstance3D.new()
 	visual.mesh = mesh
 	visual.material_override = GreyBox.material(Color(0.5, 0.44, 0.34), 0.05)
-	visual.position.y = -length * 0.5
+	visual.position.y = -(length + tail) * 0.5
 	_pivot.add_child(visual)
 
 	_grip.collision_layer = Layers.TRIGGER

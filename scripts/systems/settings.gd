@@ -24,6 +24,7 @@ const DEFAULTS := {
 	"touch_size": 1.0,
 	"touch_side": 0.0,
 	"touch_high": 0.0,
+	"update_answered": 0,  # The new version that the player was already asked about.
 	"keys": {},  # Only what the player changed: {"jump": {"key": 32, "pad": 0}}
 }
 ## The actions a player may change. Pause always keeps its own key.

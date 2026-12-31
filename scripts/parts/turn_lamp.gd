@@ -27,6 +27,7 @@ func _ready() -> void:
 	var ladder := Climbable.new()
 	ladder.name = "Ladder"
 	ladder.height = TOP + 0.9
+	ladder.depth = 0.2
 	ladder.top_exit = Vector3(0.9, TOP, -0.2)
 	ladder.position = Vector3(-1.1, 0, -1.7)
 	add_child(ladder)

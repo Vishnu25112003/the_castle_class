@@ -29,7 +29,7 @@ func _run() -> void:
 	settings = root.get_node("Settings")
 	game.chapters = {1: {"scene": "res://levels/test_chapter.tscn", "title": "TEST_CHAPTER", "help": "HELP_CROUCH"}}
 	var groups := {"saves": _saves, "checkpoints": _checkpoints, "attacks": _attacks,
-			"scenes": _scenes, "menus": _menus, "buttons": _buttons_only, "layout": _layout}
+			"scenes": _scenes, "menus": _menus, "updates": _updates, "buttons": _buttons_only, "layout": _layout}
 	var chosen := OS.get_cmdline_user_args()
 	for group: String in groups:
 		if chosen.is_empty() or group in chosen:
@@ -437,6 +437,34 @@ func _title() -> void:
 	loader.go(loader.TITLE)
 	await until(func(): return not loader.busy)
 	await wait(3)
+
+
+## A small server on this computer plays GitHub.
+func _updates() -> void:
+	check(Updates.mine() == 0, "only the Android app looks for updates")
+	for bad: String in ["", "<html>", "[]", "{}", "{\"versionCode\": \"9\"}"]:
+		check(Updates.number(bad) == 0, "a wrong answer is no update", bad)
+	var server := TCPServer.new()
+	check(server.listen(0, "127.0.0.1") == OK, "the small server starts")
+	Updates.place = "http://127.0.0.1:%d/" % server.get_local_port()
+	for each: Array in [[7, 200, false, false], [8, 404, false, false], [8, 200, true, true], [8, 200, true, false], [9, 200, true, true]]:
+		await _title()
+		current_scene.look_for_update(7)
+		check(await until(server.is_connection_available, 300), "the game asks")
+		var line := server.take_connection()
+		var body := "{ \"versionCode\": %d }" % each[0]
+		await wait(5)
+		line.poll()
+		line.put_data(("HTTP/1.1 %d X\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s" % [each[1], body.length(), body]).to_utf8_buffer())
+		await until(func(): return current_scene._buttons.has_node("Update"), 60)
+		check(current_scene._buttons.has_node("Update") == each[2], "a button for the new version", each)
+		check((_shown("UpdateNow") != null) == each[3], "asks once for each version", each)
+		if each[3]:
+			check(_shown("StartStory") == null, "the question stands alone")
+			_shown("UpdateLater").pressed.emit()
+			await wait(2)
+			check(_shown("StartStory") != null and _shown("UpdateNow") == null, "Later goes back to the menu")
+	Updates.place = Updates.PLACE
 
 
 func _menus() -> void:

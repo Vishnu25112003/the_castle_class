@@ -542,10 +542,11 @@ func _radio_puzzle() -> void:
 	var steps := Climbable.new()
 	steps.name = "SlideLadder"
 	steps.height = 5.1
+	steps.depth = 0.2
 	steps.top_exit = Vector3(0.9, 4.2, -0.1)
 	steps.position = Vector3(125.9, 0, BACK + 0.9)
 	add_child(steps)
-	for i in 10:
+	for i in 13:  # Also above the floor at the top, for his hands.
 		GreyBox.mesh(self, Vector3(0.44, 0.05, 0.05), Vector3(125.9, 0.35 + i * 0.4, BACK + 0.7), IRON, 0.12)
 	add_light("c5_slide", Vector3(127.7, 5.1, BACK + 0.8))
 	_part("Battery", Vector3(128.2, 0.2, -1.4), Vector3(0.3, 0.36, 0.3), Color(0.75, 0.55, 0.15))
@@ -557,10 +558,11 @@ func _radio_puzzle() -> void:
 	var frame := Climbable.new()
 	frame.name = "Frame"
 	frame.height = 5.5
+	frame.depth = 0.2
 	frame.top_exit = Vector3(0.9, 4.6, -0.1)
 	frame.position = Vector3(163.8, 0, BACK + 0.9)
 	add_child(frame)
-	for i in 11:
+	for i in 14:
 		GreyBox.mesh(self, Vector3(0.5, 0.05, 0.05), Vector3(163.8, 0.35 + i * 0.4, BACK + 0.7), Color(0.6, 0.3, 0.15), 0.12)
 	for x: float in [164.5, 166.4]:
 		GreyBox.mesh(self, Vector3(0.1, 4.6, 0.1), Vector3(x, 2.3, BACK + 1.3), IRON)

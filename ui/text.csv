@@ -4,6 +4,10 @@ CONTINUE_STORY,Continue Story
 NEW_STORY,New Story
 NEW_STORY_QUESTION,Start a new story? Your saved story will be replaced.
 KEEP_STORY,Keep my story
+UPDATE,New update
+UPDATE_QUESTION,A new version of the game is ready. Download it?
+UPDATE_NOW,Update
+UPDATE_LATER,Later
 START_AGAIN,Start again
 SETTINGS,Settings
 QUIT,Quit

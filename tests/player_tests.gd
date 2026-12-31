@@ -226,6 +226,17 @@ func _feet() -> void:
 		check(touches > 5 and slide < way * 0.1, "a shoe on the floor does not slide: %s" % [keys])
 
 
+## His hands really touch what they hold, for some time.
+func _hands(what: String, frames := 40) -> void:
+	await wait(12)
+	var worst := 0.0
+	for i in frames:
+		await physics_frame
+		worst = maxf(worst, _player.model.hand_gap())
+	print("  hands on the %s: %.3f m away at most" % [what, worst])
+	check(worst < 0.08, "his hands hold the %s" % what, worst)
+
+
 func _crouch() -> void:
 	await _world()
 	GreyBox.solid(_room, Vector3(2, 1, 4), Vector3(2, 2.15, 0))
@@ -280,6 +291,7 @@ func _push() -> void:
 	Input.action_press("grab")
 	await wait(3)
 	check(_player.state == Player.State.PUSH, "holds the block")
+	await _hands("block", 5)
 	await hold("move_right", 60)
 	check(block.position.x > 1.9, "pushes", block.position.x)
 	var x := block.position.x
@@ -324,6 +336,7 @@ func _carry() -> void:
 	await wait(10)
 	await hold("grab", 3)
 	check(_player.carried == thing, "picks up")
+	await _hands("carried thing", 5)
 	await hold("move_right", 40)
 	check(thing.global_position.distance_to(_player.global_position) < 1.2, "carries")
 	await wait(20)
@@ -366,6 +379,7 @@ func _climb() -> void:
 	await wait(5)
 	Input.action_press("move_away")
 	check(await until(func(): return _player.state == Player.State.CLIMB, 60), "takes the ladder")
+	await _hands("ladder")
 	var up: bool = await until(func(): return _player.position.y > 3.95 and _player.is_on_floor(), 300)
 	check(up, "steps off at the top", _player.position)
 	_clear_buttons()
@@ -403,6 +417,7 @@ func _swing() -> void:
 		await physics_frame
 		highest = maxf(highest, rope.angle)
 	check(highest > 0.6, "swings higher with his weight", highest)
+	await _hands("rope")
 	await until(func(): return rope.angle > 0.2 and rope.angular_speed > 0.8)
 	await hold("jump", 2)
 	check(_player.state == Player.State.NORMAL and _player.velocity.x > 2.0 and not told[0],

@@ -5,6 +5,7 @@ const TEST_ROOM := "res://levels/test_room.tscn"
 
 var _buttons := VBoxContainer.new()
 var _question := VBoxContainer.new()
+var _update := VBoxContainer.new()
 var _message := Label.new()
 var _page: Control
 
@@ -14,7 +15,7 @@ func _ready() -> void:
 	Sounds.start_place(0)
 	var picture := CastlePicture.new()
 	add_child(picture)
-	for list: VBoxContainer in [_buttons, _question]:
+	for list: VBoxContainer in [_buttons, _question, _update]:
 		add_child(list)
 		list.anchor_left = 0.54  # Between the name and the door in the picture.
 		list.anchor_right = 0.8
@@ -44,14 +45,47 @@ func _ready() -> void:
 	if OS.is_debug_build():  # Never in the released game.
 		_button(_buttons, "Test room", func(): Loader.go(TEST_ROOM))
 
-	var words := Label.new()
-	words.text = "NEW_STORY_QUESTION"
-	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_question.add_child(words)
+	_words(_question, "NEW_STORY_QUESTION")
 	_button(_question, "KEEP_STORY", _ask.bind(false))
 	_button(_question, "START_AGAIN", Game.new_story)
+	_update.visible = false
 	_ask(false)
+	if Updates.mine() > 0:
+		look_for_update(Updates.mine())
+
+
+func look_for_update(than: int) -> void:
+	var updates := Updates.new()
+	add_child(updates)
+	updates.found.connect(_offer_update)
+	updates.look(than)
+
+
+## Asks once for each new version. After that, the button stays in the list.
+func _offer_update(version: int) -> void:
+	_button(_buttons, "UPDATE", Updates.open)
+	if Settings.read("update_answered") == version or not _buttons.visible:
+		return
+	_words(_update, "UPDATE_QUESTION")
+	var answer := func(yes: bool):
+		Settings.write("update_answered", version)
+		_update.visible = false
+		_ask(false)
+		if yes:
+			Updates.open()
+	_button(_update, "UPDATE_NOW", answer.bind(true))
+	_button(_update, "UPDATE_LATER", answer.bind(false))
+	_buttons.visible = false
+	_update.visible = true
+	(_update.get_child(1) as Button).grab_focus()
+
+
+func _words(list: Control, text: String) -> void:
+	var words := Label.new()
+	words.text = text
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(words)
 
 
 func _button(list: Control, words: String, action: Callable) -> void:

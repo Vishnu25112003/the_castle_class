@@ -127,6 +127,7 @@ func _climbable(place: Vector3, height: float, exit: Vector3, width: float) -> v
 	var climb := Climbable.new()
 	climb.position = place
 	climb.height = height
+	climb.first_bar = 0.3
 	climb.top_exit = exit
 	add_child(climb)
 	var color := Color(0.5, 0.42, 0.3)

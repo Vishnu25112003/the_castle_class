@@ -288,6 +288,7 @@ func _clock_puzzle() -> void:
 	var pipe := Climbable.new()
 	pipe.name = "Pipe"
 	pipe.height = ledge + 0.9
+	pipe.depth = 0.45
 	pipe.top_exit = Vector3(0.9, ledge, -0.2)
 	pipe.position = Vector3(CLOCK.x - 5.4, 0, BACK + 0.8)
 	add_child(pipe)
