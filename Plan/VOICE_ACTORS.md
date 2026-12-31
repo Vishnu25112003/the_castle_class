@@ -30,7 +30,7 @@ replaces the computer voice.
 `python3 art_source/make_voice_parts.py` makes these files in `build/voice_parts`.
 Send a file only after the actor is chosen and has promised silence. The boy's file and the mother's file tell the ending.
 
-An adult who sounds 16 is easier for the boy. An actor under 18 needs written permission from a parent.
+An adult who sounds 13 is easier for the boy. An actor under 18 needs written permission from a parent.
 
 ## Message to actors (tells nothing important)
 
@@ -38,7 +38,7 @@ An adult who sounds 16 is easier for the boy. An actor under 18 needs written pe
 > for real voices, in clear and simple English. No blood, no bad language.
 >
 > **Parts**
-> 1. **The boy, about 16** (84 short lines). Young, a little shy, afraid at first and stronger later.
+> 1. **The boy, about 13** (84 short lines). Young, a little shy, afraid at first and stronger later.
 >    *"Hello? Is anybody here? Who am I? What is my name?"*
 > 2. **The voice, a man** (22 lines). Deep, slow, soft and cold. Never shouts. A few warm lines too.
 >    *"Do not walk. Do not think. Sleep, and forget."*

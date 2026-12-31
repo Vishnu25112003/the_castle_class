@@ -12,7 +12,7 @@ All 147 spoken lines of the game, one list for each actor. Made from `ui/text.cs
 
 ## Aran (84 lines)
 
-A real 16-year-old. Young, light, a little shy. Shakes when afraid, stronger later.
+A real 13-year-old. Young, light, a little shy. Shakes when afraid, stronger later.
 
 | File | Line | Note |
 |---|---|---|

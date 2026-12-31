@@ -59,7 +59,7 @@ The settings menu has a brightness control, because every phone and screen is di
 
 ## The people in the story
 
-**Aran** is 16 years old. He is thin, quiet and clever. He wears a white school shirt, dark trousers and a red scarf, so we can always see him in the dark. He loves repairing old radios and TVs. He is not strong. He wins because he thinks. Until he remembers his name, the screen calls him “Boy”.
+**Aran** is 13 years old. He is thin, quiet and clever. He wears a white school shirt, dark trousers and a red scarf, so we can always see him in the dark. He loves repairing old radios and TVs. He is not strong. He wins because he thinks. Until he remembers his name, the screen calls him “Boy”.
 
 **Mr. Kael** is Aran’s science teacher and the enemy. He is tall, with a long grey coat and round glasses that shine white. He speaks softly and never shouts. He calls the boy “Arjun”. For the first half of the game we only hear his voice.
 
@@ -224,7 +224,7 @@ Every voice must sound like a real person with real feelings. Do not use a flat 
 
 | Character | How the voice sounds | Example line |
 | --- | --- | --- |
-| Aran | A real 16-year-old student. Young, light and a little shy. It shakes when he is afraid and becomes stronger as the game continues | “Who am I? What is my name?” |
+| Aran | A real 13-year-old student. Young, light and a little shy. It shakes when he is afraid and becomes stronger as the game continues | “Who am I? What is my name?” |
 | Mr. Kael, as the enemy | Deep, slow and cold. Very close to the ear, with a soft second whisper under it. He never shouts | “You are awake too early, Arjun.” |
 | Mr. Kael, in the old memories | The same man, but warm and kind, with no horror sound | “Very good, Aran.” |
 | Tara | A young woman. Strong and warm, and often close to tears | “I will never stop!” |

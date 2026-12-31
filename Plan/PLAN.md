@@ -912,7 +912,7 @@ It is not a demo release.
 - [x] Decided by the owner on 2026-12-29: no actors, a free and realistic computer voice. See [VOICE_ACTORS.md](VOICE_ACTORS.md)
 - [ ] Owner has listened to the voices and says yes
 - [ ] Real voices for Aran, Mr. Kael (enemy and kind), Tara, Nila, False Tara, Mother and the Teacher on TV. No flat computer voice
-- [ ] Aran sounds like a real 16-year-old, and becomes stronger during the game
+- [ ] Aran sounds like a real 13-year-old, and becomes stronger during the game
 - [ ] Mr. Kael always soft, never shouting, with a low whisper under his enemy voice
 - [ ] Keep breathing, swallowing and pauses. Every word is clear
 - [x] Echo in big halls, close sound in small places

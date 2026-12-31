@@ -117,7 +117,7 @@ WARDEN = {
 }
 # file, name for the actor, who it is, directions
 PARTS = [
-    ("1_the_boy", "The boy, Aran", "A real 16-year-old student. Young, light and a little shy. The voice shakes when he is afraid, and becomes stronger during the story.", BOY),
+    ("1_the_boy", "The boy, Aran", "A real 13-year-old student. Young, light and a little shy. The voice shakes when he is afraid, and becomes stronger during the story.", BOY),
     ("2_mr_kael", "Mr. Kael", "Deep, slow and cold, very close to the ear. He never shouts. In a few old memories he is the same man, but warm and kind.", KAEL),
     ("3_the_sister", "Tara, the sister, and the false voice", "A young woman. Strong and warm, often close to tears. The false voice is her voice too, but too perfect, and always with the same tone.", SISTER),
     ("4_the_warden", "The Warden", "A giant who counts the beds all night. A deep, tired, sleepy voice.", WARDEN),
