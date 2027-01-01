@@ -34,7 +34,7 @@ An adult who sounds 13 is easier for the boy. An actor under 18 needs written pe
 
 ## Message to actors (tells nothing important)
 
-> Hello! We are making **The Castle School**, a dark story and puzzle game for phones and PC. We are looking
+> Hello! We are making **The Castle School**, a dark story and puzzle game for phones. We are looking
 > for real voices, in clear and simple English. No blood, no bad language.
 >
 > **Parts**

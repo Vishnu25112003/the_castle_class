@@ -24,7 +24,7 @@ static func dress(for_chapter: Chapter) -> void:
 func _look(back: float, front: float) -> void:
 	_taken.clear()
 	for thing: VisualInstance3D in chapter.find_children("*", "VisualInstance3D", true, false):
-		if thing is Light3D or is_ancestor_of(thing) or not (thing is MeshInstance3D or thing is Label3D or thing is SpriteBase3D):
+		if thing is Light3D or thing.has_meta(&"piece") or is_ancestor_of(thing) or not (thing is MeshInstance3D or thing is Label3D or thing is SpriteBase3D):
 			continue
 		var box: AABB = thing.global_transform * thing.get_aabb()
 		if box.position.z > front or box.end.z < back - 0.1 or box.size.x > 7.0 and box.size.y > 5.0:

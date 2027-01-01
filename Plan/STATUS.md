@@ -4,7 +4,7 @@ Update this after every work session. Rules are in [CONTROL.md](CONTROL.md), tas
 
 | | |
 |---|---|
-| Last updated | 2026-12-31 |
+| Last updated | 2027-01-01 |
 | Current phase | Phase 22: Full testing by people. Everything a computer can build and test alone is done. Phases 1 to 21 are not closed: they wait for people and a phone |
 | Next task | Make the game fast enough on a phone: 14 pictures a second now, at least 30 needed. Everything else is in [HANDOFF.md](../HANDOFF.md) |
 | Story document | [The Castle School](story/The%20Castle%20School%20game%20story.md) |
@@ -92,7 +92,7 @@ One row each time a phase is closed.
 
 | What | Why | Who can fix it | Since |
 |---|---|---|---|
-| All phone tests, collected in [PHONE_TEST.md](PHONE_TEST.md) | There is no test phone now | Team member | 2026-12-26 |
+| All phone tests, collected in [PHONE_TEST.md](PHONE_TEST.md) | A test phone is there since 2026-12-31, but the game is too slow on it | Team member | 2026-12-26 |
 | Mobile renderer on the building PC | `vulkan-intel` is not installed, so Godot uses OpenGL instead | Team member, needs the password | 2026-12-26 |
 
 ## Decisions
@@ -100,7 +100,8 @@ One row each time a phase is closed.
 | Decision | Date |
 |---|---|
 | 2.5D story game in Godot | 2026-12-26 |
-| Android and PC. iOS skipped because it needs a Mac and a paid Apple account | 2026-12-26 |
+| Android only, no PC version. The owner decided this. It replaces "Android and PC". The PC is used only to build and test | 2027-01-01 |
+| iOS skipped because it needs a Mac and a paid Apple account | 2026-12-26 |
 | The owner makes the plan. One team member builds the game | 2026-12-26 |
 | Go through all the phases without asking between them. Public release, money and accounts still need the owner | 2026-12-28 |
 | Build the next phases one after another without waiting. Tests that need people or a phone are done later, and stay open here | 2026-12-26 |
@@ -134,6 +135,7 @@ Newest first.
 
 | Date | What was done | Tested on | Next |
 |---|---|---|---|
+| 2027-01-01 | **Android only:** the Windows and Linux build settings and the PC tasks are out. **Speed:** new "Speed test" button in test builds (`levels/speed_test.gd`). It turns one thing off at a time and measures it, and never touches the story save. `sh publish_apk.sh --beside` builds it as a separate app. On the phone the lights cost the most, see [HANDOFF.md](../HANDOFF.md). Very wide floors and walls are now drawn in pieces of about 6 m, so that each has only the lamps near it. Chapter 1 had one floor of 94 m and one wall of 76 m | Speed test on the phone before the pieces. With the pieces: all 54 test groups on PC (7,176 checks), and the first room looks the same. **Not measured on the phone yet: nobody knows if the pieces help** | Run the speed test on the phone again |
 | 2026-12-30 | Phases 18 and 22, the part a computer can do. **Long tests** (`sh tests/run_long.sh`): the game is closed and opened again at every checkpoint, every attack catches him first and then he escapes, every scene is watched and skipped, calm settings, three complete runs. Fixed: the spider of Attack 22 never came if the lamp stayed open, so the player was stuck; Aran fell through Sam's lift basket in Chapter 10. **Scenes:** faces follow the "Acting" parts, with tears and sweat; near scenes show his face; Scenes 1 and 22 begin very close to his eyes; arms can bend. New test: leaving and returning while the game loads. To check: in Scene 22 he touches the bed and his face, but not the wall, because the wall is too far from the bed. Mr. Kael's reflection in Scene 9 is mostly his glasses, and he is small in Scene 17 | `run_all.sh` and `run_long.sh` passed. New Linux and Windows builds, and the robot finished both, on Linux without picture or sound. Pictures of Scenes 1, 2, 4, 7, 8, 9, 17, 18 and 22 were looked at on PC; the changed faces of the other scenes were not. No new Android build. One failure not explained: Chapter 10, checkpoint 5 did not open in 1 run, and 30 more runs passed. The GitHub backup (now private) was opened as a new copy, and all 11 chapters passed from it. It needs `git lfs install` first, see SETUP.md | The owner plays the game and looks at the scenes |
 | 2026-12-30 | Phase 19, second round of voices: 33 lines have a new recording. Aran's first three frightened lines are nearer to his normal voice. The 41 lines made with the small voice model were made again with the large one: 30 new ones are used, and 11 old ones stayed because they fit the person better. New check `sh tests/run_build.sh FILE`: the robot plays all 11 chapters from a finished PC build | All 53 test groups pass. New Android, Linux and Windows builds. The robot finishes the Linux and the Windows build, on Linux, without picture or sound. The words were checked by a listening program; no person has judged the feeling yet | The owner listens to the voices |
 | 2026-12-29 | Phase 19, voices: all 147 lines are spoken in the game. 146 with Qwen3-TTS on our own PC (three tries for each line, the best one chosen), and the "Shhh" made from sound. One designed voice for each person, in 18 moods; False Tara and the kind Mr. Kael use the same voices as the real ones; radio noise, a second whisper under Mr. Kael, a deeper Warden. The first 105 lines were made with the large model, the others with the small one, because the PC had too little memory. Fixed: False Tara's scream and "I will remember" had no voice, "Twelve" was cut, and the words of a short line could disappear too early. New page [PHONE_TEST.md](PHONE_TEST.md) | A second program heard the right words in all 146 lines, with small differences in 4 of them ("100", "I'm coming", and "Aran" as "Iran" two times). All 53 test groups passed with the voices; after the last small fixes Chapters 7, 8, 9 and the menus passed again. No person has judged the feeling of the voices yet | The owner listens |

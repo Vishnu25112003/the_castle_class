@@ -2,6 +2,7 @@ extends Control
 ## The title screen. Continue Story comes first when there is a save.
 
 const TEST_ROOM := "res://levels/test_room.tscn"
+const SPEED_TEST := "res://levels/speed_test.tscn"
 
 var _buttons := VBoxContainer.new()
 var _question := VBoxContainer.new()
@@ -44,6 +45,7 @@ func _ready() -> void:
 	_button(_buttons, "QUIT", get_tree().quit)
 	if OS.is_debug_build():  # Never in the released game.
 		_button(_buttons, "Test room", func(): Loader.go(TEST_ROOM))
+		_button(_buttons, "Speed test", func(): Loader.go(SPEED_TEST))
 
 	_words(_question, "NEW_STORY_QUESTION")
 	_button(_question, "KEEP_STORY", _ask.bind(false))

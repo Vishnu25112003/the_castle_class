@@ -8,6 +8,11 @@ const FURNITURE := Color(0.42, 0.38, 0.34)
 const EDGE := Color(0.2, 0.27, 0.38)
 ## One picture covers this many metres.
 const METERS := {&"stone": 5.0, &"wood": 2.4, &"paint": 2.6}
+## A phone calculates every lamp that touches a shape for all of its pixels. So the look of a solid that is
+## wider than WIDE is made of pieces, and each has only the lamps near it.
+const WIDE := 14.0
+const PIECE := 6.0
+const LAP := 0.05  # Longer than a soft edge, so no line is seen where two pieces meet.
 
 ## Real life has clean walls, with no cracks. Every chapter sets this when it starts.
 static var clean := false
@@ -135,7 +140,25 @@ static func fill(body: Node3D, size: Vector3, color: Color) -> void:
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	body.add_child(collider)
-	mesh(body, size, Vector3.ZERO, color)
+	var look := mesh(body, size, Vector3.ZERO, color)
+	if size.x > WIDE:
+		_cut(look, size)
+
+
+static func _cut(whole: MeshInstance3D, size: Vector3) -> void:
+	var count := ceili(size.x / PIECE)
+	var look: StandardMaterial3D = whole.material_override
+	for i in count:
+		var from := size.x * (float(i) / count - 0.5) - (LAP if i > 0 else 0.0)
+		var to := size.x * (float(i + 1) / count - 0.5) + (LAP if i < count - 1 else 0.0)
+		var piece := whole if i == 0 else MeshInstance3D.new()
+		piece.mesh = soft_box(Vector3(to - from, size.y, size.z))
+		piece.position.x = (from + to) * 0.5
+		piece.material_override = look.duplicate()
+		piece.material_override.uv1_offset.x = piece.position.x * look.uv1_scale.x  # The picture goes on over the cut.
+		piece.set_meta(&"piece", true)
+		if i > 0:
+			whole.get_parent().add_child(piece)
 
 
 ## A solid that nobody can see. Keeps Aran inside the room's depth.

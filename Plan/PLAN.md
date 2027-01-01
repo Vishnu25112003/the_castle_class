@@ -11,7 +11,7 @@ memory. He solves its puzzles, escapes sudden horror attacks, recovers his memor
 | Look | About 80% dark. Aran carries a small weak torch |
 | Engine | Godot 4.8, GDScript |
 | 3D models and animation | Blender 5.3.1 |
-| Platforms | Android and PC (Windows, Linux) |
+| Platforms | Android only. No PC version. The PC is used only to build and test |
 | iOS | Skipped. It needs a Mac and a paid Apple developer account |
 | Owner | Makes the plan, answers questions and approves the release. Does not build |
 | Team | One person. Builds, tests and releases the game, with Claude Code |
@@ -30,7 +30,7 @@ memory. He solves its puzzles, escapes sudden horror attacks, recovers his memor
 | Phase | Name | Result |
 |---|---|---|
 | 1 | Story | Story understood and open questions answered |
-| 2 | Project base | An empty game that runs on PC and phone |
+| 2 | Project base | An empty game that runs on a phone |
 | 3 | Player and camera | Aran moves, jumps back and uses his torch in a grey room |
 | 4 | Story and horror systems | Memory effect, checkpoints, scenes and horror attacks work |
 | 5 to 14 | Chapters 1 to 10 in grey | Each chapter playable with plain blocks |
@@ -42,7 +42,7 @@ memory. He solves its puzzles, escapes sudden horror attacks, recovers his memor
 | 20 | Menus and settings | Menus, touch controls, accessibility |
 | 21 | Speed and size | Smooth on the test phone |
 | 22 | Full testing | No serious bugs |
-| 23 | Release | Published on Android and PC |
+| 23 | Release | Published on Android |
 
 **Why grey first:** the story document asks for it, and changing a grey room takes far less work
 than changing a finished one. Building Chapter 1 first is a private check that the horror and puzzles work.
@@ -80,7 +80,7 @@ It is not a demo release.
 
 ## Phase 2: Project base
 
-**Goal:** an empty game that runs on PC and phone.
+**Goal:** an empty game that runs on a phone.
 **Skills:** `router`, `godot-nodes-scenes`, `godot-gdscript`, `input-systems`, `godot-export`
 
 - [x] **Story check before:** read "How the game looks and feels", "Darkness and light" and "Rules of the game"
@@ -100,7 +100,7 @@ It is not a demo release.
 
 **Done when**
 
-- [ ] The empty game opens on the PC and on the real test phone
+- [ ] The empty game opens on the real test phone
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md
 
@@ -181,7 +181,7 @@ It is not a demo release.
 - [x] A small test scene plays from start to end with subtitles
 - [ ] Closing and reopening the game continues at the checkpoint
 - [ ] App start and loading screen: run the test list in `APP_START.md`, using a small test chapter
-- [ ] The test attack can be escaped and failed on PC and phone, and the reaction time is exact at 30 and 60 frames per second
+- [ ] The test attack can be escaped and failed on the phone, and the reaction time is exact at 30 and 60 frames per second
 - [ ] Being caught never loses more than one puzzle
 - [x] Automatic tests cover saving, a damaged save, puzzle reset, both checkpoints and attack timing
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
@@ -812,7 +812,7 @@ It is not a demo release.
 **Done when**
 
 - [ ] Chapter 1 runs smoothly on the test phone
-- [ ] Playable in a bright room on a phone, and dark enough at night on a PC
+- [ ] Playable in a bright room on a phone, and dark enough at night
 - [ ] A lost player looks at the yellow light first
 - [ ] It does not look like a copy of Little Nightmares
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
@@ -956,7 +956,7 @@ It is not a demo release.
 - [x] Warning for flashing and sudden screams at the first start
 - [x] Brightness page with a simple picture: "Move until you can just see the shape"
 - [x] Optional subtitles for warning sounds, such as "the scratching stops"
-- [ ] Safe layout on small phones, wide phones and PC
+- [ ] Safe layout on small phones and wide phones
 - [x] Pause and save when a call or another app interrupts
 
 **Done when**
@@ -974,7 +974,7 @@ It is not a demo release.
 **Skills:** `performance-optimization`, `godot-export`
 
 - [ ] **Story check before:** list the heaviest places: Puzzles 12, 16 and 26, Attacks 24 and 29, and Chapter 10
-- [ ] Target: 60 frames per second on PC, and at least a steady 30 on the test phone
+- [ ] Target: at least a steady 30 frames per second on the test phone
 - [x] Measure first, then fix the slowest thing
 - [x] Reduce lights, shadows, see-through effects and draw calls
 - [x] Load each horror character before its attack, so the attack never stutters
@@ -1002,7 +1002,7 @@ It is not a demo release.
 **Skills:** `playtesting:playtest`, `godot-gdscript-headless-testing`
 
 - [ ] **Story check before:** play the whole game with the story document beside it
-- [ ] Finish the game on Android, Windows and Linux
+- [ ] Finish the game on Android
 - [ ] App start and loading: run the test list in `APP_START.md` on every test device
 - [ ] Test at least three different Android phones
 - [ ] Test all 43 puzzles for wrong order, quitting halfway and being caught halfway
@@ -1030,18 +1030,16 @@ It is not a demo release.
 ## Phase 23: Release
 
 **Goal:** the complete game is available to players.
-**Skills:** `godot-export`, `steam-publish`, `itch-publish`
+**Skills:** `godot-export`
 
 - [x] **Story check before:** write the store text from Chapters 1 to 3 only, so the secret stays safe
 - [ ] Check that the title The Castle School is free to use
 - [ ] Choose the price, or free
-- [ ] Choose Steam, itch.io or both for PC
 - [ ] Icon, pictures and trailer from the real game, with no spoiler
 - [ ] Privacy policy and age rating forms. The stores decide the final rating, and a horror game should not be listed as made for children
 - [ ] Android signing key with two safe backups, never in Git
 - [x] Read Google Play's current testing rules early. New personal accounts may need a closed test first
 - [ ] Signed Android App Bundle
-- [x] Windows and Linux builds
 - [x] Confirm that no story or plan file is inside any build
 - [ ] Install from each store's test channel and finish Chapter 1
 - [ ] Owner approves, then publish
@@ -1049,7 +1047,7 @@ It is not a demo release.
 
 **Done when**
 
-- [ ] A stranger can install and finish the game on Android and PC
+- [ ] A stranger can install and finish the game on Android
 - [ ] The released version is marked in Git
 - [ ] **Story check after:** compared with the story document, with no difference left unexplained
 - [ ] **Phase close:** tested, bugs fixed, saved and backed up, following "Closing a phase" in CONTROL.md

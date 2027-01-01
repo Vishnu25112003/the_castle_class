@@ -103,7 +103,7 @@ Run it in every phase that changes the start or loading. Write the result in STA
 - [ ] Leaving and returning during loading works
 - [ ] Fast repeated taps start only one load
 - [ ] Ten chapter loads in a row do not keep increasing memory use
-- [ ] Small phone, wide phone and PC layouts are correct
+- [ ] Small phone and wide phone layouts are correct
 - [ ] Big checkpoint dark time stays between 2 and 3 seconds on the test phone
 - [ ] Nothing on screen gives away a silent checkpoint
 - [ ] No TV noise before Scene 1, and no spoiler anywhere

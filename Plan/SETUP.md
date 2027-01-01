@@ -1,6 +1,6 @@
 # The Castle School: setup
 
-2.5D story game made in Godot, for Android and PC. Use the same versions on every computer.
+2.5D story game made in Godot, for Android only. The PC is used only to build and test. Use the same versions on every computer.
 Versions below come from the owner's computer (Arch Linux), checked on 2026-12-26.
 
 ## Applications
@@ -36,7 +36,7 @@ Run `git lfs install` **before** `git clone`. Without it the copy has only small
 sounds and no pictures. If that happened: `git lfs install`, `git lfs pull`, then `git checkout .` and
 delete the `.godot` folder. Only then open the copy in Godot.
 
-## Android and PC builds
+## Android builds
 
 | Part | Owner's computer |
 |---|---|
@@ -50,9 +50,6 @@ sudo pacman -S jdk17-openjdk
 
 Then in Godot, open Editor Settings > Export > Android and set the Java SDK path
 and the Android SDK path.
-
-**The Windows and Linux export templates are missing on the owner's computer.** PC builds need
-them. Add them in Godot: Editor > Manage Export Templates.
 
 ## Claude Code: Godot and Blender connections
 
@@ -124,4 +121,4 @@ done
 - [ ] `claude mcp list` shows `godot`, `blender` and `opengame-gui` connected
 - [ ] In Claude Code, `/router` appears in the skill list
 - [ ] `java -version` shows 17
-- [ ] Godot has Android, Windows and Linux export templates
+- [ ] Godot has the Android export templates

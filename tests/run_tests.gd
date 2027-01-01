@@ -76,7 +76,7 @@ func _test_story_is_hidden() -> void:
 		count += 1
 		var excluded: String = presets.get_value(section, "exclude_filter", "")
 		check("Plan/*" in excluded, "story excluded from " + str(presets.get_value(section, "name")))
-	check(count == 3, "presets for Android, Windows and Linux")
+	check(count == 1, "one preset, for Android only")
 
 
 func _test_app_start() -> void:

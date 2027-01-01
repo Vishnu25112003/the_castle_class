@@ -9,7 +9,7 @@ What is ready, and what only the owner can do. The tasks are in [PLAN.md](PLAN.m
 | Yes to the computer voices, after listening to them | Only a person can hear if a voice has real feeling. The game may not be released without voices | Listen to every line. Weak lines are made again. Real actors can still replace any line, see [VOICE_ACTORS.md](VOICE_ACTORS.md) |
 | Telling the shops about computer-made voices | Some shops ask about it in their forms, and the answer must be true | Say: "The voices are made with a text-to-speech program." Read the rules of each shop just before the release |
 | Price | Money | Free first chapter, then one price for the whole game |
-| Shops | Accounts in the owner's name | itch.io first, because it is quick. Then Google Play, then Steam |
+| Shops | Accounts in the owner's name | Google Play |
 | Android name of the app, now `com.example.thecastleschool` | It can never change after the first release | `com.<studio name>.thecastleschool` |
 | Android signing key | A lost key means no more updates | Make it on the owner's computer, with two copies in two places. Never in Git |
 | Age rating forms | A legal answer | Suggested answers are below |
@@ -90,7 +90,7 @@ The Android test app asks GitHub for a newer version when the title screen opens
 0. The test updates are taken out (see above).
 1. All boxes of Phases 1 to 22 are ticked by people, not only by the test robot.
 2. New number in `project.godot` and in `export_presets.cfg`.
-3. `sh tests/run_all.sh` and `sh tests/run_long.sh` (about 10 minutes) pass, and `sh tests/run_build.sh` passes for the Linux and the Windows file.
-4. Release builds for Android, Windows and Linux. Check that no plan, story or test file is inside.
-5. Install from the test page of each shop, and finish Chapter 1.
+3. `sh tests/run_all.sh` and `sh tests/run_long.sh` (about 10 minutes) pass.
+4. Release build for Android. Check that no plan, story or test file is inside.
+5. Install from the test page of Google Play, and finish Chapter 1.
 6. The owner says yes. Publish. Mark the version in Git.

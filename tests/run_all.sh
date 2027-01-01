@@ -1,10 +1,11 @@
 #!/bin/sh
 # Runs every test group at the same time. Ends with 1 if anything fails.
 # With little memory: JOBS=12 sh tests/run_all.sh runs 12 groups at a time.
+# On a slow computer: LIMIT=540 gives each group 540 seconds, not 150. Windows needs this.
 cd "$(dirname "$0")/.." || exit 1
 out=$(mktemp -d)
 started=0
-run() { [ "$started" -ge "${JOBS:-999}" ] && wait && started=0; started=$((started + 1)); name=$1; shift; { timeout 150 godot --headless --path . "$@" >"$out/$name" 2>&1; echo "exit $?" >>"$out/$name"; } & }
+run() { [ "$started" -ge "${JOBS:-999}" ] && wait && started=0; started=$((started + 1)); name=$1; shift; { timeout "${LIMIT:-150}" godot --headless --path . "$@" >"$out/$name" 2>&1; echo "exit $?" >>"$out/$name"; } & }
 run base -s tests/run_tests.gd
 for part in 1 2 3; do run "player$part" --fixed-fps 60 -s tests/test_player.gd -- "$part/3"; done
 for group in saves checkpoints attacks scenes menus updates buttons layout; do run "$group" --fixed-fps 60 -s tests/test_story.gd -- "$group"; done
